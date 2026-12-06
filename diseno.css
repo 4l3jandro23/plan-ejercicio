@@ -474,15 +474,15 @@ html.contraste .card, html.contraste details{ border:2px solid var(--ink); }
 @font-face{font-family:'Fraunces'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/fraunces-600.woff2) format('woff2');}
 :root{
   --font-serif:'Fraunces','New York',ui-serif,Georgia,serif;
-  --bg:#fff7ee; --bg2:#fff7ee; --card:#ffffff; --raised:#fff3e6; --active:#ffe9d6; --control:#e3cdb7;
-  --ink:#2b1d14; --muted:#7a6656; --faint:#9a8574;
+  --bg:#f4f5f7; --bg2:#f4f5f7; --card:#ffffff; --raised:#eef0f3; --active:#e6e8ec; --control:#c7cad1;
+  --ink:#1c1e22; --muted:#61656e; --faint:#878b94;
   --accent:#2f6bff; --accent2:#2f6bff; --accent-soft:#e2eaff; --on-accent:#ffffff;
   --cta:#2f6bff; --on-cta:#ffffff; --cta-soft:#e2eaff; --primary:#2f6bff; --on-primary:#ffffff;
-  --protein:#2f6bff; --carbs:#f0a830; --fat:#4caf7a; --barbg:#f6e6d6;
-  --border:#f2e4d4; --neutral:#f2e4d4; --tip:#fff1d6; --warn:#a4470f; --warn-soft:#ffe7cf;
-  --p1:#ffe3d3; --p1i:#9a3412; --p2:#dff3e4; --p2i:#1f6b3d; --p3:#fff0c2; --p3i:#7a5300; --p4:#e6e9ff; --p4i:#3540a0; --p5:#ffe0ec; --p5i:#9b1d52;
-  --sh-card:0 1px 2px rgba(110,60,20,.06), 0 10px 28px rgba(110,60,20,.09);
-  --sh-float:0 12px 40px rgba(110,60,20,.18);
+  --protein:#2f6bff; --carbs:#f0a830; --fat:#4caf7a; --barbg:#e6e8ec;
+  --border:#e4e6ea; --neutral:#e4e6ea; --tip:#eef1f5; --warn:#a4470f; --warn-soft:#fdf1dc;
+  --p1:#eceef2; --p1i:#33373f; --p2:#dff3e4; --p2i:#1f6b3d; --p3:#fff0c2; --p3i:#7a5300; --p4:#e6e9ff; --p4i:#3540a0; --p5:#ece9f8; --p5i:#4a3a8c;
+  --sh-card:0 1px 2px rgba(20,25,35,.06), 0 10px 28px rgba(20,25,35,.09);
+  --sh-float:0 12px 40px rgba(20,25,35,.18);
   --r-lg:26px; --r-md:18px;
 }
 html.dark{
