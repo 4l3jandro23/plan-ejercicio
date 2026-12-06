@@ -1385,48 +1385,48 @@
 
 <!-- ==================== HOY ==================== -->
 <div id="tab-hoy" class="tabpanel active">
+  <!-- Rediseño (diciembre 2026): Hoy tenía 17 botones y ocho pantallas de
+       alto. Ahora arriba solo va lo de hoy: qué toca, la sesión, empezar,
+       la versión mínima y UNA salida ("Hoy se me tuerce") que abre todas las
+       opciones de rescate. Lo demás vive plegado en "Más cosas de hoy". -->
   <div id="hoyHero"></div>
   <div id="hoyMedir"></div>
-
-  <!-- Cómo está el gimnasio AHORA. Lo que te paró tres meses fue el aforo, y
-       hasta ahora esa información estaba enterrada en la pestaña Guía: había
-       que acordarse de ir a buscarla. Aquí te la encuentras sin buscar nada. -->
-  <div id="hoyAforo"></div>
-
-  <!-- Los tres botones de rescate van ANTES que el plan del día, a propósito.
-       El día que el plan se cae es justo el día que abre la app, y lo primero
-       que tiene que ver es la salida, no lo que no va a hacer. -->
-  <h2 class="sos-tit">Si hoy se tuerce</h2>
-  <div class="sos-row" id="sosRow"></div>
-
   <div id="hoyEntreno"></div>
-  <!-- El botón de empezar va antes que el resumen de la semana: medido en un
-       martes a las 18:30, el resumen lo empujaba por debajo de la pantalla. -->
   <div id="hoyActions"></div>
-  <div id="hoyResumenSemana"></div>
 
   <div class="escape-card" id="escapeCard">
     <h4>Vale. No pasa nada.</h4>
-    <p>De verdad que no pasa nada. Elige lo que te encaje ahora mismo — las cinco son respuestas correctas.</p>
+    <p>De verdad que no pasa nada. Elige lo que te encaje ahora mismo: todas son respuestas correctas.</p>
+    <div class="sos-row" id="sosRow"></div>
     <div class="actions">
       <button class="btn-second" onclick="empezarSesion('minima')"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg>Voy, pero solo los 3 primeros (unos <span data-minplan="minima">25</span> min)</button>
       <button class="btn-second" onclick="empezarSesion('express')"><svg class="ic-v" aria-hidden="true"><use href="#i-rayo"/></svg>Lo mínimo de lo mínimo (unos <span data-minplan="express">5</span> min)</button>
       <button class="btn-second" onclick="registrarCaminata(10)"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg>Me da para caminar 10 minutos</button>
       <button class="btn-second" onclick="marcar('activo')"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg>Me he movido, pero no fue entreno</button>
       <button class="btn-second" onclick="marcar('descanso')"><svg class="ic-v" aria-hidden="true"><use href="#i-sofa"/></svg>Hoy descanso. Punto.</button>
-      <button class="btn-second" onclick="abrirChispa('antes')"><svg class="ic-v" aria-hidden="true"><use href="#i-fuego"/></svg>Antes de decidir, dame una razón</button>
+      <button class="btn-second" onclick="abrirRespira()"><svg class="ic-v" aria-hidden="true"><use href="#i-respirar"/></svg>Antes de nada, un minuto de respiración</button>
     </div>
   </div>
 
-  <div id="hoyAvisos"></div>
-  <div id="hoyManana"></div>
-  <div id="hoyPesos"></div>
-  <div class="horario" id="horarioBox"></div>
+  <div id="hoyMedirMes"></div>
+  <div id="hoyResumenSemana"></div>
+
+  <!-- El aforo va justo debajo, en una línea plegada: lo que le paró tres
+       meses fue encontrarse el gimnasio lleno, así que sigue a un toque. -->
+  <div id="hoyAforo"></div>
+
+  <details class="hoy-mas" id="hoyMas">
+    <summary>Más cosas de hoy</summary>
+    <div id="hoyAvisos"></div>
+    <div id="hoyManana"></div>
+    <div id="hoyPesos"></div>
+    <div class="horario" id="horarioBox"></div>
+  </details>
 </div>
 <!-- ==================== RUTINA ==================== -->
 <div id="tab-rutina" class="tabpanel">
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg></span>Tu rutina</h2>
-  <p class="lead">La misma base siempre, cuerpo entero, y que va creciendo contigo: no con las semanas que pasan, sino con las sesiones que haces. Repetir las mismas máquinas no es vagancia: es lo que te deja ver que cada semana mueves más peso, y eso es lo que cambia el cuerpo.</p>
+  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg></span>Tus máquinas</h2>
+  <p class="lead">Toca una máquina para ver qué es, cómo se ajusta y cómo se hace. Y hazle una foto la primera vez: así la reconoces en Les Corts o en Mataró.</p>
 
 
   <div class="style-options" style="margin:20px 0 8px;">
@@ -1470,9 +1470,10 @@
 
   <div id="vistaGym">
   <div id="misMaquinasBox"></div>
+    <details class="ayuda-sec rutina-mas"><summary>Cómo funciona tu rutina</summary><div class="ayuda-cuerpo">
     <div id="fasesBox"></div>
     <div class="quiet">
-      Las cuatro máquinas son de <b>placas con pin</b>, las del circuito de máquinas. Si no tienes claro cuáles son, están explicadas en la pestaña <b>Guía</b>.
+      Las cuatro máquinas son de <b>placas con pin</b>, las del circuito de máquinas. Si no tienes claro cuáles son, están explicadas en la pestaña <b>Ayuda</b>.
     </div>
     <h3>Calentar — 5 minutos</h3>
     <p style="font-size:var(--t-base); margin-top:0;">Cinta andando rápido en cuesta, o bici estática, suave: tienes que acabar pudiendo hablar sin esfuerzo. Luego, en la primera máquina, una serie de prueba con menos peso que no se apunta. La sesión guiada empieza por aquí y te cuenta los 5 minutos.</p>
@@ -1522,11 +1523,12 @@
       <li><b>¿Y si un día solo me apetece la cinta?</b> Haz la cinta. Una sesión que existe siempre le gana a la perfecta que no haces.</li>
     </ul>
 
-    <h3 style="margin-top:26px;">Estirar — 7 minutos, al final o en casa</h3>
+    </div></details>
+    <details class="ayuda-sec rutina-mas"><summary>Estirar · 7 minutos</summary><div class="ayuda-cuerpo"><h3 style="margin-top:26px;">Estirar — 7 minutos, al final o en casa</h3>
     <p style="font-size:var(--t-base); margin-top:0;">Seré sincero: estirar no evita las agujetas ni las lesiones, eso está bastante estudiado. Lo que sí hace es soltarte la cadera, el pecho y la espalda, que es justo lo que se acorta con ocho horas sentado delante de un ordenador, y con semanas ganas movilidad. No es obligatorio. Si lo haces, dos o tres veces por semana: al acabar la sesión o por la noche en casa, que además ayuda a bajar revoluciones.</p>
     <div class="quiet"><b>La regla:</b> tirón suave, un 3 o 4 sobre 10. Nunca dolor, sin rebotes, respirando. 30 segundos por lado, y la app cuenta y avisa al cambiar.</div>
     <button class="btn-main" onclick="abrirEstira()"><svg class="ic-v" aria-hidden="true"><use href="#i-respirar"/></svg>Estirar ahora (7 min)</button>
-    <div id="listaEstira" style="margin-top:14px;"></div>
+    <div id="listaEstira" style="margin-top:14px;"></div></div></details>
   </div>
 
   <div id="vistaCasa" style="display:none;">
@@ -1550,146 +1552,9 @@
 
 <!-- ==================== GUÍA ==================== -->
 <div id="tab-guia" class="tabpanel">
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-gente"/></svg></span>Cuando está lleno</h2>
-  <p class="lead">Esto es lo que te ha parado de verdad, así que va primero. No es una excusa tuya: a las siete de la tarde en septiembre no cabe la gente, y no hay fuerza de voluntad que arregle un problema de aforo.</p>
-
-  <div class="card">
-    <h3 style="margin-top:0;">La idea que lo cambia todo</h3>
-    <p style="font-size:var(--t-base);">Tu rutina no es una lista cerrada que hay que completar en orden. Son <b>cinco zonas del cuerpo</b>, y a cada zona se llega por dos o tres máquinas distintas. Cuando entiendes eso, un gimnasio lleno deja de ser un muro y pasa a ser un inconveniente.</p>
-    <p style="font-size:var(--t-base); margin-bottom:0;">Y hay una regla que no se negocia: <b>no esperar de pie al lado de nadie</b>. Nunca. Es lo que genera el agobio y no hace falta hacerlo jamás.</p>
-    <div class="actions" style="margin-top:14px;">
-      <button class="btn-main" onclick="abrirLleno()"><svg class="ic-v" aria-hidden="true"><use href="#i-gente"/></svg>Abrir el plan para gimnasio lleno</button>
-      <button class="btn-second" onclick="abrirSustitutos()"><svg class="ic-v" aria-hidden="true"><use href="#i-cambiar"/></svg>Qué máquina vale en vez de cuál</button>
-    </div>
-  </div>
-
-  <div class="tip">
-    <b>Guárdatelo para el momento:</b> la lista de sustitutos está pensada para llevarla abierta en el móvil dentro del gimnasio. Los nombres van también en inglés porque es lo que pone escrito en las máquinas.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-reloj"/></svg></span>Cuándo está vacío</h2>
-  <p class="lead">Tu gimnasio ahora es <b>Anytime Fitness</b> y abre <b>las 24 horas, todos los días</b>, con tu llave de socio. En Les Corts lo más lleno son las tardes de lunes a jueves (16:00-20:00), y lo más vacío las noches y las tardes de fin de semana. En los días de teletrabajo no puedes ir a mediodía. Con eso, estos son tus huecos, de más a menos realista:</p>
-  <div id="franjasBox"></div>
-  <div class="tip">
-    <b>Abierto 24 horas no quiere decir que siempre haya alguien.</b> Muchas horas estarás sin personal. Los primeros días, si vas a querer preguntar algo, pregunta en el club a qué horas hay alguien y ve entonces.<br><br>
-    <b>¿Son muchas 22 personas?</b> Para el espacio, no: Les Corts tiene unos 600 m², unos 29 m² por persona, y un gimnasio empieza a agobiar por debajo de 4-5. El problema real es que hay una máquina de cada, así que a esa hora puede tocar esperar alguna. Para eso están los sustitutos de «Está lleno».<br><br>
-    <b>Cuánta gente hay ahora mismo:</b> en la app de Anytime, «Medidor de ocupación». Las franjas de aquí salen de ahí (las medias de Les Corts), pero el dato en directo manda.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Tus dos gimnasios</h2>
-  <p class="lead">Con la misma cuota y la misma llave puedes entrar en cualquier Anytime. Los tuyos son estos dos:</p>
-  <div class="franja">
-    <div class="franja-top"><b>Les Corts</b><span class="nivel vacio">El de siempre</span></div>
-    <p>Carrer del Montnegre, 8-10. Es tu gimnasio de base: tus pesos y tus máquinas son los de aquí.</p>
-  </div>
-  <div class="franja">
-    <div class="franja-top"><b>Mataró</b><span class="nivel bien">Cuando estés allí</span></div>
-    <p>Camí de la Geganta, 7, al lado del Parc Central. Ir aquí cuenta exactamente igual.</p>
-  </div>
-  <div class="tip" style="margin-top:14px;">
-    <b>En Mataró las máquinas no son las mismas.</b> Un mismo peso no pesa igual en otra marca de máquina. Ahí empieza más bajo de lo que llevas en Les Corts y sube si te sobra, y si no encuentras alguna, tira de los sustitutos de «Está lleno». Los pesos que apuntes en Mataró no los tomes como referencia para Les Corts.
-  </div>
-  <div class="quiet" style="margin-top:14px;">
-    <b>Los pesos que tienes apuntados son del gimnasio de antes.</b> En las máquinas nuevas no valen tal cual: las primeras sesiones en Les Corts, empieza con menos y deja que la app vaya subiendo. Lo mismo con los «saltos de peso» de cada máquina: revísalos cuando veas las placas nuevas.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-sol"/></svg></span>Si el cansancio no es solo el gimnasio</h2>
-  <p class="lead">Algunos días el problema no es el aforo: es que llegas sin energía, entre trabajo, estrés y la propia medicación. Eso no se arregla con más fuerza de voluntad — para esos días está el botón de "Hoy no tengo fuerzas para esto" arriba en Hoy.</p>
-  <ul style="font-size:var(--t-base);">
-    <li><b>Luz nada más levantarte.</b> Cinco minutos al sol sin gafas, aunque esté nublado. Es lo que más mueve el cansancio de fondo, más que casi cualquier otra cosa.</li>
-    <li><b>Cafeína hasta media tarde, no más.</b> Cortar sobre las 14-15h devuelve calidad de sueño sin que lo notes al hacerlo.</li>
-    <li><b>Si es el escitalopram, dilo en la próxima cita.</b> El cansancio por la medicación es real, y a veces se arregla solo cambiando la hora en que la tomas. Eso lo decide tu psiquiatra, no esta app — pero merece la pregunta directa.</li>
-  </ul>
-  <div class="quiet">
-    Un día cansado no es un día de fracaso. Es un día para la sesión mínima o para caminar, no para forzar la sesión completa y luego no volver en tres meses.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Sobre la vergüenza</h2>
-  <p class="lead">Lo otro que cuesta de verdad, y que no se arregla diciendo "no te preocupes":</p>
-  <ul style="font-size:var(--t-base);">
-    <li><b>Nadie te está mirando.</b> No es un tópico: la gente en un gimnasio está mirando su móvil, su propio reflejo o el suelo. Nadie recuerda a nadie al salir.</li>
-    <li><b>Las máquinas llevan instrucciones.</b> Literalmente. Cada máquina tiene un cartel con el dibujo del movimiento y el músculo pintado. Leerlo de pie delante de la máquina es normalísimo y lo hace todo el mundo.</li>
-    <li><b>El móvil es tu tapadera perfecta.</b> Ir con el móvil en la mano mirando esta app es exactamente lo que está haciendo la mitad del gimnasio. No cantas nada.</li>
-    <li><b>Poner poco peso no llama la atención.</b> Lo que llama la atención es lo contrario: el que pone mucho y hace el movimiento a lo loco. Tú vas a ser de los que van bien.</li>
-    <li><b>Si una máquina está ocupada, sáltatela y vuelve luego.</b> El orden da igual. Nadie te va a decir nada, y no tienes que esperar de pie al lado mirando.</li>
-    <li><b>Puedes preguntar.</b> "Perdona, ¿me enseñas a usar esta máquina?" son seis palabras y es literalmente el trabajo del monitor. Si te da palo, sáltatelo — pero que sepas que es una opción y que la usa muchísima gente.</li>
-  </ul>
-
-  <div class="tip">
-    <b>El primer día puede ser solo ir a mirar.</b><br>
-    En serio. Entras, das una vuelta, localizas las 6 máquinas, te sientas en cada una y haces el movimiento con el peso más bajo. Diez minutos y a casa. En esta app <b>eso cuenta como sesión</b>, y no es un premio de consolación: es la forma más rápida de que la segunda vez ya no te dé nada de corte. Después de tres meses fuera, además, es probablemente la mejor manera de volver.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Qué máquinas son las tuyas</h2>
-  <p class="lead">En un gimnasio puede haber dos tipos de máquina que se parecen y no son lo mismo. Saber distinguirlas te ahorra el mal rato de sentarte en la que no toca.</p>
-
-  <div class="ex-check" style="margin-bottom:14px;">
-    <b>Las tuyas: máquinas de placas con pin.</b><br>
-    Tienen una <b>torre de pesas rectangulares apiladas</b> a un lado, con un pincho de metal (el "pin") metido en una de ellas. Para cambiar el peso sacas el pin y lo metes más arriba o más abajo. En Anytime es lo que llaman el <b>circuito de máquinas</b>. <b>Toda tu rutina se hace aquí.</b>
-  </div>
-
-  <div class="ex-cross">
-    <b>De momento no: las de discos.</b><br>
-    Tienen unos <b>pinchos vacíos</b> donde la gente va metiendo discos de hierro a mano. Si tu Anytime tiene alguna (una prensa de piernas de discos, por ejemplo), es de estas. No son peores — al revés, están muy bien — pero para empezar tienen dos pegas: hay que cargar y descargar los discos tú, y la propia máquina ya pesa algo aunque no le pongas nada. Déjalas para dentro de unos meses.
-  </div>
-
-  <div class="quiet">
-    <b>Y estas ni las mires todavía:</b> la zona del <b>rack</b> (las jaulas metálicas con barras olímpicas largas) y la de <b>entrenamiento funcional</b> (TRX, kettlebells, sacos). Son las que requieren técnica de verdad y alguien que te corrija. No tienes nada que hacer ahí y no pierdes nada por saltártelas.
-  </div>
-
-  <div class="tip">
-    <b>Truco para el primer día:</b> las máquinas de placas tienen todas el mismo mecanismo. Cuando entiendas cómo se saca y se mete el pin en una, ya sabes usarlas todas. Es literalmente el único gesto técnico que necesitas aprender para hacer la rutina entera.
-  </div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg></span>Andar cuenta como entrenar</h2>
-  <p class="lead">De tus 140 entrenos registrados, <b>106 eran caminar</b>. Y en Roma hiciste 36 km en un día casi sin agujetas. Eso no es el plan B: es lo único de tu historial que ha durado años, y para tu colesterol es de lo más útil que puedes hacer.</p>
-  <div id="andarBox"></div>
-  <div class="quiet">
-    Andar no sustituye a la fuerza — la fuerza hace cosas que caminar no hace — pero un mes andando cuatro días a la semana vale infinitamente más que un mes de gimnasio perfecto que no existe.
-  </div>
-
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-info"/></svg></span>Cosas que igual no sabías</h2>
-  <p class="lead">Ni hace falta leerlo de una vez, ni hay que saberlo para entrenar. Está aquí para los ratos muertos: casi todo son cosas que la gente tiene al revés.</p>
-  <details><summary>Cómo funciona el músculo</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">El músculo no crece mientras entrenas: crece los dos o tres días siguientes, mientras descansas y duermes. Entrenar es dar la orden; el trabajo lo hace el cuerpo después.</li><li style="margin-bottom:9px;">Las primeras semanas subes peso casi sin ganar músculo. Lo que mejora es el sistema nervioso, que aprende a usar las fibras que ya tienes. Por eso al principio se sube tan rápido.</li><li style="margin-bottom:9px;">La grasa no se convierte en músculo, ni el músculo en grasa. Son dos tejidos distintos: uno se gana y la otra se pierde, a la vez o por separado.</li><li style="margin-bottom:9px;">No se puede adelgazar de una zona concreta. Hacer abdominales no quita barriga: la barriga se va con el conjunto, y el abdominal lo que hace es estar debajo.</li><li style="margin-bottom:9px;">Un kilo de músculo ocupa menos sitio que un kilo de grasa. Por eso puedes verte mejor con el mismo número en la báscula.</li><li style="margin-bottom:9px;">Para que un músculo crezca, la serie tiene que acabar costando. Las dos o tres últimas repeticiones son las que cuentan: si podrías hacer diez más, el peso se queda corto.</li><li style="margin-bottom:9px;">Dos días de fuerza a la semana ya dan la mayor parte del beneficio. El tercero suma, pero bastante menos de lo que parece.</li><li style="margin-bottom:9px;">Después de dos semanas sin ir no has perdido músculo: pierdes sensación y algo de chispa, y vuelve en una o dos sesiones.</li><li style="margin-bottom:9px;">Si dejas más tiempo, lo que tuviste vuelve más rápido que la primera vez. Se llama memoria muscular y está bastante estudiada.</li><li style="margin-bottom:9px;">La fuerza no solo hace músculo: también hace hueso y tendón más fuertes. Es de lo poco que frena la pérdida de hueso con los años.</li><li style="margin-bottom:9px;">El músculo es donde el cuerpo guarda el azúcar que comes. Más músculo entrenado es mejor analítica, aunque la báscula no se mueva.</li></ul></div></details>
-  <details><summary>Cardio, andar y corazón</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Andar rápido en cuesta sube las pulsaciones casi como correr, pero sin el impacto en rodillas y tobillos. Para ti es la mejor relación entre lo que cuesta y lo que da.</li><li style="margin-bottom:9px;">Lo que decide si un cardio sirve no es la máquina: es que puedas decir una frase entera pero no cantar. Ese es el ritmo.</li><li style="margin-bottom:9px;">La "zona quemagrasa" existe pero engaña: a ritmo suave usas mayor proporción de grasa, y a ritmo fuerte gastas más de todo. Lo que cuenta es el total del día.</li><li style="margin-bottom:9px;">Las calorías que marca la máquina son un cálculo aproximado y suelen quedarse largas. Sirven para comparar contigo mismo, no como cifra real.</li><li style="margin-bottom:9px;">El cardio en ayunas no hace perder más grasa al final del día. Hazlo cuando mejor te siente.</li><li style="margin-bottom:9px;">Dos paseos de 15 minutos valen lo mismo que uno de 30. El cuerpo suma, no le importa el formato.</li><li style="margin-bottom:9px;">Subir escaleras diez minutos sube más las pulsaciones que media hora en llano. Y lo que carga la rodilla es bajar deprisa, no subir.</li><li style="margin-bottom:9px;">Lo que mejora el corazón y el colesterol aparece con lo que ya haces: caminar. No hace falta correr para tenerlo.</li><li style="margin-bottom:9px;">El ejercicio aeróbico regular es de las cosas con más respaldo científico para la ansiedad. No es una frase motivacional: se mide.</li></ul></div></details>
-  <details><summary>Hacerlo bien sin complicarse</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Bajar el peso despacio, contando dos segundos, entrena tanto como subirlo. Casi todo el mundo suelta la vuelta y se deja media serie ahí.</li><li style="margin-bottom:9px;">Mejor menos peso y recorrido entero que mucho peso y medio recorrido.</li><li style="margin-bottom:9px;">Respira normal. Aguantar el aire sube la tensión de golpe y puede marearte.</li><li style="margin-bottom:9px;">Estirar en frío antes de entrenar no evita lesiones y te deja algo más flojo. Los estiramientos van al final o en casa.</li><li style="margin-bottom:9px;">Calentar no es estirar: es hacer lo mismo que vas a hacer, más suave y con menos peso.</li><li style="margin-bottom:9px;">Si tienes que dar tirones o balancearte para mover el peso, sobra peso. Lo que hace efecto es el músculo, no el impulso.</li><li style="margin-bottom:9px;">Un dolor punzante en una articulación no son agujetas. Ahí se para, se baja peso o se cambia de ejercicio.</li><li style="margin-bottom:9px;">Las agujetas no son ácido láctico: ese se va en menos de una hora. Son microroturas normales y aparecen al día siguiente o a los dos días.</li><li style="margin-bottom:9px;">Tener agujetas no significa que el entreno fuera bueno, ni no tenerlas que fuera malo.</li><li style="margin-bottom:9px;">Con agujetas se puede entrenar: calienta más, haz la primera serie más ligera y decide ahí. Moverse las alivia antes que quedarse quieto. Salen fuertes cuando subes mucho de golpe y casi desaparecen al repetir el mismo peso.</li><li style="margin-bottom:9px;">El orden de los ejercicios da bastante igual. Empieza por la máquina que esté libre.</li><li style="margin-bottom:9px;">Los espejos del gimnasio no son para mirarse: son para ver la técnica. Usarlos es lo normal.</li></ul></div></details>
-  <details><summary>Descanso, sueño y recuperación</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Dormir mal baja la fuerza al día siguiente y sube el hambre. Si una semana no avanzas, mira el sueño antes que el entreno.</li><li style="margin-bottom:9px;">Descansar entre 1 y 3 minutos entre series te deja hacer más repeticiones. Ir con prisa hace la sesión más corta, no mejor.</li><li style="margin-bottom:9px;">No existe ninguna ventana de 30 minutos que cerrar después de entrenar. Comer en las horas siguientes es suficiente.</li><li style="margin-bottom:9px;">Un día de descanso no es un día perdido: es cuando el cuerpo hace el trabajo que le pediste.</li><li style="margin-bottom:9px;">Entrenar muy tarde puede costarte dormir. Si sales pasadas las once, cena algo ligero y baja revoluciones antes de acostarte.</li><li style="margin-bottom:9px;">El alcohol de una noche no rompe nada, pero empeora el sueño, y con el sueño se resiente la recuperación de los días siguientes.</li></ul></div></details>
-  <details><summary>Comer alrededor del entreno</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">La proteína repartida entre las comidas del día cunde más que toda junta en una.</li><li style="margin-bottom:9px;">No hace falta batido: pollo, pescado, huevo, legumbre o lácteos hacen lo mismo y además llenan.</li><li style="margin-bottom:9px;">Con el estómago del todo vacío te quedas flojo; recién comido, pesado. Algo pequeño una hora antes es el punto.</li><li style="margin-bottom:9px;">Perder un poco de líquido ya baja el rendimiento, y la sed llega tarde. Lleva la botella y bebe aunque no tengas ganas.</li><li style="margin-bottom:9px;">La creatina es el suplemento con más estudios detrás y de los más baratos que hay. Si te interesa, es de las cosas que puedes comentar en tu próxima consulta.</li><li style="margin-bottom:9px;">Comer más proteína no hace músculo por sí solo: hace falta el estímulo del entreno. Y al revés tampoco: entrenar sin comer suficiente tampoco cuaja.</li></ul></div></details>
-  <details><summary>Gimnasio y cabeza</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Nadie se acuerda de lo que hizo el de al lado. Al salir, la gente no recuerda a nadie.</li><li style="margin-bottom:9px;">Lo que más pesa en el resultado no es qué ejercicios haces: es cuántas semanas seguidas los haces.</li><li style="margin-bottom:9px;">La música alta sube un poco el rendimiento y hace que el esfuerzo se sienta menos duro. No es cosa tuya, está medido.</li><li style="margin-bottom:9px;">Ir y hacer solo la mitad sigue contando. La sesión que existe le gana siempre a la perfecta que no haces.</li><li style="margin-bottom:9px;">No hace falta ropa técnica, ni guantes, ni cinturón. Toalla, agua y zapatillas.</li><li style="margin-bottom:9px;">El peso que mueves no dice nada de nadie. En una misma máquina, dos personas del mismo tamaño pueden estar en números muy distintos por pura palanca.</li></ul></div></details>
-  <div class="quiet">Si algo de aquí choca con lo que te diga tu médico o tu fisio, manda lo suyo: esto es información general, no una valoración de tu caso.</div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-corazon"/></svg></span>Con el Apple Watch</h2>
-  <p class="lead">Esta app no puede hablar con el reloj: una web no tiene acceso a Salud, eso solo lo pueden hacer las apps de la App Store. Pero no hace falta que hablen para usar las dos a la vez.</p>
-  <ul style="font-size:var(--t-base);">
-    <li><b>Al entrar:</b> en el reloj, app Entreno → <b>Fuerza tradicional</b>. Los días de solo cinta, <b>Caminata en interior</b>.</li>
-    <li><b>Para empezarlo de un toque:</b> pon el complemento de <b>Entreno</b> en la esfera del reloj (mantén pulsada la esfera → Editar → Complementos).</li>
-    <li><b>Durante:</b> el reloj mide pulso y calorías; aquí van los pesos, las repeticiones y los descansos.</li>
-    <li><b>Al salir:</b> para el entreno del reloj. Anillos e historial de Salud se llenan igual que con Hevy.</li>
-  </ul>
-  <div class="quiet">Lo que pierdes respecto a Hevy es ver las series en la muñeca. Lo que ganas es el plan para gimnasio lleno, la progresión que va sola y un registro sin culpa. Apunta solo en una de las dos: en las dos a la vez acabas dejando ambas.</div>
-
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-nota"/></svg></span>Que te avise el iPhone</h2>
-  <p class="lead">Esta app no puede mandarte notificaciones: una web necesita un servidor propio para eso, y montarlo no compensa para lo poco que aporta. Pero el iPhone ya sabe hacerlo, y mejor:</p>
-  <button class="btn-main" onclick="abrirCalendario()"><svg class="ic-v" aria-hidden="true"><use href="#i-reloj"/></svg>Poner mis entrenos en el calendario</button>
-  <p style="font-size:var(--t-xs); color:var(--muted); margin:8px 0 14px;">Crea un evento cada semana en tus días, con aviso antes. El iPhone te avisa aunque no abras la app. Si prefieres hacerlo a mano:</p>
-  <ul style="font-size:var(--t-base);">
-    <li><b>Una alarma normal, repetida.</b> Reloj → Alarma → repetir los días que entrenas, con la etiqueta que quieras. Es lo más simple y lo que menos falla.</li>
-    <li><b>Un evento en el calendario</b>, semanal, con aviso 30 minutos antes. Tiene la ventaja de que ocupa el hueco y ves que ese rato ya está pillado.</li>
-    <li><b>Un Atajo no sirve aquí:</b> la app Atajos abre las direcciones en Safari, y en el iPhone Safari es otra copia de la app, sin tus datos. Para que te avise, mejor la alarma o el calendario.</li>
-  </ul>
-  <div class="quiet">
-    Consejo sobre la hora del aviso: <b>ponlo cuando aún puedes decidir</b>, no cuando ya llegas tarde. Si el plan es el viernes al salir de trabajar, la alarma a las 14:45, no a las 15:30.
-  </div>
-
-  <h3>Lo que llevas encima</h3>
-  <p style="font-size:var(--t-base);">Toalla, botella de agua y zapatillas. Ya está — no necesitas ropa especial ni nada más. Hay duchas. Pregunta el primer día si hay taquillas y si necesitan candado propio, que eso cambia de un sitio a otro. Lleva la botella llena de casa por si no hay fuente.</p>
-  <p style="font-size:var(--t-sm); color:var(--muted);">La noche antes de cada día de gimnasio, Hoy te enseña la lista para ir marcándola. Se cambia desde ahí.</p>
-</div>
-<!-- ==================== VOLVER ==================== -->
-<div id="tab-volver" class="tabpanel">
-  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-volver"/></svg></span>Cuando lo has dejado</h2>
+  <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Ayuda</h2>
+  <p class="lead">Para cuando algo se tuerce o te surge una duda. No hace falta leer nada: abre solo lo que necesites.</p>
+  <details class="ayuda-sec" id="secVolver" ontoggle="if(this.open) pintarVolver()"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-volver"/></svg></span>Cuando lo has dejado</summary><div class="ayuda-cuerpo">
   <p class="lead">Esta pestaña no está escondida a propósito. Vas a necesitarla, y el día que la necesites quiero que esté a un toque.</p>
 
   <div class="tip" style="font-size:var(--t-md);">
@@ -1729,9 +1594,134 @@
   <p style="font-size:var(--t-base);">No hagas nada. No lo recuperes, no lo muevas al día siguiente, no lo compenses caminando el doble. El siguiente día que toque, vas. Un día suelto no significa absolutamente nada, y tratarlo como si significara algo es justo lo que lo convierte en tres semanas.</p>
 
   <h3>Si estás en un momento malo de ansiedad</h3>
-  <p style="font-size:var(--t-base);">Baja el listón hasta donde haga falta y sin negociarlo contigo mismo. Caminar 10 minutos cuenta. Ir al gimnasio y hacer un solo ejercicio cuenta. La app te lo va a dar por bueno igual, porque en esas semanas el objetivo no es entrenar: es no perder del todo el hilo, para que retomar después sea cuestión de días y no de meses.</p>
-</div>
+  <p style="font-size:var(--t-base);">Baja el listón hasta donde haga falta y sin negociarlo contigo mismo. Caminar 10 minutos cuenta. Ir al gimnasio y hacer un solo ejercicio cuenta. La app te lo va a dar por bueno igual, porque en esas semanas el objetivo no es entrenar: es no perder del todo el hilo, para que retomar después sea cuestión de días y no de meses.</p></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-gente"/></svg></span>Cuando está lleno</summary><div class="ayuda-cuerpo">
+  <p class="lead">Esto es lo que te ha parado de verdad, así que va primero. No es una excusa tuya: a las siete de la tarde en septiembre no cabe la gente, y no hay fuerza de voluntad que arregle un problema de aforo.</p>
 
+  <div class="card">
+    <h3 style="margin-top:0;">La idea que lo cambia todo</h3>
+    <p style="font-size:var(--t-base);">Tu rutina no es una lista cerrada que hay que completar en orden. Son <b>cinco zonas del cuerpo</b>, y a cada zona se llega por dos o tres máquinas distintas. Cuando entiendes eso, un gimnasio lleno deja de ser un muro y pasa a ser un inconveniente.</p>
+    <p style="font-size:var(--t-base); margin-bottom:0;">Y hay una regla que no se negocia: <b>no esperar de pie al lado de nadie</b>. Nunca. Es lo que genera el agobio y no hace falta hacerlo jamás.</p>
+    <div class="actions" style="margin-top:14px;">
+      <button class="btn-main" onclick="abrirLleno()"><svg class="ic-v" aria-hidden="true"><use href="#i-gente"/></svg>Abrir el plan para gimnasio lleno</button>
+      <button class="btn-second" onclick="abrirSustitutos()"><svg class="ic-v" aria-hidden="true"><use href="#i-cambiar"/></svg>Qué máquina vale en vez de cuál</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>Guárdatelo para el momento:</b> la lista de sustitutos está pensada para llevarla abierta en el móvil dentro del gimnasio. Los nombres van también en inglés porque es lo que pone escrito en las máquinas.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-reloj"/></svg></span>Cuándo está vacío</summary><div class="ayuda-cuerpo">
+  <p class="lead">Tu gimnasio ahora es <b>Anytime Fitness</b> y abre <b>las 24 horas, todos los días</b>, con tu llave de socio. En Les Corts lo más lleno son las tardes de lunes a jueves (16:00-20:00), y lo más vacío las noches y las tardes de fin de semana. En los días de teletrabajo no puedes ir a mediodía. Con eso, estos son tus huecos, de más a menos realista:</p>
+  <div id="franjasBox"></div>
+  <div class="tip">
+    <b>Abierto 24 horas no quiere decir que siempre haya alguien.</b> Muchas horas estarás sin personal. Los primeros días, si vas a querer preguntar algo, pregunta en el club a qué horas hay alguien y ve entonces.<br><br>
+    <b>¿Son muchas 22 personas?</b> Para el espacio, no: Les Corts tiene unos 600 m², unos 29 m² por persona, y un gimnasio empieza a agobiar por debajo de 4-5. El problema real es que hay una máquina de cada, así que a esa hora puede tocar esperar alguna. Para eso están los sustitutos de «Está lleno».<br><br>
+    <b>Cuánta gente hay ahora mismo:</b> en la app de Anytime, «Medidor de ocupación». Las franjas de aquí salen de ahí (las medias de Les Corts), pero el dato en directo manda.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Tus dos gimnasios</summary><div class="ayuda-cuerpo">
+  <p class="lead">Con la misma cuota y la misma llave puedes entrar en cualquier Anytime. Los tuyos son estos dos:</p>
+  <div class="franja">
+    <div class="franja-top"><b>Les Corts</b><span class="nivel vacio">El de siempre</span></div>
+    <p>Carrer del Montnegre, 8-10. Es tu gimnasio de base: tus pesos y tus máquinas son los de aquí.</p>
+  </div>
+  <div class="franja">
+    <div class="franja-top"><b>Mataró</b><span class="nivel bien">Cuando estés allí</span></div>
+    <p>Camí de la Geganta, 7, al lado del Parc Central. Ir aquí cuenta exactamente igual.</p>
+  </div>
+  <div class="tip" style="margin-top:14px;">
+    <b>En Mataró las máquinas no son las mismas.</b> Un mismo peso no pesa igual en otra marca de máquina. Ahí empieza más bajo de lo que llevas en Les Corts y sube si te sobra, y si no encuentras alguna, tira de los sustitutos de «Está lleno». Los pesos que apuntes en Mataró no los tomes como referencia para Les Corts.
+  </div>
+  <div class="quiet" style="margin-top:14px;">
+    <b>Los pesos que tienes apuntados son del gimnasio de antes.</b> En las máquinas nuevas no valen tal cual: las primeras sesiones en Les Corts, empieza con menos y deja que la app vaya subiendo. Lo mismo con los «saltos de peso» de cada máquina: revísalos cuando veas las placas nuevas.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-sol"/></svg></span>Si el cansancio no es solo el gimnasio</summary><div class="ayuda-cuerpo">
+  <p class="lead">Algunos días el problema no es el aforo: es que llegas sin energía, entre trabajo, estrés y la propia medicación. Eso no se arregla con más fuerza de voluntad — para esos días está el botón de "Hoy no tengo fuerzas para esto" arriba en Hoy.</p>
+  <ul style="font-size:var(--t-base);">
+    <li><b>Luz nada más levantarte.</b> Cinco minutos al sol sin gafas, aunque esté nublado. Es lo que más mueve el cansancio de fondo, más que casi cualquier otra cosa.</li>
+    <li><b>Cafeína hasta media tarde, no más.</b> Cortar sobre las 14-15h devuelve calidad de sueño sin que lo notes al hacerlo.</li>
+    <li><b>Si crees que es la medicación, dilo en la próxima cita.</b> El cansancio por la medicación es real, y a veces se arregla solo cambiando la hora en que la tomas. Eso lo decide tu psiquiatra, no esta app — pero merece la pregunta directa.</li>
+  </ul>
+  <div class="quiet">
+    Un día cansado no es un día de fracaso. Es un día para la sesión mínima o para caminar, no para forzar la sesión completa y luego no volver en tres meses.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Sobre la vergüenza</summary><div class="ayuda-cuerpo">
+  <p class="lead">Lo otro que cuesta de verdad, y que no se arregla diciendo "no te preocupes":</p>
+  <ul style="font-size:var(--t-base);">
+    <li><b>Nadie te está mirando.</b> No es un tópico: la gente en un gimnasio está mirando su móvil, su propio reflejo o el suelo. Nadie recuerda a nadie al salir.</li>
+    <li><b>Las máquinas llevan instrucciones.</b> Literalmente. Cada máquina tiene un cartel con el dibujo del movimiento y el músculo pintado. Leerlo de pie delante de la máquina es normalísimo y lo hace todo el mundo.</li>
+    <li><b>El móvil es tu tapadera perfecta.</b> Ir con el móvil en la mano mirando esta app es exactamente lo que está haciendo la mitad del gimnasio. No cantas nada.</li>
+    <li><b>Poner poco peso no llama la atención.</b> Lo que llama la atención es lo contrario: el que pone mucho y hace el movimiento a lo loco. Tú vas a ser de los que van bien.</li>
+    <li><b>Si una máquina está ocupada, sáltatela y vuelve luego.</b> El orden da igual. Nadie te va a decir nada, y no tienes que esperar de pie al lado mirando.</li>
+    <li><b>Puedes preguntar.</b> "Perdona, ¿me enseñas a usar esta máquina?" son seis palabras y es literalmente el trabajo del monitor. Si te da palo, sáltatelo — pero que sepas que es una opción y que la usa muchísima gente.</li>
+  </ul>
+
+  <div class="tip">
+    <b>El primer día puede ser solo ir a mirar.</b><br>
+    En serio. Entras, das una vuelta, localizas las 6 máquinas, te sientas en cada una y haces el movimiento con el peso más bajo. Diez minutos y a casa. En esta app <b>eso cuenta como sesión</b>, y no es un premio de consolación: es la forma más rápida de que la segunda vez ya no te dé nada de corte. Después de tres meses fuera, además, es probablemente la mejor manera de volver.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Qué máquinas son las tuyas</summary><div class="ayuda-cuerpo">
+  <p class="lead">En un gimnasio puede haber dos tipos de máquina que se parecen y no son lo mismo. Saber distinguirlas te ahorra el mal rato de sentarte en la que no toca.</p>
+
+  <div class="ex-check" style="margin-bottom:14px;">
+    <b>Las tuyas: máquinas de placas con pin.</b><br>
+    Tienen una <b>torre de pesas rectangulares apiladas</b> a un lado, con un pincho de metal (el "pin") metido en una de ellas. Para cambiar el peso sacas el pin y lo metes más arriba o más abajo. En Anytime es lo que llaman el <b>circuito de máquinas</b>. <b>Toda tu rutina se hace aquí.</b>
+  </div>
+
+  <div class="ex-cross">
+    <b>De momento no: las de discos.</b><br>
+    Tienen unos <b>pinchos vacíos</b> donde la gente va metiendo discos de hierro a mano. Si tu Anytime tiene alguna (una prensa de piernas de discos, por ejemplo), es de estas. No son peores — al revés, están muy bien — pero para empezar tienen dos pegas: hay que cargar y descargar los discos tú, y la propia máquina ya pesa algo aunque no le pongas nada. Déjalas para dentro de unos meses.
+  </div>
+
+  <div class="quiet">
+    <b>Y estas ni las mires todavía:</b> la zona del <b>rack</b> (las jaulas metálicas con barras olímpicas largas) y la de <b>entrenamiento funcional</b> (TRX, kettlebells, sacos). Son las que requieren técnica de verdad y alguien que te corrija. No tienes nada que hacer ahí y no pierdes nada por saltártelas.
+  </div>
+
+  <div class="tip">
+    <b>Truco para el primer día:</b> las máquinas de placas tienen todas el mismo mecanismo. Cuando entiendas cómo se saca y se mete el pin en una, ya sabes usarlas todas. Es literalmente el único gesto técnico que necesitas aprender para hacer la rutina entera.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg></span>Andar cuenta como entrenar</summary><div class="ayuda-cuerpo">
+  <p class="lead">De tus 140 entrenos registrados, <b>106 eran caminar</b>. Y en Roma hiciste 36 km en un día casi sin agujetas. Eso no es el plan B: es lo único de tu historial que ha durado años, y para tu colesterol es de lo más útil que puedes hacer.</p>
+  <div id="andarBox"></div>
+  <div class="quiet">
+    Andar no sustituye a la fuerza — la fuerza hace cosas que caminar no hace — pero un mes andando cuatro días a la semana vale infinitamente más que un mes de gimnasio perfecto que no existe.
+  </div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-info"/></svg></span>Cosas que igual no sabías</summary><div class="ayuda-cuerpo">
+  <p class="lead">Ni hace falta leerlo de una vez, ni hay que saberlo para entrenar. Está aquí para los ratos muertos: casi todo son cosas que la gente tiene al revés.</p>
+  <details><summary>Cómo funciona el músculo</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">El músculo no crece mientras entrenas: crece los dos o tres días siguientes, mientras descansas y duermes. Entrenar es dar la orden; el trabajo lo hace el cuerpo después.</li><li style="margin-bottom:9px;">Las primeras semanas subes peso casi sin ganar músculo. Lo que mejora es el sistema nervioso, que aprende a usar las fibras que ya tienes. Por eso al principio se sube tan rápido.</li><li style="margin-bottom:9px;">La grasa no se convierte en músculo, ni el músculo en grasa. Son dos tejidos distintos: uno se gana y la otra se pierde, a la vez o por separado.</li><li style="margin-bottom:9px;">No se puede adelgazar de una zona concreta. Hacer abdominales no quita barriga: la barriga se va con el conjunto, y el abdominal lo que hace es estar debajo.</li><li style="margin-bottom:9px;">Un kilo de músculo ocupa menos sitio que un kilo de grasa. Por eso puedes verte mejor con el mismo número en la báscula.</li><li style="margin-bottom:9px;">Para que un músculo crezca, la serie tiene que acabar costando. Las dos o tres últimas repeticiones son las que cuentan: si podrías hacer diez más, el peso se queda corto.</li><li style="margin-bottom:9px;">Dos días de fuerza a la semana ya dan la mayor parte del beneficio. El tercero suma, pero bastante menos de lo que parece.</li><li style="margin-bottom:9px;">Después de dos semanas sin ir no has perdido músculo: pierdes sensación y algo de chispa, y vuelve en una o dos sesiones.</li><li style="margin-bottom:9px;">Si dejas más tiempo, lo que tuviste vuelve más rápido que la primera vez. Se llama memoria muscular y está bastante estudiada.</li><li style="margin-bottom:9px;">La fuerza no solo hace músculo: también hace hueso y tendón más fuertes. Es de lo poco que frena la pérdida de hueso con los años.</li><li style="margin-bottom:9px;">El músculo es donde el cuerpo guarda el azúcar que comes. Más músculo entrenado es mejor analítica, aunque la báscula no se mueva.</li></ul></div></details>
+  <details><summary>Cardio, andar y corazón</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Andar rápido en cuesta sube las pulsaciones casi como correr, pero sin el impacto en rodillas y tobillos. Para ti es la mejor relación entre lo que cuesta y lo que da.</li><li style="margin-bottom:9px;">Lo que decide si un cardio sirve no es la máquina: es que puedas decir una frase entera pero no cantar. Ese es el ritmo.</li><li style="margin-bottom:9px;">La "zona quemagrasa" existe pero engaña: a ritmo suave usas mayor proporción de grasa, y a ritmo fuerte gastas más de todo. Lo que cuenta es el total del día.</li><li style="margin-bottom:9px;">Las calorías que marca la máquina son un cálculo aproximado y suelen quedarse largas. Sirven para comparar contigo mismo, no como cifra real.</li><li style="margin-bottom:9px;">El cardio en ayunas no hace perder más grasa al final del día. Hazlo cuando mejor te siente.</li><li style="margin-bottom:9px;">Dos paseos de 15 minutos valen lo mismo que uno de 30. El cuerpo suma, no le importa el formato.</li><li style="margin-bottom:9px;">Subir escaleras diez minutos sube más las pulsaciones que media hora en llano. Y lo que carga la rodilla es bajar deprisa, no subir.</li><li style="margin-bottom:9px;">Lo que mejora el corazón y el colesterol aparece con lo que ya haces: caminar. No hace falta correr para tenerlo.</li><li style="margin-bottom:9px;">El ejercicio aeróbico regular es de las cosas con más respaldo científico para la ansiedad. No es una frase motivacional: se mide.</li></ul></div></details>
+  <details><summary>Hacerlo bien sin complicarse</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Bajar el peso despacio, contando dos segundos, entrena tanto como subirlo. Casi todo el mundo suelta la vuelta y se deja media serie ahí.</li><li style="margin-bottom:9px;">Mejor menos peso y recorrido entero que mucho peso y medio recorrido.</li><li style="margin-bottom:9px;">Respira normal. Aguantar el aire sube la tensión de golpe y puede marearte.</li><li style="margin-bottom:9px;">Estirar en frío antes de entrenar no evita lesiones y te deja algo más flojo. Los estiramientos van al final o en casa.</li><li style="margin-bottom:9px;">Calentar no es estirar: es hacer lo mismo que vas a hacer, más suave y con menos peso.</li><li style="margin-bottom:9px;">Si tienes que dar tirones o balancearte para mover el peso, sobra peso. Lo que hace efecto es el músculo, no el impulso.</li><li style="margin-bottom:9px;">Un dolor punzante en una articulación no son agujetas. Ahí se para, se baja peso o se cambia de ejercicio.</li><li style="margin-bottom:9px;">Las agujetas no son ácido láctico: ese se va en menos de una hora. Son microroturas normales y aparecen al día siguiente o a los dos días.</li><li style="margin-bottom:9px;">Tener agujetas no significa que el entreno fuera bueno, ni no tenerlas que fuera malo.</li><li style="margin-bottom:9px;">Con agujetas se puede entrenar: calienta más, haz la primera serie más ligera y decide ahí. Moverse las alivia antes que quedarse quieto. Salen fuertes cuando subes mucho de golpe y casi desaparecen al repetir el mismo peso.</li><li style="margin-bottom:9px;">El orden de los ejercicios da bastante igual. Empieza por la máquina que esté libre.</li><li style="margin-bottom:9px;">Los espejos del gimnasio no son para mirarse: son para ver la técnica. Usarlos es lo normal.</li></ul></div></details>
+  <details><summary>Descanso, sueño y recuperación</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Dormir mal baja la fuerza al día siguiente y sube el hambre. Si una semana no avanzas, mira el sueño antes que el entreno.</li><li style="margin-bottom:9px;">Descansar entre 1 y 3 minutos entre series te deja hacer más repeticiones. Ir con prisa hace la sesión más corta, no mejor.</li><li style="margin-bottom:9px;">No existe ninguna ventana de 30 minutos que cerrar después de entrenar. Comer en las horas siguientes es suficiente.</li><li style="margin-bottom:9px;">Un día de descanso no es un día perdido: es cuando el cuerpo hace el trabajo que le pediste.</li><li style="margin-bottom:9px;">Entrenar muy tarde puede costarte dormir. Si sales pasadas las once, cena algo ligero y baja revoluciones antes de acostarte.</li><li style="margin-bottom:9px;">El alcohol de una noche no rompe nada, pero empeora el sueño, y con el sueño se resiente la recuperación de los días siguientes.</li></ul></div></details>
+  <details><summary>Comer alrededor del entreno</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">La proteína repartida entre las comidas del día cunde más que toda junta en una.</li><li style="margin-bottom:9px;">No hace falta batido: pollo, pescado, huevo, legumbre o lácteos hacen lo mismo y además llenan.</li><li style="margin-bottom:9px;">Con el estómago del todo vacío te quedas flojo; recién comido, pesado. Algo pequeño una hora antes es el punto.</li><li style="margin-bottom:9px;">Perder un poco de líquido ya baja el rendimiento, y la sed llega tarde. Lleva la botella y bebe aunque no tengas ganas.</li><li style="margin-bottom:9px;">La creatina es el suplemento con más estudios detrás y de los más baratos que hay. Si te interesa, es de las cosas que puedes comentar en tu próxima consulta.</li><li style="margin-bottom:9px;">Comer más proteína no hace músculo por sí solo: hace falta el estímulo del entreno. Y al revés tampoco: entrenar sin comer suficiente tampoco cuaja.</li></ul></div></details>
+  <details><summary>Gimnasio y cabeza</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Nadie se acuerda de lo que hizo el de al lado. Al salir, la gente no recuerda a nadie.</li><li style="margin-bottom:9px;">Lo que más pesa en el resultado no es qué ejercicios haces: es cuántas semanas seguidas los haces.</li><li style="margin-bottom:9px;">La música alta sube un poco el rendimiento y hace que el esfuerzo se sienta menos duro. No es cosa tuya, está medido.</li><li style="margin-bottom:9px;">Ir y hacer solo la mitad sigue contando. La sesión que existe le gana siempre a la perfecta que no haces.</li><li style="margin-bottom:9px;">No hace falta ropa técnica, ni guantes, ni cinturón. Toalla, agua y zapatillas.</li><li style="margin-bottom:9px;">El peso que mueves no dice nada de nadie. En una misma máquina, dos personas del mismo tamaño pueden estar en números muy distintos por pura palanca.</li></ul></div></details>
+  <div class="quiet">Si algo de aquí choca con lo que te diga tu médico o tu fisio, manda lo suyo: esto es información general, no una valoración de tu caso.</div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-corazon"/></svg></span>Con el Apple Watch</summary><div class="ayuda-cuerpo">
+  <p class="lead">Esta app no puede hablar con el reloj: una web no tiene acceso a Salud, eso solo lo pueden hacer las apps de la App Store. Pero no hace falta que hablen para usar las dos a la vez.</p>
+  <ul style="font-size:var(--t-base);">
+    <li><b>Al entrar:</b> en el reloj, app Entreno → <b>Fuerza tradicional</b>. Los días de solo cinta, <b>Caminata en interior</b>.</li>
+    <li><b>Para empezarlo de un toque:</b> pon el complemento de <b>Entreno</b> en la esfera del reloj (mantén pulsada la esfera → Editar → Complementos).</li>
+    <li><b>Durante:</b> el reloj mide pulso y calorías; aquí van los pesos, las repeticiones y los descansos.</li>
+    <li><b>Al salir:</b> para el entreno del reloj. Anillos e historial de Salud se llenan igual que con Hevy.</li>
+  </ul>
+  <div class="quiet">Lo que pierdes respecto a Hevy es ver las series en la muñeca. Lo que ganas es el plan para gimnasio lleno, la progresión que va sola y un registro sin culpa. Apunta solo en una de las dos: en las dos a la vez acabas dejando ambas.</div></div></details>
+  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-nota"/></svg></span>Que te avise el iPhone</summary><div class="ayuda-cuerpo">
+  <p class="lead">Esta app no puede mandarte notificaciones: una web necesita un servidor propio para eso, y montarlo no compensa para lo poco que aporta. Pero el iPhone ya sabe hacerlo, y mejor:</p>
+  <button class="btn-main" onclick="abrirCalendario()"><svg class="ic-v" aria-hidden="true"><use href="#i-reloj"/></svg>Poner mis entrenos en el calendario</button>
+  <p style="font-size:var(--t-xs); color:var(--muted); margin:8px 0 14px;">Crea un evento cada semana en tus días, con aviso antes. El iPhone te avisa aunque no abras la app. Si prefieres hacerlo a mano:</p>
+  <ul style="font-size:var(--t-base);">
+    <li><b>Una alarma normal, repetida.</b> Reloj → Alarma → repetir los días que entrenas, con la etiqueta que quieras. Es lo más simple y lo que menos falla.</li>
+    <li><b>Un evento en el calendario</b>, semanal, con aviso 30 minutos antes. Tiene la ventaja de que ocupa el hueco y ves que ese rato ya está pillado.</li>
+    <li><b>Un Atajo no sirve aquí:</b> la app Atajos abre las direcciones en Safari, y en el iPhone Safari es otra copia de la app, sin tus datos. Para que te avise, mejor la alarma o el calendario.</li>
+  </ul>
+  <div class="quiet">
+    Consejo sobre la hora del aviso: <b>ponlo cuando aún puedes decidir</b>, no cuando ya llegas tarde. Si el plan es el viernes al salir de trabajar, la alarma a las 14:45, no a las 15:30.
+  </div>
+
+  <h3>Lo que llevas encima</h3>
+  <p style="font-size:var(--t-base);">Toalla, botella de agua y zapatillas. Ya está — no necesitas ropa especial ni nada más. Hay duchas. Pregunta el primer día si hay taquillas y si necesitan candado propio, que eso cambia de un sitio a otro. Lleva la botella llena de casa por si no hay fuente.</p>
+  <p style="font-size:var(--t-sm); color:var(--muted);">La noche antes de cada día de gimnasio, Hoy te enseña la lista para ir marcándola. Se cambia desde ahí.</p>
+</div></details>
+</div>
 <!-- ==================== SEMANA ==================== -->
 <div id="tab-semana" class="tabpanel">
   <h2><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg></span>Cómo va</h2>
@@ -1796,12 +1786,12 @@
 </footer>
 </main>
 
+<input type="file" id="inpFotoMaq" accept="image/*" capture="environment" hidden onchange="fotoElegida(this)">
 <nav class="bottomnav" id="tabnav">
   <button class="active" onclick="showTab('hoy', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-sol"/></svg></span>Hoy</button>
-  <button onclick="showTab('rutina', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg></span>Rutina</button>
-  <button onclick="showTab('guia', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Guía</button>
-  <button onclick="showTab('volver', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-volver"/></svg></span>Volver</button>
+  <button onclick="showTab('rutina', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg></span>Máquinas</button>
   <button onclick="showTab('semana', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg></span>Semana</button>
+  <button onclick="showTab('guia', this)"><span class="ic"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Ayuda</button>
 </nav>
 
 <script src="rescate.js"></script>
@@ -2275,7 +2265,7 @@ const DIAS_LARGOS = ['domingo','lunes','martes','miércoles','jueves','viernes',
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
 /* Por defecto: martes y jueves fuerza, viernes flexible, sábado cinta. Editable. */
-const DIAS_DEFECTO = { fijos:[2,4], flex:[5], cinta:[6] };
+const DIAS_DEFECTO = { fijos:[1,3,5], flex:[], cinta:[] };
 const DESCANSO_DEFECTO = 'auto';
 /* Los que mueven más peso: con ellos, descansar 90 s en vez de 60 da más
    repeticiones en las series siguientes. En los demás no compensa esperar. */
@@ -3042,10 +3032,9 @@ function renderAforo(){
       '<div class="aforo-txt"><b>' + titulo + '</b><p>' + texto + '</p>' + boton + '</div>' +
     '</div>';
   const hoy = new Date();
-  const tranquilo = tipoDeDia(hoy) === 'libre' || esSesion(getLog()[hoyKey()]);
-  cont.innerHTML = tranquilo
-    ? '<details class="aforo-plegado"><summary>¿Cómo está el gimnasio ahora?</summary>' + tarjeta + '</details>'
-    : tarjeta;
+  /* Siempre plegado en una línea (rediseño de Hoy): a un toque, sin empujar
+     la sesión hacia abajo. El titular va en la propia línea. */
+  cont.innerHTML = '<details class="aforo-plegado"><summary>Gimnasio ahora: ' + titulo + '</summary>' + tarjeta + '</details>';
 }
 
 /* ===== Los tres botones de rescate en Hoy ===== */
@@ -3163,6 +3152,12 @@ function renderHoy(){
   const bRespira  = '<button class="btn-second" onclick="abrirRespira()">' + ic('i-respirar') + 'Antes de esto, un minuto de respiración</button>';
   const bYaEsta   = '<button class="btn-second" onclick="marcar(\'fuerza\')">Ya la he hecho, márcala sin más</button>';
 
+  /* Rediseño: como mucho un botón grande, uno secundario y la salida. El
+     resto de opciones (caminar, respirar, descansar…) están dentro de
+     "Hoy se me tuerce", que es justo donde se buscan. */
+  const bMinimaV  = '<button class="btn-second" onclick="empezarSesion(\'minima\')">' + ic('i-rayo') + 'Versión mínima · unos ' + minutosPlan('minima') + ' min</button>';
+  const bYaEstaL  = (tipoMarca) => '<button class="btn-undo hoy-yaesta" onclick="marcar(\'' + tipoMarca + '\')">Ya lo he hecho sin la app, márcalo</button>';
+  const bSeTuerce = '<button class="btn-escape" onclick="toggleEscape()">' + ic('i-agobio') + 'Hoy se me tuerce</button>';
   if(marcado){
     acciones.innerHTML =
       '<div class="actions">' +
@@ -3174,30 +3169,27 @@ function renderHoy(){
     acciones.innerHTML =
       '<div class="actions">' +
         (enCasa ? bEmpezarM : '<button class="btn-main" onclick="marcar(\'reconocimiento\')">' + ic('i-brujula') + 'He ido a ver las máquinas</button>') +
-        (enCasa ? bCompleta : bEmpezarM) +
-        bCaminar + bRespira +
-      '</div>' + bEscape;
+        (enCasa ? '' : bMinimaV) +
+      '</div>' + bSeTuerce;
   } else if(tipo === 'cinta'){
     acciones.innerHTML =
       '<div class="actions">' +
         '<button class="btn-main" onclick="empezarCinta()">' + ic('i-play') + 'Empezar la cinta</button>' +
-        '<button class="btn-second" onclick="marcar(\'cinta\')">Ya la he hecho, márcala sin más</button>' +
-        bCaminar + bRespira +
-      '</div>' + bEscape;
+        bCaminar +
+      '</div>' + bSeTuerce + bYaEstaL('cinta');
   } else if(tipo === 'libre'){
     acciones.innerHTML =
-      '<div class="actions">' + bCaminar +
+      '<div class="actions">' + bCaminar + '</div>' +
+      '<details class="hoy-libre"><summary>¿Te apetece algo más?</summary><div class="actions">' +
         '<button class="btn-second" onclick="empezarCinta()">' + ic('i-cinta') + 'Hacer cinta</button>' +
         '<button class="btn-second" onclick="empezarSesion(\'fuerza\')">' + ic('i-pesa') + 'Hacer fuerza</button>' +
         '<button class="btn-second" onclick="abrirEstira()">' + ic('i-respirar') + 'Estirar 7 minutos</button>' +
-        bRespira +
-      '</div>';
+      '</div></details>';
   } else {
     acciones.innerHTML =
       '<div class="actions">' +
-        (reentrada ? bEmpezarM + bCompleta : bEmpezar + bMinima) +
-        bYaEsta + bRespira +
-      '</div>' + bEscape;
+        (reentrada ? bEmpezarM + bCompleta : bEmpezar + bMinimaV) +
+      '</div>' + bSeTuerce + bYaEstaL('fuerza');
   }
 
   renderManana();
@@ -3578,7 +3570,11 @@ function marcarDia(key, tipo){
   renderHoy();
   renderSemana();
 }
-function toggleEscape(){ document.getElementById('escapeCard').classList.toggle('show'); }
+function toggleEscape(){
+  const c = document.getElementById('escapeCard');
+  const abre = c.classList.toggle('show');
+  if(abre) setTimeout(() => c.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+}
 
 
 /* ===================== CHISPA =====================
@@ -4098,7 +4094,7 @@ function pintarSesionDentro(){
 
   body.innerHTML =
     '<h2 class="ses-nombre">' + esc(ej.nombre) + '</h2>' +
-    '<p class="ses-alias">' + esc(ej.alias) + ' · ' + esc(repsTexto(ej)) + '</p>' +
+    '<p class="ses-alias">' + esc(ej.alias) + ' · ' + esc(repsTexto(ej)) + '</p>' + fotoSesionHTML(ej) +
     '<div class="ses-recuerda"><b>Lo único que importa:</b> ' + esc(ej.clave) + '</div>' +
     /* Entrenando, lo que se toca va arriba: series, peso y repeticiones.
        Cómo se hace va plegado; abierto solo mientras no hay peso apuntado. */
@@ -4120,13 +4116,17 @@ function pintarSesionDentro(){
         (pendientes().filter(i => i !== S.iEj).length ? 'Está ocupada: hago otra y vuelvo' : 'Saltar este ejercicio') + '</button>' +
       (getLugar() === 'gym' ? '<button class="btn-second" onclick="noSeQueMaquina()">' + ic('i-info') + 'No sé cuál es esta máquina</button>' : '') +
     '</div>';
+  pintarFotos(body);
 }
 
 /* Salida de emergencia desde dentro de la sesión: cierra, lleva a la Guía de
    máquinas y deja marcado lo que ya llevaba hecho. Es el momento de más apuro
    posible, así que no pregunta nada ni pierde el progreso. */
 function noSeQueMaquina(){
+  /* Antes cerraba la sesión y te mandaba a la Guía. Ahora abre la ficha de
+     la máquina encima, sin perder nada: al cerrarla sigues donde estabas. */
   const ej = S.lista[S.iEj];
+  if(ej && todasMaquinas().some(x => x.id === ej.id)) return abrirFicha(ej.id);
   salirSesion();
   showTabByName('guia');
   if(ej) toast('Busca: ' + ej.alias);
@@ -4773,9 +4773,10 @@ function posponerAvisoCopia(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
-    { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Guía › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
+    { id:'2026-12-06', t:'<b>App más ordenada.</b> Ahora son 4 pestañas: Hoy, Máquinas, Semana y Ayuda. En Máquinas, toca una para ver cómo se usa y hazle una foto en Les Corts o en Mataró para reconocerla. Lo de \'Volver\' está dentro de Ayuda.' },
+    { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Ayuda › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
     { id:'2026-11-24b', t:'<b>Horas de Les Corts con datos reales:</b> las franjas y el aviso de Hoy salen ahora del medidor de ocupación de la app de Anytime. Hoy te dice cuánta gente suele haber a esa hora. Lo más vacío: noches entre semana, viernes por la noche y tardes de fin de semana.' },
-    { id:'2026-11-24', t:'<b>Gimnasio nuevo: Anytime Fitness.</b> La app ya sabe que es 24 horas y que vas sobre todo al de Les Corts y a veces al de Mataró (Guía › Tus dos gimnasios). Ojo: tus pesos apuntados son de las máquinas de antes, así que las primeras sesiones empieza con menos.' },
+    { id:'2026-11-24', t:'<b>Gimnasio nuevo: Anytime Fitness.</b> La app ya sabe que es 24 horas y que vas sobre todo al de Les Corts y a veces al de Mataró (Ayuda › Tus dos gimnasios). Ojo: tus pesos apuntados son de las máquinas de antes, así que las primeras sesiones empieza con menos.' },
     { id:'2026-11-10b', t:'<b>Todo cambiado, también la forma:</b> Hoy empieza con un bloque de lado a lado con el titular en grande y la semana en siete casillas con su fecha. Las salidas son cuatro fichas de color bajo «Si hoy se tuerce», los botones son píldoras y la barra de abajo es una cápsula que flota.' },
     { id:'2026-11-09', t:'<b>Nuevo diseño con más color,</b> y una cosa nueva: si llevas una semana o más sin entrenar, Hoy te propone la <b>vuelta suave</b> (tres ejercicios, sin subir pesos, sin cinta) en vez de la sesión de siempre.' },
     { id:'2026-11-01', t:'<b>Diseño más sobrio:</b> el color se queda solo para tus datos (la semana dibujada con tu acento). Todo lo demás es papel y tinta, con el botón principal casi negro, los iconos sueltos y las cifras como texto. Las etiquetas ya no van en mayúsculas pequeñas.' },
@@ -6260,22 +6261,177 @@ function previewSesionHTML(){
   }).join('');
   return '<div class="card hoy-aviso pv"><b>Tu sesión de hoy</b><p>' + lista.length + ' ejercicios, unos ' + minutosPlan('fuerza') + ' minutos. La flecha es el peso que toca probar.</p>' + filas + '</div>';
 }
+/* ===================== MÁQUINAS: fichas y fotos =====================
+   Rediseño de diciembre 2026. La pestaña Máquinas abre con una tarjeta por
+   máquina; al tocarla sale su ficha (qué es, cómo se ajusta, cómo se hace).
+   Cada máquina puede llevar una foto hecha por ti en cada gimnasio, porque
+   en Les Corts y en Mataró no son de la misma marca. Las fotos se guardan
+   solo en este móvil (IndexedDB): no se sincronizan ni salen de aquí. */
+const FOTO_GYMS = [{ id:'lescorts', nombre:'Les Corts' }, { id:'mataro', nombre:'Mataró' }];
+const fotoURLs = {};          // clave -> objectURL ya cargada (o '' si no hay)
+let fotoDBp = null;
+function fotoDB(){
+  if(fotoDBp) return fotoDBp;
+  fotoDBp = new Promise((res, rej) => {
+    if(!('indexedDB' in window)) return rej(new Error('sin indexedDB'));
+    const r = indexedDB.open('ejercicio-fotos', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('fotos');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return fotoDBp;
+}
+function fotoOp(modo, fn){
+  return fotoDB().then(db => new Promise((res, rej) => {
+    const tx = db.transaction('fotos', modo);
+    const req = fn(tx.objectStore('fotos'));
+    tx.oncomplete = () => res(req && req.result);
+    tx.onerror = () => rej(tx.error);
+  }));
+}
+function fotoClave(id, gym){ return id + '@' + gym; }
+function fotoURL(id, gym){
+  const k = fotoClave(id, gym);
+  if(k in fotoURLs) return Promise.resolve(fotoURLs[k]);
+  return fotoOp('readonly', st => st.get(k)).then(blob => {
+    fotoURLs[k] = blob ? URL.createObjectURL(blob) : '';
+    return fotoURLs[k];
+  }).catch(() => '');
+}
+/* La de Les Corts primero, que es tu gimnasio de base. */
+function fotoCualquiera(id){
+  return fotoURL(id, 'lescorts').then(u => u || fotoURL(id, 'mataro'));
+}
+/* Rellena los huecos de foto que haya en la página: <img data-foto="id" data-gym="...">. */
+function pintarFotos(raiz){
+  Array.prototype.forEach.call((raiz || document).querySelectorAll('[data-foto]'), el => {
+    const id = el.getAttribute('data-foto'), gym = el.getAttribute('data-gym');
+    (gym ? fotoURL(id, gym) : fotoCualquiera(id)).then(u => {
+      if(u){ el.style.backgroundImage = 'url("' + u + '")'; el.classList.add('con-foto'); }
+      else { el.style.backgroundImage = ''; el.classList.remove('con-foto'); }
+    });
+  });
+}
+/* Reduce la foto antes de guardarla: una foto del iPhone pesa 3-5 MB y aquí
+   con 1000 px de lado sobra para reconocer una máquina. */
+function reducirFoto(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1000, esc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * esc); c.height = Math.round(img.naturalHeight * esc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error('sin foto')), 'image/jpeg', 0.78);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('no se pudo leer')); };
+    img.src = url;
+  });
+}
+let fotoPendiente = null;
+function hacerFotoMaq(id, gym){
+  fotoPendiente = { id:id, gym:gym };
+  const inp = document.getElementById('inpFotoMaq');
+  inp.value = '';
+  inp.click();
+}
+function fotoElegida(inp){
+  const f = inp.files && inp.files[0];
+  const p = fotoPendiente;
+  if(!f || !p) return;
+  reducirFoto(f).then(blob => fotoOp('readwrite', st => st.put(blob, fotoClave(p.id, p.gym))).then(() => {
+    const k = fotoClave(p.id, p.gym);
+    if(fotoURLs[k]) URL.revokeObjectURL(fotoURLs[k]);
+    fotoURLs[k] = URL.createObjectURL(blob);
+    toast('Foto guardada en este móvil');
+    renderMisMaquinas();
+    if(fichaAbierta === p.id) abrirFicha(p.id, p.gym);
+  })).catch(() => toast('No se ha podido guardar la foto'));
+}
+function borrarFotoMaq(id, gym){
+  const k = fotoClave(id, gym);
+  fotoOp('readwrite', st => st.delete(k)).then(() => {
+    if(fotoURLs[k]) URL.revokeObjectURL(fotoURLs[k]);
+    fotoURLs[k] = '';
+    renderMisMaquinas();
+    abrirFicha(id, gym);
+  }).catch(() => {});
+}
+
+function todasMaquinas(){ return EJERCICIOS_GYM.concat(EJERCICIOS_EXTRA); }
 function renderMisMaquinas(){
   const el = document.getElementById('misMaquinasBox');
   if(!el) return;
-  const pesos = getPesos(), aj = getAjustesMaq();
-  const tarjetas = EJERCICIOS_GYM.concat(EJERCICIOS_EXTRA).map(e => {
+  const pesos = getPesos();
+  const tarjetas = todasMaquinas().map(e => {
     const u = ultimoRegistro(e.id);
-    let grande;
-    if(e.sinPeso){ const g = getAguante()[e.id]; grande = '<b>' + (g >= 30 ? g : 30) + '</b><span>s</span>'; }
-    else grande = pesos[e.id] ? '<b>' + String(pesos[e.id]).replace('.', ',') + '</b><span>kg</span>' : '<b class="maq-vacio">—</b>';
-    const ultima = u ? 'Última vez: ' + esc(detalleSeries(u.x).replace(/ repeticiones/, '')) + ' · ' + u.f.slice(8) + '/' + u.f.slice(5, 7) : 'Aún sin registrar';
-    return '<div class="maq"><div class="maq-n">' + esc(e.nombre) + '</div><div class="maq-kg">' + grande + '</div><div class="maq-u">' + ultima + '</div>' +
-      (aj[e.id] ? '<div class="maq-a">' + esc(aj[e.id]) + '</div>' : '') + '</div>';
+    let dato;
+    if(e.sinPeso){ const g = getAguante()[e.id]; dato = (g >= 30 ? g : 30) + ' s'; }
+    else dato = pesos[e.id] ? String(pesos[e.id]).replace('.', ',') + ' kg' : '';
+    const ultima = u ? 'Última vez ' + u.f.slice(8) + '/' + u.f.slice(5, 7) : '';
+    const etiqueta = e.turno ? '<span class="maq-turno">Se turna</span>' : '';
+    return '<button class="maq maq-ficha" onclick="abrirFicha(\'' + e.id + '\')">' +
+      '<span class="maq-img" data-foto="' + e.id + '">' + animHTML(e) + '</span>' +
+      '<span class="maq-n">' + esc(e.nombre) + etiqueta + '</span>' +
+      '<span class="maq-pone">' + esc(e.alias.replace(/^En la máquina pone /, '')) + '</span>' +
+      ((dato || ultima) ? '<span class="maq-u">' + [dato ? '<b>' + dato + '</b>' : '', ultima].filter(Boolean).join(' · ') + '</span>' : '') +
+    '</button>';
   }).join('');
-  el.innerHTML = '<h3 style="margin:22px 0 10px;">Tus máquinas</h3><div class="maq-grid">' + tarjetas + '</div>' +
-    '<p class="lead" style="font-size:var(--t-xs); margin:8px 0 0;">Tus pesos, lo que hiciste la última vez y cómo dejas cada máquina. Para mirarlo en el gimnasio sin abrir cada ejercicio.</p>';
+  el.innerHTML = '<div class="maq-grid maq-grid-fichas">' + tarjetas + '</div>';
+  pintarFotos(el);
+  activarAnimaciones();
 }
+
+let fichaAbierta = null;
+function abrirFicha(id, gym){
+  const e = todasMaquinas().find(x => x.id === id);
+  if(!e) return;
+  fichaAbierta = id;
+  gym = gym || 'lescorts';
+  const aj = getAjustesMaq()[id];
+  const u = ultimoRegistro(id);
+  const g = FOTO_GYMS.find(x => x.id === gym) || FOTO_GYMS[0];
+  const pestanas = FOTO_GYMS.map(x =>
+    '<button class="' + (x.id === gym ? 'active' : '') + '" onclick="abrirFicha(\'' + id + '\',\'' + x.id + '\')">' + x.nombre + '</button>').join('');
+  const k = fotoClave(id, gym);
+  const hay = !!fotoURLs[k];
+  const cuerpo =
+    '<h2 class="ses-nombre">' + esc(e.nombre) + '</h2>' +
+    '<p class="ses-alias">' + esc(e.alias) + ' · ' + esc(repsTexto(e)) + '</p>' +
+    (e.sinPeso ? '' :
+      '<div class="ficha-foto">' +
+        '<div class="ficha-gyms" role="tablist">' + pestanas + '</div>' +
+        '<div class="ficha-img" data-foto="' + id + '" data-gym="' + gym + '">' +
+          '<span class="ficha-vacia">' + ic('i-maquina') + 'Aún no tienes foto de esta máquina en ' + g.nombre + '.<br>Hazle una cuando estés allí y la reconocerás a la primera.</span></div>' +
+        '<div class="ficha-foto-btns">' +
+          '<button class="btn-second" onclick="hacerFotoMaq(\'' + id + '\',\'' + gym + '\')">' + ic('i-mas') + (hay ? 'Cambiar la foto' : 'Hacer foto en ' + g.nombre) + '</button>' +
+          (hay ? '<button class="btn-undo" onclick="borrarFotoMaq(\'' + id + '\',\'' + gym + '\')">Quitar la foto</button>' : '') +
+        '</div>' +
+        '<p class="ficha-nota">La foto se queda solo en este móvil.</p>' +
+      '</div>') +
+    animHTML(e) +
+    '<div class="ses-recuerda"><b>Lo único que importa:</b> ' + esc(e.clave) + '</div>' +
+    '<div class="ex-field"><div>Qué es la máquina</div>' + esc(e.maquina) + '</div>' +
+    '<div class="ex-field"><div>Cómo se ajusta</div>' + esc(e.ajuste) + (aj ? '<br><b>Tú la dejas así:</b> ' + esc(aj) : '') + '</div>' +
+    '<div class="ex-field"><div>Cómo se hace</div><ol>' + e.pasos.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol></div>' +
+    '<div class="ex-check"><b>Va bien si:</b> ' + esc(e.bien) + '</div>' +
+    '<div class="ex-cross"><b>Ojo si:</b> ' + esc(e.mal) + '</div>' +
+    (e.alternativa ? '<details class="ses-alt"><summary>¿Está ocupada?</summary><div class="content">' + e.alternativa + '</div></details>' : '') +
+    '<div class="ex-field"><div>Para qué sirve</div>' + esc(e.musculo) + '</div>' +
+    (u ? '<div class="quiet">Última vez (' + u.f.slice(8) + '/' + u.f.slice(5, 7) + '): ' + esc(detalleSeries(u.x)) + '</div>' : '');
+  abrirSheet('i-maquina', 'Máquina', cuerpo);
+  pintarFotos(document.getElementById('sheetScroll'));
+  activarAnimaciones();
+}
+
+/* En la sesión, si tienes foto de la máquina, sale arriba en pequeño. */
+function fotoSesionHTML(ej){
+  if(!ej || ej.sinPeso || !todasMaquinas().some(x => x.id === ej.id)) return '';
+  return '<div class="ses-foto" data-foto="' + ej.id + '" onclick="abrirFicha(\'' + ej.id + '\')"></div>';
+}
+
 function diasSinEntrenar(){
   const log = getLog(), hoy = hoyKey();
   const ks = Object.keys(log).filter(k => log[k] && log[k] !== 'descanso' && k <= hoy).sort();
@@ -6306,13 +6462,18 @@ function hoyExtraRender(tipo, marcado){
       '<p>Llevas ' + sinDias + ' días sin entrenar y no pasa nada. Hoy, vuelta suave: los tres primeros ejercicios, los pesos de siempre sin subir nada y sin cinta. Si notas que cuesta, baja un 10-20 %. Cuenta igual.</p>' +
       '<button class="btn-main" onclick="empezarSuave()">Empezar la vuelta suave</button></div>';
   }
+  /* El aviso de medirse va aparte, debajo de los botones: es una vez al mes
+     y no debe empujar "Empezar" fuera de la pantalla. */
+  let m = '';
   if(!vuelta && medirPendiente()){
-    h += '<div class="card hoy-aviso"><b>Toca medirte este mes.</b>' +
+    m += '<div class="card hoy-aviso"><b>Toca medirte este mes.</b>' +
       '<p>Cintura, pecho, brazo y muslo: un minuto, una vez al mes. Es la forma de ver si cambias de verdad: el espejo engaña, la cinta no.</p>' +
       '<button class="btn-second" onclick="abrirMedidas()">Medirme ahora</button>' +
       '<button class="btn-undo" onclick="medirPosponer()">Ahora no, recuérdamelo dentro de una semana</button></div>';
   }
   el.innerHTML = h;
+  const elM = document.getElementById('hoyMedirMes');
+  if(elM) elM.innerHTML = m;
 }
 function renderCierres(){
   const el = document.getElementById('cierresBox');
@@ -7292,9 +7453,15 @@ function renderSemanaDias(){
           'onclick="toggleExtraDia(&quot;' + key + '&quot;,&quot;' + t + '&quot;)">' + ic(etiqueta(t).ico) + etiqueta(t).corto + '</button>').join('') +
         '</div>'
       : '';
-    html += '<div class="dia-fila"><div class="dl">' + DIAS_LARGOS[d.getDay()] + ' ' + d.getDate() +
-            (key === hoy ? ' <em>· hoy</em>' : '') + '</div>' +
-            '<div class="opts dias" role="radiogroup">' + opciones + '</div>' + extras + '</div>';
+    /* Rediseño: un día por línea, plegado. Antes eran 7 tarjetas con 7 botones
+       cada una (casi 50 botones a la vista). Solo hoy sale abierto. Un día sin
+       nada se escribe en gris y sin más: no es un fallo. */
+    const res = actual ? etiqueta(actual).corto : 'Sin marcar';
+    const extrasTxt = ['cinta', 'caminar'].filter(t => t !== actual && tieneExtra(key, t)).map(t => ' + ' + etiqueta(t).corto.toLowerCase()).join('');
+    html += '<details class="dia-fila dia-plegado"' + (key === hoy ? ' open' : '') + '><summary><span class="dl">' + DIAS_LARGOS[d.getDay()] + ' ' + d.getDate() +
+            (key === hoy ? ' <em>· hoy</em>' : '') + '</span><span class="dia-res' + (actual ? ' hecho' : '') + '">' +
+            (actual && etiqueta(actual).ico ? ic(etiqueta(actual).ico) : '') + esc(res + extrasTxt) + '</span></summary>' +
+            '<div class="opts dias" role="radiogroup">' + opciones + '</div>' + extras + '</details>';
   }
   document.getElementById('semanaDias').innerHTML = html;
 }
@@ -8064,9 +8231,10 @@ function showTab(name, btn){
   setLS(K.tab, name);
   rellenarMinutos();
   if(name === 'rutina') renderMisMaquinas();
-  if(name === 'volver') pintarVolver();
 }
-const TABS = ['hoy','rutina','guia','volver','semana'];
+/* Desde el rediseño de diciembre son 4 pestañas. "Volver" vive ahora dentro
+   de Ayuda como una sección plegada: si algo pide 'volver', se abre esa. */
+const TABS = ['hoy','rutina','semana','guia'];
 /* Los minutos que se ven en la Guía salen del mismo cálculo que usa la sesión. */
 function rellenarMinutos(){
   try{
@@ -8074,6 +8242,12 @@ function rellenarMinutos(){
   }catch(e){}
 }
 function showTabByName(name){
+  if(name === 'volver'){
+    showTabByName('guia');
+    const sec = document.getElementById('secVolver');
+    if(sec){ sec.open = true; pintarVolver(); setTimeout(() => sec.scrollIntoView({ block:'start' }), 50); }
+    return;
+  }
   const i = TABS.indexOf(name);
   if(i < 0) return;
   showTab(name, document.querySelectorAll('#tabnav button')[i]);
