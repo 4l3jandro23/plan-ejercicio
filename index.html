@@ -1265,6 +1265,15 @@
     </div>
 
     <div class="settings-row">
+      <div class="lbl">Rutina de fuerza</div>
+      <div class="style-options" id="rutinaOpts">
+        <button class="style-opt" data-rutina="dividida" onclick="setRutina('dividida')">Dividida por días</button>
+        <button class="style-opt" data-rutina="entero" onclick="setRutina('entero')">Cuerpo entero</button>
+      </div>
+      <div class="settings-hint">Dividida: lunes piernas, miércoles pecho-hombro-tríceps, viernes espalda-bíceps. Cuerpo entero: las mismas máquinas los tres días.</div>
+    </div>
+
+    <div class="settings-row">
       <div class="lbl">Descanso entre series</div>
       <div class="style-options" id="descansoOpts">
         <button class="style-opt" data-seg="auto" onclick="setDescanso('auto')">Auto</button>
@@ -1471,6 +1480,7 @@
   <div id="vistaGym">
   <div id="misMaquinasBox"></div>
     <details class="ayuda-sec rutina-mas"><summary>Cómo funciona tu rutina</summary><div class="ayuda-cuerpo">
+    <div class="tip" style="margin-top:0;"><b>Si usas la rutina dividida</b> (Ajustes › Rutina de fuerza), cada día haces 4 máquinas: lunes piernas, miércoles pecho-hombro-tríceps y viernes espalda-bíceps. Lo de abajo (calentar, la regla del peso, la cinta al final) vale igual.</div>
     <div id="fasesBox"></div>
     <div class="quiet">
       Las cuatro máquinas son de <b>placas con pin</b>, las del circuito de máquinas. Si no tienes claro cuáles son, están explicadas en la pestaña <b>Ayuda</b>.
@@ -1925,6 +1935,23 @@ const EJERCICIOS_GYM = [
 const FASE_EXTRAS = 6;
 const EJERCICIOS_EXTRA = [
   {
+    id:'extension', nombre:'Extensión de cuádriceps',
+    alias:'En la máquina pone "Leg Extension"', series:3, reps:'10-15 repeticiones',
+    musculo:'La parte de delante del muslo (el cuádriceps). Junto con la prensa, es lo que más trabaja la pierna en tu día de piernas.',
+    maquina:'Te sientas con las piernas colgando y estiras las rodillas empujando con la parte de delante de los tobillos un rodillo acolchado.',
+    ajuste:'Mueve el respaldo hasta que la rodilla quede justo a la altura del eje de giro de la máquina (suele tener un punto de color). El rodillo, apoyado encima del tobillo, no en el pie.',
+    pasos:[
+      'Siéntate con la espalda pegada al respaldo y agarra las asas de los lados.',
+      'Pon el rodillo justo encima de los tobillos, por delante.',
+      'Estira las piernas en un segundo hasta dejarlas casi rectas, sin dar un golpe.',
+      'Baja despacio, contando dos segundos, sin dejar que el peso choque abajo.'
+    ],
+    bien:'Notas el esfuerzo en la parte de delante del muslo.',
+    mal:'Si se te levanta el culo del asiento o das un golpe arriba, el peso es demasiado. Bájalo.',
+    clave:'Rodilla a la altura del eje y bajada lenta.',
+    alternativa:'Si está ocupada: haz <b>otra tanda de prensa</b> con los pies un poco más abajo en la plataforma, o <b>sáltatela sin más</b>.'
+  },
+  {
     id:'laterales', turno:'A', nombre:'Elevaciones laterales',
     alias:'En la máquina pone "Lateral Raise"', series:3, reps:'10-15 repeticiones',
     musculo:'La parte de fuera del hombro. Es la que da anchura y hace que la cintura parezca más estrecha: de lo que más cambia cómo te queda una camiseta.',
@@ -2232,6 +2259,7 @@ const VARIANTES_CASA = {
 
 /* ===================== ESTADO ===================== */
 const K = {
+  rutina:'planEjercicioRutina', grupoHoy:'planEjercicioGrupoHoy',
   theme:'planEjercicioTheme', color:'planEjercicioColor', dias:'planEjercicioDias',
   log:'planEjercicioLog', check:'planEjercicioCheckins', lugar:'planEjercicioLugar',
   pesos:'planEjercicioPesos', descanso:'planEjercicioDescanso', tab:'planEjercicioTab',
@@ -2326,6 +2354,61 @@ function extrasDeHoy(){
   const turno = (n - FASE_EXTRAS) % 2 === 0 ? 'A' : 'B';
   return EJERCICIOS_EXTRA.filter(e => e.turno === turno);
 }
+/* ---- Rutina dividida (diciembre 2026) ----
+   Lunes piernas, miércoles pecho-hombro-tríceps, viernes espalda-bíceps.
+   Otro día de la semana toca el grupo siguiente al de tu última sesión, así
+   que si un lunes no vas no pasa nada: el martes o cuando sea, piernas.
+   En Hoy se puede cambiar el grupo del día con un toque (máquinas ocupadas,
+   ganas, lo que sea). Con «Cuerpo entero» en Ajustes vuelve lo de antes. */
+const GRUPOS = {
+  piernas:{ nombre:'Piernas', corto:'Piernas', ids:['prensa','extension','femoral','plancha'] },
+  empuje:{ nombre:'Pecho, hombro y tríceps', corto:'Pecho y hombro', ids:['pecho','hombros','laterales','triceps'] },
+  tiron:{ nombre:'Espalda y bíceps', corto:'Espalda y bíceps', ids:['jalon','remo','biceps','plancha'] }
+};
+const ORDEN_GRUPOS = ['piernas','empuje','tiron'];
+const GRUPO_DIA = { 1:'piernas', 3:'empuje', 5:'tiron' };
+function getRutina(){ return getPref(K.rutina, ['dividida','entero'], 'dividida'); }
+function setRutina(v){ setLS(K.rutina, v); renderAjustes(); renderHoy(); renderMisMaquinas(); toast(v === 'dividida' ? 'Rutina dividida por días' : 'Rutina de cuerpo entero'); }
+function esDividida(){ return getRutina() === 'dividida'; }
+function grupoDeIds(ids){
+  if(ids.indexOf('prensa') !== -1 || ids.indexOf('extension') !== -1) return 'piernas';
+  if(ids.indexOf('pecho') !== -1 || ids.indexOf('hombros') !== -1) return 'empuje';
+  if(ids.indexOf('jalon') !== -1 || ids.indexOf('remo') !== -1) return 'tiron';
+  return '';
+}
+function grupoHoy(){
+  const hoy = hoyKey();
+  const elegido = loadJSON(K.grupoHoy, null);
+  if(elegido && elegido.f === hoy && GRUPOS[elegido.g]) return elegido.g;
+  const dia = new Date().getDay();
+  if(GRUPO_DIA[dia]) return GRUPO_DIA[dia];
+  const todos = getEntrenos();
+  const ks = Object.keys(todos).filter(f => f < hoy && todos[f] && Array.isArray(todos[f].ej)).sort();
+  for(let i = ks.length - 1; i >= 0; i--){
+    const g = grupoDeIds(todos[ks[i]].ej.map(x => x.id));
+    if(g) return ORDEN_GRUPOS[(ORDEN_GRUPOS.indexOf(g) + 1) % 3];
+  }
+  return 'piernas';
+}
+function elegirGrupo(g){
+  if(!GRUPOS[g]) return;
+  saveJSON(K.grupoHoy, { f:hoyKey(), g:g });
+  renderHoy();
+}
+function listaGrupo(g){
+  const cat = EJERCICIOS_GYM.concat(EJERCICIOS_EXTRA);
+  return GRUPOS[g].ids.map(id => cat.find(e => e.id === id)).filter(Boolean);
+}
+/* La lista base del gimnasio para hoy: la del grupo si es dividida. */
+function baseLista(todos){ return (todos === EJERCICIOS_GYM && esDividida()) ? listaGrupo(grupoHoy()) : todos; }
+function listaFuerzaGym(){ return esDividida() ? listaGrupo(grupoHoy()) : conExtras(EJERCICIOS_GYM.slice()); }
+function grupoSelectorHTML(){
+  if(!esDividida() || getLugar() !== 'gym') return '';
+  const g = grupoHoy();
+  return '<div class="grupo-sel"><span>¿Otro grupo hoy? Toca para cambiar</span><div class="grupo-opts">' + ORDEN_GRUPOS.map(x =>
+    '<button class="' + (x === g ? 'active' : '') + '" aria-pressed="' + (x === g) + '" onclick="elegirGrupo(\'' + x + '\')">' + esc(GRUPOS[x].corto) + '</button>').join('') + '</div></div>';
+}
+
 /* Los extras van después del press de hombros y antes de la plancha. */
 function conExtras(lista){
   const extras = extrasDeHoy();
@@ -3180,13 +3263,13 @@ function renderHoy(){
   } else if(tipo === 'libre'){
     acciones.innerHTML =
       '<div class="actions">' + bCaminar + '</div>' +
-      '<details class="hoy-libre"><summary>¿Te apetece algo más?</summary><div class="actions">' +
+      '<details class="hoy-libre"><summary>¿Te apetece algo más?</summary>' + grupoSelectorHTML() + '<div class="actions">' +
         '<button class="btn-second" onclick="empezarCinta()">' + ic('i-cinta') + 'Hacer cinta</button>' +
         '<button class="btn-second" onclick="empezarSesion(\'fuerza\')">' + ic('i-pesa') + 'Hacer fuerza</button>' +
         '<button class="btn-second" onclick="abrirEstira()">' + ic('i-respirar') + 'Estirar 7 minutos</button>' +
       '</div></details>';
   } else {
-    acciones.innerHTML =
+    acciones.innerHTML = grupoSelectorHTML() +
       '<div class="actions">' +
         (reentrada ? bEmpezarM + bCompleta : bEmpezar + bMinimaV) +
       '</div>' + bSeTuerce + bYaEstaL('fuerza');
@@ -3908,10 +3991,11 @@ const DESCANSO_TANDAS = 120;   // 2 min entre las dos tandas de cinta
    ~5 min, para los días de verdad malos) · 'viaje' (4 en casa, 1 serie). */
 function empezarSesion(modo){
   const todos = (modo === 'viaje' || modo === 'casa') ? EJERCICIOS_CASA : ejerciciosActuales();
+  const base = baseLista(todos);
   S.tipo = 'fuerza';
-  if(modo === 'minima' || modo === 'express') S.lista = todos.slice(0,3);
-  else if(modo === 'viaje') S.lista = todos.slice(0,4);
-  else S.lista = (modo === 'fuerza' && todos === EJERCICIOS_GYM) ? conExtras(todos.slice()) : todos.slice();
+  if(modo === 'minima' || modo === 'express') S.lista = base.slice(0,3);
+  else if(modo === 'viaje') S.lista = base.slice(0,4);
+  else S.lista = (modo === 'fuerza' && todos === EJERCICIOS_GYM) ? listaFuerzaGym() : base.slice();
   S.lista = S.lista.map(conVariante);
   S.modo = modo; S.iEj = 0; S.serie = 0; S.activa = true; S.descansando = false; S.aguantando = false; S.preparando = false; S.hechos = 0;
   S.hechasPor = S.lista.map(() => 0); S.historial = []; S.terminada = false;
@@ -4516,9 +4600,10 @@ function seriesPlan(e, i, unica){
 /* Misma lista que monta empezarSesion() para ese modo. */
 function minutosPlan(modo){
   const todos = (modo === 'viaje' || modo === 'casa') ? EJERCICIOS_CASA : ejerciciosActuales();
-  const lista = (modo === 'minima' || modo === 'express') ? todos.slice(0, 3)
-              : modo === 'viaje' ? todos.slice(0, 4)
-              : (modo === 'fuerza' && todos === EJERCICIOS_GYM) ? conExtras(todos.slice()) : todos.slice();
+  const base = baseLista(todos);
+  const lista = (modo === 'minima' || modo === 'express') ? base.slice(0, 3)
+              : modo === 'viaje' ? base.slice(0, 4)
+              : (modo === 'fuerza' && todos === EJERCICIOS_GYM) ? listaFuerzaGym() : base.slice();
   const unica = modo === 'express' || modo === 'viaje';
   let seg = (todos === EJERCICIOS_GYM && (modo === 'fuerza' || modo === 'minima')) ? CALENTAR_SEG
           : (todos === EJERCICIOS_CASA && modo !== 'viaje' && modo !== 'express') ? calentarCasaSeg() : 0;
@@ -4773,6 +4858,7 @@ function posponerAvisoCopia(){
 function novedadesId(){ return '2026-11-10b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-06b', t:'<b>Rutina dividida por días.</b> Lunes piernas, miércoles pecho-hombro-tríceps, viernes espalda-bíceps. Si un día no vas, el siguiente que vayas toca lo que quedó. En Hoy puedes cambiar el grupo con un toque, y en Ajustes volver a cuerpo entero.' },
     { id:'2026-12-06', t:'<b>App más ordenada.</b> Ahora son 4 pestañas: Hoy, Máquinas, Semana y Ayuda. En Máquinas, toca una para ver cómo se usa y hazle una foto en Les Corts o en Mataró para reconocerla. Lo de \'Volver\' está dentro de Ayuda.' },
     { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Ayuda › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
     { id:'2026-11-24b', t:'<b>Horas de Les Corts con datos reales:</b> las franjas y el aviso de Hoy salen ahora del medidor de ocupación de la app de Anytime. Hoy te dice cuánta gente suele haber a esa hora. Lo más vacío: noches entre semana, viernes por la noche y tardes de fin de semana.' },
@@ -6253,13 +6339,13 @@ function abrirMedidas(){
 /* Lo que vas a hacer hoy, de un vistazo: ejercicio, peso y, si toca, la subida. */
 function previewSesionHTML(){
   if(getLugar() !== 'gym') return '';
-  const lista = conExtras(EJERCICIOS_GYM.slice()), pesos = getPesos();
+  const lista = listaFuerzaGym(), pesos = getPesos();
   const filas = lista.map(e => {
     const kg = e.sinPeso ? segundosDe(e) + ' s' : (pesos[e.id] ? String(pesos[e.id]).replace('.', ',') + ' kg' : 'sin peso');
     const sube = (!e.sinPeso && proximoPeso(e) > 0) ? '<span class="pv-sube">→ ' + String(proximoPeso(e)).replace('.', ',') + '</span>' : '';
     return '<div class="pv-fila"><span class="pv-n">' + esc(e.nombre) + '</span><span class="pv-kg">' + kg + sube + '</span></div>';
   }).join('');
-  return '<div class="card hoy-aviso pv"><b>Tu sesión de hoy</b><p>' + lista.length + ' ejercicios, unos ' + minutosPlan('fuerza') + ' minutos. La flecha es el peso que toca probar.</p>' + filas + '</div>';
+  return '<div class="card hoy-aviso pv"><b>' + (esDividida() ? 'Hoy: ' + esc(GRUPOS[grupoHoy()].nombre.toLowerCase()) : 'Tu sesión de hoy') + '</b><p>' + lista.length + ' ejercicios, unos ' + minutosPlan('fuerza') + ' minutos. La flecha es el peso que toca probar.</p>' + filas + '</div>';
 }
 /* ===================== MÁQUINAS: fichas y fotos =====================
    Rediseño de diciembre 2026. La pestaña Máquinas abre con una tarjeta por
@@ -6365,21 +6451,28 @@ function renderMisMaquinas(){
   const el = document.getElementById('misMaquinasBox');
   if(!el) return;
   const pesos = getPesos();
-  const tarjetas = todasMaquinas().map(e => {
+  const tarjeta = e => {
     const u = ultimoRegistro(e.id);
     let dato;
     if(e.sinPeso){ const g = getAguante()[e.id]; dato = (g >= 30 ? g : 30) + ' s'; }
     else dato = pesos[e.id] ? String(pesos[e.id]).replace('.', ',') + ' kg' : '';
     const ultima = u ? 'Última vez ' + u.f.slice(8) + '/' + u.f.slice(5, 7) : '';
-    const etiqueta = e.turno ? '<span class="maq-turno">Se turna</span>' : '';
+    const etiqueta = (e.turno && !esDividida()) ? '<span class="maq-turno">Se turna</span>' : '';
     return '<button class="maq maq-ficha" onclick="abrirFicha(\'' + e.id + '\')">' +
       '<span class="maq-img" data-foto="' + e.id + '">' + animHTML(e) + '</span>' +
       '<span class="maq-n">' + esc(e.nombre) + etiqueta + '</span>' +
       '<span class="maq-pone">' + esc(e.alias.replace(/^En la máquina pone /, '')) + '</span>' +
       ((dato || ultima) ? '<span class="maq-u">' + [dato ? '<b>' + dato + '</b>' : '', ultima].filter(Boolean).join(' · ') + '</span>' : '') +
     '</button>';
-  }).join('');
-  el.innerHTML = '<div class="maq-grid maq-grid-fichas">' + tarjetas + '</div>';
+  };
+  if(esDividida()){
+    const dias = { piernas:'Lunes', empuje:'Miércoles', tiron:'Viernes' }, hoyG = grupoHoy();
+    el.innerHTML = ORDEN_GRUPOS.map(g =>
+      '<h3 class="maq-grupo">' + dias[g] + ' · ' + esc(GRUPOS[g].nombre) + (g === hoyG ? ' <em>· hoy</em>' : '') + '</h3>' +
+      '<div class="maq-grid maq-grid-fichas">' + listaGrupo(g).map(tarjeta).join('') + '</div>').join('');
+  } else {
+    el.innerHTML = '<div class="maq-grid maq-grid-fichas">' + todasMaquinas().filter(e => e.id !== 'extension').map(tarjeta).join('') + '</div>';
+  }
   pintarFotos(el);
   activarAnimaciones();
 }
@@ -6918,6 +7011,19 @@ const ANIMS = {
       ];
     },
     delante(p){ return [{ o:aPol(p.hI, 180 - aAng(p.hD, p.codoD), 24), r:5, c:'mueve' }, { o:aPol(p.hD, aAng(p.hD, p.codoD), 24), r:5, c:'mueve' }]; }
+  },
+  extension: {
+    t:[1, .3, 2, .5], ritmo:'Estira en 1 s · baja en 2 s',
+    maq: SUELO + '<path d="M60 44L64 106" stroke-width="10"/><path d="M64 106H118" stroke-width="8"/><path d="M88 110V146" stroke-width="4"/>' +
+      '<circle cx="104" cy="91" r="7" fill="currentColor" stroke="none"/>',
+    calc(k){
+      const hip = [80, 100], sho = aPol(hip, -95, 50), head = aPol(sho, -95, 15);
+      const codo = aPol(sho, 74, 28), rod = [116, 100];
+      const a = aLp(96, 8, k);
+      const tob = aPol(rod, a, 34);
+      return { hip, sho, head, codo, mano:aPol(codo, 10, 26), rod, tob, punta:aPol(tob, a - 96, 12), pad:aPol(tob, a - 90, 9) };
+    },
+    delante(p){ return [{ o:p.pad, r:6, c:'mueve' }]; }
   },
   femoral: {
     t:[1, .3, 2, .5], ritmo:'Dobla en 1 s · vuelve en 2 s',
@@ -7611,6 +7717,7 @@ function renderAjustes(){
   marcarOpts('#tamOpts .style-opt',       'tam',       getTam());
   marcarOpts('#contrasteOpts .style-opt', 'contraste', getContraste());
   marcarOpts('#tonoOpts .style-opt',      'tono',      getTono());
+  marcarOpts('#rutinaOpts .style-opt',    'rutina',    getRutina());
   marcarOpts('#inicioOpts .style-opt',    'inicio',    getInicio());
   marcarOpts('#temaOpts .style-opt',      'tema',      getTema());
   renderSyncEstado();

@@ -672,3 +672,15 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .ficha-img{ height:150px; }
 .ficha-img.con-foto{ height:260px; }
 .dia-plegado > summary .dia-res{ margin-left:auto; }
+/* Rutina dividida: selector del grupo del día y títulos en Máquinas */
+.grupo-sel{ margin:4px 0 14px; }
+.grupo-sel > span{ display:block; font-size:var(--t-sm); color:var(--muted); margin:0 0 8px 2px; }
+.grupo-opts{ display:flex; flex-direction:column; gap:8px; }
+.grupo-opts button{ font:inherit; font-size:var(--t-base); font-weight:500; text-align:left; padding:14px 18px; border-radius:var(--r-lg); border:2px solid transparent; background:var(--card); color:var(--ink); cursor:pointer; min-height:52px; }
+.grupo-opts button.active{ border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.maq-grupo{ margin:22px 0 0; font-size:var(--t-base); }
+.maq-grupo em{ font-style:normal; color:var(--accent); }
+.maq-grupo:first-child{ margin-top:16px; }
+.maq-grupo + .maq-grid-fichas{ margin-top:10px; }
+.grupo-opts{ flex-direction:row; gap:6px; }
+.grupo-opts button{ flex:1; text-align:center; font-size:var(--t-sm); padding:10px 6px; min-height:48px; line-height:1.2; }
