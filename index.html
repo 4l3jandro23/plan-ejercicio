@@ -6345,13 +6345,22 @@ function fotoOp(modo, fn){
   }));
 }
 function fotoClave(id, gym){ return id + '@' + gym; }
+/* Fotos de Les Corts que hizo él el 6/12 (sin gente). Salen mientras no
+   haga la suya; la suya manda. Van en la caché para verse sin conexión. */
+const FOTO_DEFECTO = {
+  jalon:   { src:'fotos/lescorts-jalon.jpg' },
+  pecho:   { src:'fotos/lescorts-pecho.jpg' },
+  remo:    { src:'fotos/lescorts-remo.jpg',    nota:'Es la máquina «Remo», la alternativa a la mancuerna.' },
+  triceps: { src:'fotos/lescorts-triceps.jpg', nota:'Es la máquina «Press de tríceps», la alternativa a la polea.' }
+};
+function fotoDefecto(id, gym){ return gym === 'lescorts' && FOTO_DEFECTO[id] ? FOTO_DEFECTO[id].src : ''; }
 function fotoURL(id, gym){
   const k = fotoClave(id, gym);
-  if(k in fotoURLs) return Promise.resolve(fotoURLs[k]);
+  if(k in fotoURLs) return Promise.resolve(fotoURLs[k] || fotoDefecto(id, gym));
   return fotoOp('readonly', st => st.get(k)).then(blob => {
     fotoURLs[k] = blob ? URL.createObjectURL(blob) : '';
-    return fotoURLs[k];
-  }).catch(() => '');
+    return fotoURLs[k] || fotoDefecto(id, gym);
+  }).catch(() => fotoDefecto(id, gym));
 }
 /* La de Les Corts primero, que es tu gimnasio de base. */
 function fotoCualquiera(id){
@@ -6464,7 +6473,7 @@ function abrirFicha(id, gym){
           '<button class="btn-second" onclick="hacerFotoMaq(\'' + id + '\',\'' + gym + '\')">' + ic('i-mas') + (hay ? 'Cambiar la foto' : 'Hacer foto en ' + g.nombre) + '</button>' +
           (hay ? '<button class="btn-undo" onclick="borrarFotoMaq(\'' + id + '\',\'' + gym + '\')">Quitar la foto</button>' : '') +
         '</div>' +
-        '<p class="ficha-nota">La foto se queda solo en este móvil.</p>' +
+        '<p class="ficha-nota">' + (!hay && fotoDefecto(id, gym) ? 'Foto tuya de Les Corts. ' + (FOTO_DEFECTO[id].nota ? FOTO_DEFECTO[id].nota + ' ' : '') + 'Si haces otra, sale la nueva.' : 'La foto se queda solo en este móvil.') + '</p>' +
       '</div>') +
     animHTML(e) +
     '<div class="ses-recuerda"><b>Lo único que importa:</b> ' + esc(e.clave) + '</div>' +
