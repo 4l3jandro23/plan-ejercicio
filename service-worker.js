@@ -1,6 +1,6 @@
 /* Al cambiar el contenido de la app, sube este número:
    es lo que hace saltar el aviso de "hay una versión nueva". */
-const CACHE_VERSION = 'plan-ejercicio-v79';
+const CACHE_VERSION = 'plan-ejercicio-v80';
 
 const APP_SHELL = [
   './',
@@ -33,7 +33,10 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(APP_SHELL))
+      /* cache:'reload' = pedirlo de verdad al servidor. Sin esto, el navegador
+         podía dar el archivo viejo de su propia caché (GitHub la guarda 10 min)
+         y la versión nueva se quedaba con el diseño anterior. */
+      .then(cache => cache.addAll(APP_SHELL.map(u => new Request(u, { cache:'reload' }))))
       /* Sin skipWaiting aquí: la versión nueva espera a que toques "Actualizar"
          o a que abras la app desde cero. Antes se activaba sola y la página
          se recargaba en mitad de una sesión. */
