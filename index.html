@@ -8437,10 +8437,19 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('service-worker.js').then(reg => {
       swRegistration = reg;
+      /* Versión nueva: si acabas de abrir la app y no hay sesión a medias, se
+         pone sola (no interrumpe nada). Si no, el aviso de "Actualizar".
+         Antes, si la nueva ya estaba descargada de otra visita, no avisaba nunca. */
+      const hayNueva = () => {
+        if(!navigator.serviceWorker.controller) return;
+        if(!S.activa && performance.now() < 20000) applyUpdate();
+        else showBanner('updateBanner');
+      };
+      if(reg.waiting) hayNueva();
       reg.addEventListener('updatefound', () => {
         const newWorker = reg.installing;
         newWorker.addEventListener('statechange', () => {
-          if(newWorker.state === 'installed' && navigator.serviceWorker.controller) showBanner('updateBanner');
+          if(newWorker.state === 'installed') hayNueva();
         });
       });
     }).catch(err => console.warn('SW registration failed:', err));
