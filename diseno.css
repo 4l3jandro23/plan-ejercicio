@@ -672,3 +672,23 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .ficha-img{ height:150px; }
 .ficha-img.con-foto{ height:260px; }
 .dia-plegado > summary .dia-res{ margin-left:auto; }
+
+/* Fotos de máquina enteras, sin recortar: delante la foto completa
+   (contain) y detrás la misma foto difuminada, para que no queden bandas. */
+.maq-img.con-foto, .ficha-img.con-foto, .ses-foto.con-foto{
+  position:relative; overflow:hidden; isolation:isolate;
+  background-size:cover; background-position:center; background-repeat:no-repeat;
+}
+.maq-img.con-foto::before, .ficha-img.con-foto::before, .ses-foto.con-foto::before,
+.maq-img.con-foto::after, .ficha-img.con-foto::after, .ses-foto.con-foto::after{
+  content:''; position:absolute; background-image:inherit; background-position:center; background-repeat:no-repeat;
+}
+.maq-img.con-foto::before, .ficha-img.con-foto::before, .ses-foto.con-foto::before{
+  inset:-30px; background-size:cover; filter:blur(22px) brightness(.85) saturate(.9);
+}
+.maq-img.con-foto::after, .ficha-img.con-foto::after, .ses-foto.con-foto::after{
+  inset:0; background-size:contain;
+}
+.maq-img.con-foto{ height:120px; }
+.ficha-img.con-foto{ height:min(440px, 105vw); padding:0; }
+.ses-foto.con-foto{ height:200px; }
