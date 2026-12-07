@@ -1,6 +1,6 @@
 /* Al cambiar el contenido de la app, sube este número:
    es lo que hace saltar el aviso de "hay una versión nueva". */
-const CACHE_VERSION = 'plan-ejercicio-v75';
+const CACHE_VERSION = 'plan-ejercicio-v76';
 
 const APP_SHELL = [
   './',
@@ -19,6 +19,9 @@ const APP_SHELL = [
   './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
   './fotos/lescorts-jalon.jpg',
+  './fotos/lescorts-prensa.jpg',
+  './fotos/lescorts-hombros.jpg',
+  './fotos/lescorts-femoral.jpg',
   './fotos/lescorts-pecho.jpg',
   './fotos/lescorts-remo.jpg',
   './fotos/lescorts-triceps.jpg'

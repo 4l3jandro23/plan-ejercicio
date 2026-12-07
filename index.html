@@ -2005,8 +2005,8 @@ const EJERCICIOS_EXTRA = [
    Lo de Mataró sigue siendo la "alternativa" genérica de cada ejercicio.
    Nada de rotación de tronco: la máquina «Rotación del torso» no se usa. */
 const LES_CORTS = {
-  prensa:{ maq:'La <b>prensa de piernas sentado</b> del circuito gris Life Fitness (placas con pin).',
-    alt:['<b>Extensión de pierna</b> y <b>curl de pierna sentado</b>, las dos Life Fitness: una serie en cada una, alternando.',
+  prensa:{ maq:'La Life Fitness que pone <b>«Press de pierna sentado»</b> (placas con pin). La de discos, «Linear Leg Press», déjala para más adelante.',
+    alt:['<b>«Extensión de pierna»</b> y <b>«Contracción de pierna sentado»</b>, las dos Life Fitness: una serie en cada una, alternando.',
          'Si también están pilladas, sáltatela y vuelve al final. El orden da igual.'] },
   jalon:{ maq:'La Life Fitness que pone <b>«Estirar hacia abajo»</b>: rodillos encima de los muslos y dos asas en vez de barra. El movimiento es el mismo.',
     alt:['<b>Dominadas asistidas</b>: la máquina con plataforma para las rodillas. Más peso en la placa es más ayuda.',
@@ -2017,14 +2017,14 @@ const LES_CORTS = {
   remo:{ maq:'<b>Mancuerna y banco plano</b> de la zona de pesas. Aquí además tienes la Life Fitness que pone <b>«Remo»</b>: con el pecho apoyado, vale igual y es aún más cómoda.',
     alt:['La Life Fitness <b>«Remo»</b> (el asiento no se mueve; el Concept2 de cardio no es este).',
          '<b>Torre de poleas</b>: polea baja, sentado o de pie, tirando hacia la barriga.'] },
-  hombros:{ maq:'El <b>press de hombros</b> del circuito Life Fitness: sentado, empujas hacia arriba.',
+  hombros:{ maq:'La Life Fitness que pone <b>«Extensora de hombros»</b>: sentado, empujas hacia arriba.',
     alt:['<b>Dos mancuernas</b>, sentado en un banco con el respaldo vertical.',
          'Sáltatelo sin más: es el menos importante de los seis.'] },
   plancha:{ maq:'Una <b>colchoneta</b> en la zona de suelo.',
     alt:['La Life Fitness que pone <b>«Abdominales»</b>: sentado, te doblas hacia delante. La de <b>«Rotación del torso»</b> no: esa gira el tronco y no te toca.'] },
   laterales:{ maq:'En tus fotos no sale máquina de elevaciones laterales, así que aquí van con <b>dos mancuernas ligeras</b> (4-6 kg), sentado en un banco.',
     alt:['<b>Torre de poleas</b>: polea baja, un brazo cada vez, subiéndolo hacia el lado hasta el hombro.'] },
-  femoral:{ maq:'El <b>curl de pierna sentado</b> del circuito Life Fitness.',
+  femoral:{ maq:'La Life Fitness que pone <b>«Contracción de pierna sentado»</b>.',
     alt:['<b>Puente de glúteos</b> en la colchoneta, 3 × 12.',
          'Sáltatelo sin más, no rompe nada.'] },
   biceps:{ maq:'En tus fotos no sale máquina de bíceps: aquí se hace en la <b>torre de poleas</b>, polea baja con barra corta, de pie y con los codos pegados.',
@@ -6348,7 +6348,10 @@ function fotoClave(id, gym){ return id + '@' + gym; }
 /* Fotos de Les Corts que hizo él el 6/12 (sin gente). Salen mientras no
    haga la suya; la suya manda. Van en la caché para verse sin conexión. */
 const FOTO_DEFECTO = {
+  prensa:  { src:'fotos/lescorts-prensa.jpg' },
   jalon:   { src:'fotos/lescorts-jalon.jpg' },
+  hombros: { src:'fotos/lescorts-hombros.jpg' },
+  femoral: { src:'fotos/lescorts-femoral.jpg' },
   pecho:   { src:'fotos/lescorts-pecho.jpg' },
   remo:    { src:'fotos/lescorts-remo.jpg',    nota:'Es la máquina «Remo», la alternativa a la mancuerna.' },
   triceps: { src:'fotos/lescorts-triceps.jpg', nota:'Es la máquina «Press de tríceps», la alternativa a la polea.' }
