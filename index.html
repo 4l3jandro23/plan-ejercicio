@@ -6354,7 +6354,10 @@ const FOTO_DEFECTO = {
   femoral: { src:'fotos/lescorts-femoral.jpg' },
   pecho:   { src:'fotos/lescorts-pecho.jpg' },
   remo:    { src:'fotos/lescorts-remo.jpg',    nota:'Es la máquina «Remo», la alternativa a la mancuerna.' },
-  triceps: { src:'fotos/lescorts-triceps.jpg', nota:'Es la máquina «Press de tríceps», la alternativa a la polea.' }
+  triceps: { src:'fotos/lescorts-triceps.jpg', nota:'Es la máquina «Press de tríceps», la alternativa a la polea.' },
+  laterales:{ src:'fotos/lescorts-laterales.jpg', nota:'No hay máquina: es la zona de mancuernas y bancos, donde se hacen.' },
+  biceps:  { src:'fotos/lescorts-biceps.jpg',  nota:'No hay máquina: es una de las poleas sueltas, donde se hace.' },
+  plancha: { src:'fotos/lescorts-plancha.jpg', nota:'La zona de suelo con colchonetas, donde se hace.' }
 };
 function fotoDefecto(id, gym){ return gym === 'lescorts' && FOTO_DEFECTO[id] ? FOTO_DEFECTO[id].src : ''; }
 function fotoURL(id, gym){
@@ -6467,7 +6470,7 @@ function abrirFicha(id, gym){
   const cuerpo =
     '<h2 class="ses-nombre">' + esc(e.nombre) + '</h2>' +
     '<p class="ses-alias">' + esc(e.alias) + ' · ' + esc(repsTexto(e)) + '</p>' +
-    (e.sinPeso ? '' :
+    (e.sinPeso && !FOTO_DEFECTO[id] ? '' :
       '<div class="ficha-foto">' +
         '<div class="ficha-gyms" role="tablist">' + pestanas + '</div>' +
         '<div class="ficha-img" data-foto="' + id + '" data-gym="' + gym + '">' +
@@ -6495,7 +6498,7 @@ function abrirFicha(id, gym){
 
 /* En la sesión, si tienes foto de la máquina, sale arriba en pequeño. */
 function fotoSesionHTML(ej){
-  if(!ej || ej.sinPeso || !todasMaquinas().some(x => x.id === ej.id)) return '';
+  if(!ej || (ej.sinPeso && !FOTO_DEFECTO[ej.id]) || !todasMaquinas().some(x => x.id === ej.id)) return '';
   return '<div class="ses-foto" data-foto="' + ej.id + '" onclick="abrirFicha(\'' + ej.id + '\')"></div>';
 }
 
