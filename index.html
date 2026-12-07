@@ -874,6 +874,12 @@
   .ses-alt{background:var(--card); border:1px solid var(--border); border-radius:var(--r-md); margin:0 0 20px; box-shadow:none;}
   .ses-alt summary{padding:12px 14px; font-size:var(--t-sm); font-family:var(--font-body); color:var(--accent); font-weight:700;}
   .ses-alt .content{padding:0 14px 14px; font-size:var(--t-sm); color:var(--muted);}
+  .lc-box{background:var(--card); border:1px solid var(--border); border-radius:var(--r-md); padding:10px 12px; color:var(--ink);}
+  .ses-alt .lc-box{margin:0 0 12px;}
+  .lc-alt{margin-top:8px;}
+  .lc-alt ol{margin:4px 0 0; padding-left:20px;}
+  .lc-alt li{margin-bottom:4px;}
+  .lc-otro{font-size:var(--t-xs);}
   .ses-fin{text-align:center; padding:34px 0;}
   .ses-fin .emo{display:grid; place-items:center; width:82px; height:82px; margin:0 auto 16px; border-radius:26px; color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:var(--sh-2);}
   .ses-fin .emo .ic-v{width:42px; height:42px;}
@@ -1993,6 +1999,56 @@ const EJERCICIOS_EXTRA = [
     alternativa:'Si no hay polea libre: <b>máquina de fondos</b> ("Dip" o "Triceps Press"), sentado y empujando hacia abajo.'
   }
 ];
+/* ===== Les Corts: qué máquina es cada ejercicio =====
+   Sacado de las fotos que hizo del gimnasio el 6/12/2026 (circuito gris
+   Life Fitness con placas y pin, torre de poleas, mancuernas y bancos).
+   Lo de Mataró sigue siendo la "alternativa" genérica de cada ejercicio.
+   Nada de rotación de tronco: la máquina «Rotación del torso» no se usa. */
+const LES_CORTS = {
+  prensa:{ maq:'La <b>prensa de piernas sentado</b> del circuito gris Life Fitness (placas con pin).',
+    alt:['<b>Extensión de pierna</b> y <b>curl de pierna sentado</b>, las dos Life Fitness: una serie en cada una, alternando.',
+         'Si también están pilladas, sáltatela y vuelve al final. El orden da igual.'] },
+  jalon:{ maq:'La Life Fitness que pone <b>«Estirar hacia abajo»</b>: rodillos encima de los muslos y dos asas en vez de barra. El movimiento es el mismo.',
+    alt:['<b>Dominadas asistidas</b>: la máquina con plataforma para las rodillas. Más peso en la placa es más ayuda.',
+         '<b>Torre de poleas</b>: polea alta con barra, sentado o de rodillas, tirando hacia el pecho.'] },
+  pecho:{ maq:'La Life Fitness que pone <b>«Press de pecho»</b>.',
+    alt:['<b>Mariposa</b> (la de pectoral y deltoide trasero), sentado mirando hacia fuera y juntando los brazos por delante.',
+         '<b>Press con mancuernas</b> tumbado en un banco plano, con poco peso.'] },
+  remo:{ maq:'<b>Mancuerna y banco plano</b> de la zona de pesas. Aquí además tienes la Life Fitness que pone <b>«Remo»</b>: con el pecho apoyado, vale igual y es aún más cómoda.',
+    alt:['La Life Fitness <b>«Remo»</b> (el asiento no se mueve; el Concept2 de cardio no es este).',
+         '<b>Torre de poleas</b>: polea baja, sentado o de pie, tirando hacia la barriga.'] },
+  hombros:{ maq:'El <b>press de hombros</b> del circuito Life Fitness: sentado, empujas hacia arriba.',
+    alt:['<b>Dos mancuernas</b>, sentado en un banco con el respaldo vertical.',
+         'Sáltatelo sin más: es el menos importante de los seis.'] },
+  plancha:{ maq:'Una <b>colchoneta</b> en la zona de suelo.',
+    alt:['La Life Fitness que pone <b>«Abdominales»</b>: sentado, te doblas hacia delante. La de <b>«Rotación del torso»</b> no: esa gira el tronco y no te toca.'] },
+  laterales:{ maq:'En tus fotos no sale máquina de elevaciones laterales, así que aquí van con <b>dos mancuernas ligeras</b> (4-6 kg), sentado en un banco.',
+    alt:['<b>Torre de poleas</b>: polea baja, un brazo cada vez, subiéndolo hacia el lado hasta el hombro.'] },
+  femoral:{ maq:'El <b>curl de pierna sentado</b> del circuito Life Fitness.',
+    alt:['<b>Puente de glúteos</b> en la colchoneta, 3 × 12.',
+         'Sáltatelo sin más, no rompe nada.'] },
+  biceps:{ maq:'En tus fotos no sale máquina de bíceps: aquí se hace en la <b>torre de poleas</b>, polea baja con barra corta, de pie y con los codos pegados.',
+    alt:['<b>Dos mancuernas</b>, sentado en un banco, con los codos pegados al cuerpo.'] },
+  triceps:{ maq:'La <b>torre de poleas</b>: polea alta con cuerda.',
+    alt:['La Life Fitness que pone <b>«Press de tríceps»</b>: sentado, empujas dos asas hacia abajo.',
+         '<b>Fondos asistidos</b>, en la misma máquina de las dominadas asistidas.'] }
+};
+function lesCortsHTML(e){
+  const lc = LES_CORTS[e.id];
+  if(!lc) return '';
+  return '<div class="ex-field lc-box"><div>En Les Corts</div>' + lc.maq +
+    (lc.alt && lc.alt.length ? '<div class="lc-alt"><b>Si está ocupada:</b><ol>' + lc.alt.map(a => '<li>' + a + '</li>').join('') + '</ol></div>' : '') +
+  '</div>';
+}
+/* "¿Está ocupada?" plegado: primero lo de Les Corts y debajo lo genérico (Mataró). */
+function ocupadaHTML(e){
+  const lc = lesCortsHTML(e);
+  if(!lc && !e.alternativa) return '';
+  return '<details class="ses-alt"><summary>' + (lc ? '¿Cuál es en Les Corts? ¿Está ocupada?' : '¿Está ocupada?') + '</summary><div class="content">' +
+    lc + (e.alternativa ? (lc ? '<div class="lc-otro"><b>En Mataró u otro gimnasio:</b> ' : '') + e.alternativa + (lc ? '</div>' : '') : '') +
+  '</div></details>';
+}
+
 const FASES = [
   { desde:0,           titulo:'Aprender las seis', txt:'3 series de 10 a 15 en los seis ejercicios (la plancha, por segundos). Cuando salen 15 en las tres, se sube (+5 kg, o +2,5 en pesos pequeños; más si te sobra mucho) y otra vez desde 10.' },
   { desde:FASE_EXTRAS, titulo:'Se suman dos ejercicios', txt:'Hombro lateral, brazos y parte de atrás del muslo, turnándose: un día dos, el siguiente los otros dos.' },
@@ -4089,8 +4145,7 @@ function pintarSesionDentro(){
     '</div>' +
     '<button class="btn-undo contador-btn" id="contadorBtn" onclick="alternarContador()">' + (CONT.id ? 'He parado: apuntar ' + repsActual(S.iEj) : 'Que las cuente la app') + '</button>';
 
-  const alt = ej.alternativa ?
-    '<details class="ses-alt"><summary>¿Está ocupada?</summary><div class="content">' + ej.alternativa + '</div></details>' : '';
+  const alt = ocupadaHTML(ej);
 
   body.innerHTML =
     '<h2 class="ses-nombre">' + esc(ej.nombre) + '</h2>' +
@@ -6418,7 +6473,7 @@ function abrirFicha(id, gym){
     '<div class="ex-field"><div>Cómo se hace</div><ol>' + e.pasos.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol></div>' +
     '<div class="ex-check"><b>Va bien si:</b> ' + esc(e.bien) + '</div>' +
     '<div class="ex-cross"><b>Ojo si:</b> ' + esc(e.mal) + '</div>' +
-    (e.alternativa ? '<details class="ses-alt"><summary>¿Está ocupada?</summary><div class="content">' + e.alternativa + '</div></details>' : '') +
+    ocupadaHTML(e) +
     '<div class="ex-field"><div>Para qué sirve</div>' + esc(e.musculo) + '</div>' +
     (u ? '<div class="quiet">Última vez (' + u.f.slice(8) + '/' + u.f.slice(5, 7) + '): ' + esc(detalleSeries(u.x)) + '</div>' : '');
   abrirSheet('i-maquina', 'Máquina', cuerpo);
@@ -7149,7 +7204,8 @@ function ejercicioHTML(ej, i, marca){
       '<div class="ex-check"><b>Va bien si:</b> ' + esc(ej.bien) + '</div>' +
       '<div class="ex-cross"><b>Ojo si:</b> ' + esc(ej.mal) + '</div>' +
       (!ej.sinPeso ? '<div class="ex-sube"><b>Sube de peso cuando:</b> cuando saques 15 repeticiones en las tres series. La próxima vez, 5 kg más (casi siempre la siguiente placa), y otra vez desde 10. No te quedes parado en el mismo peso solo por costumbre.</div>' : '') +
-      (ej.alternativa ? '<div class="quiet" style="margin:0;">' + ej.alternativa + '</div>' : '') +
+      lesCortsHTML(ej) +
+      (ej.alternativa ? '<div class="quiet" style="margin:0;">' + (LES_CORTS[ej.id] ? '<b>En Mataró u otro gimnasio:</b> ' : '') + ej.alternativa + '</div>' : '') +
     '</div>' +
   '</details>';
 }
