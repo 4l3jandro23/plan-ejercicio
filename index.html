@@ -904,13 +904,19 @@
   .anim{display:block; width:100%; max-width:320px; height:auto; margin:0 auto; overflow:visible;}
   .anim .maq{color:var(--muted); stroke:var(--muted); fill:none; opacity:.42; stroke-linecap:round; stroke-linejoin:round;}
   .anim line{stroke-linecap:round;}
-  .anim .f{stroke:var(--ink);}
-  .anim .f.lejos{opacity:.35;}
-  .anim .cab{fill:var(--ink);}
-  .anim .mueve{stroke:var(--accent); fill:var(--accent);}
+  .anim .f{fill:var(--ink); stroke:var(--card); stroke-width:2; stroke-linejoin:round; paint-order:stroke;}
+  .maq-img .anim .f{stroke:var(--bg2);}
+  .anim .f.lejos{fill:var(--muted); fill:color-mix(in srgb, var(--ink) 38%, var(--card));}
+  .anim .antes{opacity:.16;}
+  .anim .musc{fill:var(--accent);}
+  .anim .placa{stroke:var(--muted); opacity:.6; stroke-linecap:butt;}
+  .anim .mueve{stroke:var(--muted); fill:var(--muted);}
   .anim .cable{stroke:var(--muted); opacity:.55;}
   .anim .guia{stroke:var(--accent); stroke-dasharray:4 5; opacity:.8;}
   .anim-ritmo{display:block; margin-top:2px; font-family:var(--font-mono); font-size:var(--t-2xs); color:var(--muted);}
+  .anim-ritmo [data-parte]{transition:color .15s ease;}
+  .anim-ritmo [data-parte].on{color:var(--accent);}
+  .anim-ritmo small{display:block; margin-top:3px; font-family:var(--font-body, inherit); font-size:inherit;}
 
   /* ===== Calentar en casa ===== */
   .cal-casa li{color:var(--muted);}
@@ -5023,9 +5029,10 @@ function posponerAvisoCopia(){
    Se ha añadido mucho en poco tiempo y casi nada se ve si no se busca. Una
    tarjeta, una sola vez por tanda de novedades, que dice qué es y dónde está.
    Quien abre la app por primera vez no la ve: para él todo es nuevo. */
-function novedadesId(){ return '2026-12-23'; }
+function novedadesId(){ return '2026-12-24'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-24', t:'<b>Muñecos nuevos</b> en cada ejercicio: se ve en color el músculo que trabaja, las placas suben y bajan, y el texto marca cuándo empujar y cuándo volver.' },
     { id:'2026-12-23b', t:'<b>Semanas con fiesta:</b> si un día de fuerza cae en Navidad, Año Nuevo o Reyes, te propone otro hueco. Solo si quieres.' },
     { id:'2026-12-23b', t:'<b>Tu mejor hora de hoy:</b> la gente que suele haber en Les Corts hora a hora, y cuál te va mejor.' },
     { id:'2026-12-23b', t:'<b>Copiar mi semana:</b> en Semana › Check-in. Un toque y lo pegas en el chat.' },
@@ -6992,12 +6999,14 @@ function destello(){
 }
 
 /* ===================== CÓMO SE MUEVE CADA EJERCICIO =====================
-   Una figura de líneas que hace el movimiento en bucle y con el ritmo de
+   Una figura con cuerpo que hace el movimiento en bucle y con el ritmo de
    verdad: empujar en un segundo, volver en dos. Es lo más difícil de explicar
    con palabras, y lo que da vergüenza hacer mal delante de la gente.
    Sin imágenes ni vídeos: se calcula en el momento, así que funciona sin
    conexión y no pesa nada. Solo se anima lo que está en pantalla, y con
-   "reducir movimiento" activado se queda quieta en la postura final. */
+   "reducir movimiento" activado se queda quieta en la postura final, con la
+   de salida en suave detrás.
+   En color, el músculo que trabaja: se enciende según avanza el esfuerzo. */
 const ANIM_NS = 'http://www.w3.org/2000/svg';
 function aPol(p, ang, len){ const r = ang * Math.PI / 180; return [p[0] + Math.cos(r) * len, p[1] + Math.sin(r) * len]; }
 function aLp(a, b, k){ return a + (b - a) * k; }
@@ -7022,24 +7031,65 @@ function animFase(t, seg){
   x -= t[1]; if(x < t[2]) return 1 - suave(x / t[2]);
   return 0;
 }
-/* La figura de perfil: pierna de atrás (si hay), pierna, tronco, brazo y cabeza. */
-function animFigura(p){
-  const f = [];
-  if(p.rod2) f.push({ l:[p.hip, p.rod2], w:9, c:'f lejos' }, { l:[p.rod2, p.tob2], w:8, c:'f lejos' }, { l:[p.tob2, p.punta2], w:5, c:'f lejos' });
-  f.push({ l:[p.hip, p.rod], w:9, c:'f' }, { l:[p.rod, p.tob], w:8, c:'f' });
-  if(p.punta) f.push({ l:[p.tob, p.punta], w:5, c:'f' });
-  f.push({ l:[p.hip, p.sho], w:11, c:'f' }, { l:[p.sho, p.codo], w:7, c:'f' }, { l:[p.codo, p.mano], w:6, c:'f' }, { o:p.head, r:9, c:'cab' });
+/* Un trozo de cuerpo: la forma que envuelve dos círculos de distinto radio
+   (muslo ancho arriba y estrecho en la rodilla, por ejemplo). */
+function aTrozo(a, b, r1, r2){
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = v => v.toFixed(1);
+  if(d <= Math.abs(r1 - r2) + .1){
+    const c = r1 > r2 ? a : b, m = Math.max(r1, r2);
+    return 'M' + n(c[0] - m) + ' ' + n(c[1]) + 'a' + m + ' ' + m + ' 0 1 0 ' + 2 * m + ' 0a' + m + ' ' + m + ' 0 1 0 ' + -2 * m + ' 0Z';
+  }
+  const f = aAng(a, b), t = Math.acos((r1 - r2) / d) * 180 / Math.PI;
+  const q = (c, g, m) => { const x = aPol(c, g, m); return n(x[0]) + ' ' + n(x[1]); };
+  return 'M' + q(a, f + t, r1) + 'L' + q(b, f + t, r2) +
+    'A' + r2 + ' ' + r2 + ' 0 ' + (t > 90 ? 1 : 0) + ' 0 ' + q(b, f - t, r2) +
+    'L' + q(a, f - t, r1) + 'A' + r1 + ' ' + r1 + ' 0 ' + (t < 90 ? 1 : 0) + ' 0 ' + q(a, f + t, r1) + 'Z';
+}
+function aPierna(hip, rod, tob, punta){
+  return aTrozo(hip, rod, 7.2, 5.2) + aTrozo(rod, tob, 5.2, 3.4) + (punta ? aTrozo(tob, punta, 3.6, 2.6) : '');
+}
+function aBrazo(sho, codo, mano){ return aTrozo(sho, codo, 5, 3.8) + aTrozo(codo, mano, 3.8, 2.8) + aTrozo(mano, mano, 3.4, 3.4); }
+/* Dónde está cada músculo: hueso, desde y hasta dónde, hacia qué lado y grosor. */
+const MUSCULOS = {
+  cuadriceps:['hip', 'rod', .2, .78, -2.2, 3.5], femoral:['hip', 'rod', .2, .78, 2.2, 3.5], gluteo:['hip', 'sho', -.04, .1, -3, 4.6],
+  pecho:['hip', 'sho', .7, .88, 3.6, 4], dorsal:['hip', 'sho', .45, .85, -3.4, 3.8],
+  abdomen:['hip', 'sho', .14, .58, 2.6, 3.2], lumbar:['hip', 'sho', .1, .5, -2.6, 3.2],
+  hombro:['sho', 'codo', 0, .3, 0, 4.2], biceps:['sho', 'codo', .32, .8, -1.2, 3], triceps:['sho', 'codo', .25, .8, 1.2, 3]
+};
+function aMusculo(p, m){
+  const x = MUSCULOS[m], a = p[x[0]], b = p[x[1]], g = aAng(a, b) + 90;
+  return { d:aTrozo(aPol(aLpP(a, b, x[2]), g, x[4]), aPol(aLpP(a, b, x[3]), g, x[4]), x[5], x[5]), c:'musc', o:p.fuerza };
+}
+/* La figura de perfil, de atrás adelante: pierna y brazo del otro lado, pierna,
+   tronco con cabeza y brazo. Lo del otro lado va en suave, para dar fondo. */
+function animFigura(p, musculos){
+  const mas = v => [v[0] + 5, v[1] - 1], enBrazo = m => MUSCULOS[m][0] === 'sho';
+  const pon = de => (musculos || []).filter(de).map(m => aMusculo(p, m));
+  const medio = aLpP(p.hip, p.sho, .45), cabeza = aLpP(p.sho, p.head, 1.3);
+  return [
+    { d:p.rod2 ? aPierna(p.hip, p.rod2, p.tob2, p.punta2) : aPierna(mas(p.hip), mas(p.rod), [p.tob[0] + 5, p.tob[1]], p.punta && [p.punta[0] + 5, p.punta[1]]), c:'f lejos' },
+    { d:p.codo2 ? aBrazo(p.sho, p.codo2, p.mano2) : aBrazo(mas(p.sho), mas(p.codo), mas(p.mano)), c:'f lejos' },
+    { d:aPierna(p.hip, p.rod, p.tob, p.punta), c:'f' },
+    { d:aTrozo(p.hip, medio, 7.6, 6.6) + aTrozo(medio, p.sho, 6.6, 7.8 + (p.aire || 0)) + aTrozo(p.sho, cabeza, 3.6, 3.6) + aTrozo(cabeza, cabeza, 8.6, 8.6), c:'f' }
+  ].concat(pon(m => !enBrazo(m)), [{ d:aBrazo(p.sho, p.codo, p.mano), c:'f' }], pon(enBrazo));
+}
+/* Las placas de la máquina: suben cuando haces fuerza y bajan contigo. */
+function aPila(k, arriba){
+  const f = [], y = 142 - 26 * k;
+  for(let i = 0; i < 8; i++){ const h = (i < 4 ? 142 : y) - i * 6; f.push({ l:[[205, h], [223, h]], w:4, c:'placa' }); }
+  f.push({ l:[[214, arriba], [214, y - 45]], w:2, c:'cable' });
   return f;
 }
+function aTorre(arriba){ return '<path d="M198 146V' + arriba + 'H230V146" stroke-width="3"/>'; }
 
 /* Todas las máquinas y ejercicios, de perfil y mirando a la derecha (salvo las
    elevaciones laterales, que solo se entienden de frente). Caja de 240 × 160. */
 const SUELO = '<path d="M6 147H234" stroke-width="3"/>';
 const ANIMS = {
   prensa: {
-    t:[1, .3, 2, .6], ritmo:'Empuja en 1 s · vuelve en 2 s',
+    m:['cuadriceps', 'gluteo'], t:[1, .3, 2, .6], ritmo:'Empuja en 1 s · vuelve en 2 s',
     maq: SUELO + '<path d="M58 124L42 72" stroke-width="10"/><path d="M56 126H98" stroke-width="8"/><path d="M76 130V146" stroke-width="4"/>' +
-      '<path d="M112 130L176 112" stroke-width="3"/><path d="M182 58V146" stroke-width="4"/>',
+      '<path d="M112 130L176 112" stroke-width="3"/>' + aTorre(58), pila:58,
     calc(k){
       const hip = [74, 116], sho = aPol(hip, -110, 50), head = aPol(sho, -104, 15);
       const [rod, tob] = aIK(hip, aLpP([118, 112], [140, 106], k), 36, 34, -1);
@@ -7049,9 +7099,9 @@ const ANIMS = {
     delante(p){ const x = p.tob[0] + 7; return [{ l:[[x, p.tob[1] - 28], [x, p.tob[1] + 12]], w:7, c:'mueve' }]; }
   },
   jalon: {
-    t:[1, .3, 2, .5], ritmo:'Tira en 1 s · sube en 2 s',
+    m:['dorsal', 'biceps'], t:[1, .3, 2, .5], ritmo:'Tira en 1 s · sube en 2 s',
     maq: SUELO + '<path d="M74 114H116" stroke-width="8"/><path d="M95 118V146" stroke-width="4"/>' +
-      '<path d="M164 146V6H100" stroke-width="4"/><circle cx="124" cy="100" r="7" fill="currentColor" stroke="none"/>',
+      '<path d="M198 6H100" stroke-width="4"/><circle cx="124" cy="96" r="6" fill="currentColor" stroke="none"/>' + aTorre(6), pila:6,
     calc(k){
       const hip = [92, 110], sho = aPol(hip, -94, 50), head = aPol(sho, -94, 15);
       const [codo, mano] = aIK(sho, aLpP([100, 12], [106, 72], k), 28, 26, 1);
@@ -7061,31 +7111,33 @@ const ANIMS = {
     delante(p){ return [{ l:[[p.mano[0] - 13, p.mano[1]], [p.mano[0] + 13, p.mano[1]]], w:5, c:'mueve' }]; }
   },
   pecho: {
-    t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · vuelve en 2 s',
+    m:['pecho', 'hombro', 'triceps'], t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · vuelve en 2 s',
     maq: SUELO + '<path d="M70 42V118" stroke-width="10"/><path d="M70 120H112" stroke-width="8"/><path d="M90 124V146" stroke-width="4"/>' +
-      '<path d="M190 146V14H122" stroke-width="4"/>',
+      '<path d="M198 14H122" stroke-width="4"/>' + aTorre(14), pila:14,
     calc(k){
       const hip = [84, 112], sho = aPol(hip, -91, 50), head = aPol(sho, -91, 15);
-      const [codo, mano] = aIK(sho, aLpP([93, 72], [136, 68], k), 28, 26, 1);
+      const [codo, mano] = aIK(sho, aLpP([99, 72], [136, 68], k), 28, 26, 1);
       return { hip, sho, head, rod:[120, 114], tob:[118, 144], punta:[130, 146], codo, mano };
     },
     atras(p){ return [{ l:[[124, 14], p.mano], w:3, c:'cable' }]; },
     delante(p){ return [{ l:[[p.mano[0], p.mano[1] - 10], [p.mano[0], p.mano[1] + 10]], w:7, c:'mueve' }]; }
   },
   remo: {
-    t:[1, .5, 2, .4], ritmo:'Tira en 1 s · aprieta · vuelve en 2 s',
-    maq: SUELO + '<path d="M56 112H150" stroke-width="8"/><path d="M68 116V146" stroke-width="4"/><path d="M138 116V146" stroke-width="4"/>',
+    m:['dorsal'], t:[1, .5, 2, .4], ritmo:'Tira en 1 s · aprieta · vuelve en 2 s',
+    maq: SUELO + '<path d="M50 117H160" stroke-width="8"/><path d="M62 121V146" stroke-width="4"/><path d="M148 121V146" stroke-width="4"/>',
+    /* La mano y la rodilla del otro lado, en el banco; la de aquí, con la mancuerna. */
     calc(k){
-      const hip = [88, 96], sho = aPol(hip, -14, 50), head = aPol(sho, -14, 15);
-      const [rod, tob] = aIK(hip, [66, 144], 36, 34, -1);
-      const [codo, mano] = aIK(sho, aLpP([134, 132], [104, 100], k), 28, 26, 1);
-      return { hip, sho, head, rod, tob, punta:[tob[0] + 12, 146], codo, mano };
+      const hip = [88, 76], sho = aPol(hip, -16, 50), head = aPol(sho, -14, 15);
+      const [rod, tob] = aIK(hip, [78, 143], 36, 34, -1);
+      const [codo2, mano2] = aIK(sho, [150, 109], 28, 26, 1);
+      const [codo, mano] = aIK(sho, aLpP([135, 115], [110, 84], k), 28, 26, 1);
+      return { hip, sho, head, rod, tob, punta:[tob[0] + 12, 145], rod2:[99, 107], tob2:[66, 109], punta2:[55, 110], codo2, mano2, codo, mano };
     },
-    delante(p){ return [{ l:[[p.mano[0] - 9, p.mano[1]], [p.mano[0] + 9, p.mano[1]]], w:7, c:'mueve' }]; }
+    delante(p){ return [{ l:[[p.mano[0] - 8, p.mano[1]], [p.mano[0] + 8, p.mano[1]]], w:3, c:'mueve' }, { l:[[p.mano[0] - 9, p.mano[1] - 3], [p.mano[0] - 9, p.mano[1] + 3]], w:6, c:'mueve' }, { l:[[p.mano[0] + 9, p.mano[1] - 3], [p.mano[0] + 9, p.mano[1] + 3]], w:6, c:'mueve' }]; }
   },
   hombros: {
-    t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · baja en 2 s',
-    maq: SUELO + '<path d="M70 18V118" stroke-width="10"/><path d="M70 120H112" stroke-width="8"/><path d="M90 124V146" stroke-width="4"/>',
+    m:['hombro'], t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · baja en 2 s',
+    maq: SUELO + '<path d="M70 18V118" stroke-width="10"/><path d="M70 120H112" stroke-width="8"/><path d="M90 124V146" stroke-width="4"/>' + aTorre(50), pila:50,
     calc(k){
       const hip = [84, 112], sho = aPol(hip, -91, 50), head = aPol(sho, -91, 15);
       const [codo, mano] = aIK(sho, aLpP([97, 62], [99, 12], k), 28, 26, 1);
@@ -7094,15 +7146,14 @@ const ANIMS = {
     delante(p){ return [{ l:[[p.mano[0] - 9, p.mano[1]], [p.mano[0] + 9, p.mano[1]]], w:7, c:'mueve' }]; }
   },
   plancha: {
-    t:[1.8, .3, 1.8, .3], ritmo:'Cuerpo recto · respira normal',
+    m:['abdomen', 'lumbar'], t:[1.8, .3, 1.8, .3], ritmo:'Cuerpo recto · respira normal',
     maq: SUELO,
     calc(k){
-      const sho = [70, 116];
-      const hip = aLpP([132, 126], [132, 124.5], k);
-      const [rod, tob] = aIK(hip, [198, 135], 36, 34, -1);
-      return { hip, sho, head:aPol(sho, 194, 15), rod, tob, punta:[194, 146], codo:[70, 143], mano:[44, 144] };
+      const sho = [82, 116], hip = aLpP([131.5, 124.6], [131.5, 123.8], k);
+      const [rod, tob] = aIK(hip, [199.8, 138], 36, 34, -1);
+      return { hip, sho, head:aPol(sho, 192, 15), rod, tob, punta:[196, 146], codo:[82, 142], mano:[57, 143], aire:k * .8 };
     },
-    delante(p){ return [{ l:[p.head, p.tob], w:2, c:'guia' }]; }
+    delante(p){ return [{ l:[[70, 101], [200, 124]], w:2, c:'guia' }]; }
   },
   laterales: {
     t:[1, .3, 2, .5], ritmo:'Sube en 1 s · baja en 2 s',
@@ -7116,20 +7167,19 @@ const ANIMS = {
     },
     figura(p){
       return [
-        { l:[[111, 102], [109, 118]], w:9, c:'f' }, { l:[[129, 102], [131, 118]], w:9, c:'f' },
-        { l:[[109, 118], [107, 144]], w:8, c:'f' }, { l:[[131, 118], [133, 144]], w:8, c:'f' },
-        { l:[p.cuello, p.hip], w:14, c:'f' }, { l:[p.hI, p.hD], w:9, c:'f' },
-        { l:[p.hI, p.codoI], w:7, c:'f' }, { l:[p.codoI, p.manoI], w:6, c:'f' },
-        { l:[p.hD, p.codoD], w:7, c:'f' }, { l:[p.codoD, p.manoD], w:6, c:'f' },
-        { o:p.head, r:10, c:'cab' }
+        { d:aPierna([113, 102], [108, 119], [107, 141], [104, 144]) + aPierna([127, 102], [132, 119], [133, 141], [136, 144]), c:'f' },
+        { d:aTrozo([107, 51], [113, 99], 5.4, 7) + aTrozo([133, 51], [127, 99], 5.4, 7) + aTrozo([120, 54], [120, 99], 9, 9) +
+            aTrozo(p.cuello, p.head, 4, 4) + aTrozo([120, 26], [120, 26], 9, 9), c:'f' },
+        { d:aBrazo(p.hI, p.codoI, p.manoI) + aBrazo(p.hD, p.codoD, p.manoD), c:'f' },
+        aMusculo({ sho:p.hI, codo:p.codoI, fuerza:p.fuerza }, 'hombro'), aMusculo({ sho:p.hD, codo:p.codoD, fuerza:p.fuerza }, 'hombro')
       ];
     },
     delante(p){ return [{ o:aPol(p.hI, 180 - aAng(p.hD, p.codoD), 24), r:5, c:'mueve' }, { o:aPol(p.hD, aAng(p.hD, p.codoD), 24), r:5, c:'mueve' }]; }
   },
   femoral: {
-    t:[1, .3, 2, .5], ritmo:'Dobla en 1 s · vuelve en 2 s',
+    m:['femoral'], t:[1, .3, 2, .5], ritmo:'Dobla en 1 s · vuelve en 2 s',
     maq: SUELO + '<path d="M60 44L64 106" stroke-width="10"/><path d="M64 106H118" stroke-width="8"/><path d="M88 110V146" stroke-width="4"/>' +
-      '<circle cx="104" cy="91" r="7" fill="currentColor" stroke="none"/>',
+      '<circle cx="104" cy="88" r="6" fill="currentColor" stroke="none"/>' + aTorre(50), pila:50,
     calc(k){
       const hip = [80, 100], sho = aPol(hip, -95, 50), head = aPol(sho, -95, 15);
       const codo = aPol(sho, 74, 28), rod = [116, 100];
@@ -7140,9 +7190,9 @@ const ANIMS = {
     atras(p){ return [{ o:p.pad, r:6, c:'mueve' }]; }
   },
   biceps: {
-    t:[1, .3, 2, .5], ritmo:'Sube en 1 s · baja en 2 s',
+    m:['biceps'], t:[1, .3, 2, .5], ritmo:'Sube en 1 s · baja en 2 s',
     maq: SUELO + '<path d="M58 114H98" stroke-width="8"/><path d="M78 118V146" stroke-width="4"/>' +
-      '<path d="M84 74L114 96" stroke-width="12"/><path d="M108 100V146" stroke-width="4"/>',
+      '<path d="M84 74L114 96" stroke-width="12"/><path d="M108 100V146" stroke-width="4"/>' + aTorre(50), pila:50,
     calc(k){
       const hip = [74, 112], sho = aPol(hip, -80, 50), head = aPol(sho, -76, 15);
       const codo = aPol(sho, 38, 28);
@@ -7151,8 +7201,8 @@ const ANIMS = {
     delante(p){ return [{ o:p.mano, r:4.5, c:'mueve' }]; }
   },
   triceps: {
-    t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · sube en 2 s',
-    maq: SUELO + '<path d="M172 147V4H150" stroke-width="4"/>',
+    m:['triceps'], t:[1, .3, 2, .5], ritmo:'Empuja en 1 s · sube en 2 s',
+    maq: SUELO + '<path d="M198 4H150" stroke-width="4"/>' + aTorre(4), pila:4,
     calc(k){
       const hip = [104, 80], sho = aPol(hip, -83, 50), head = aPol(sho, -80, 15);
       const codo = aPol(sho, 97, 28);
@@ -7162,23 +7212,23 @@ const ANIMS = {
     delante(p){ return [{ l:[p.mano, aPol(p.mano, 104, 9)], w:4, c:'mueve' }, { l:[p.mano, aPol(p.mano, 64, 9)], w:4, c:'mueve' }]; }
   },
   sentadilla: {
-    t:[2, .3, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
+    m:['cuadriceps', 'gluteo'], t:[2, .3, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
     maq: SUELO + '<path d="M50 64V108M50 108H90M52 110V146M88 110V146" stroke-width="6"/>',
     calc: animSentadilla
   },
-  'sentadilla-v': { t:[2, .3, 1, .6], ritmo:'Baja en 2 s · sube en 1 s', maq: SUELO, calc: animSentadilla },
+  'sentadilla-v': { m:['cuadriceps', 'gluteo'], t:[2, .3, 1, .6], ritmo:'Baja en 2 s · sube en 1 s', maq: SUELO, calc: animSentadilla },
   flexiones: {
-    t:[2, .2, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
+    m:['pecho', 'hombro', 'triceps'], t:[2, .2, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
     maq: SUELO + '<path d="M150 88H234M150 88V147" stroke-width="5"/>',
     calc(k){
       const tob = [18, 143], ang = aLp(-42, -29, k);
       const hip = aPol(tob, ang, 70), sho = aPol(hip, ang, 50);
-      const [codo, mano] = aIK(sho, [156, 86], 28, 26, -1);
+      const [codo, mano] = aIK(sho, [156, 84], 28, 26, 1);
       return { hip, sho, head:aPol(sho, ang, 15), rod:aPol(tob, ang, 34), tob, punta:[28, 146], codo, mano };
     }
   },
   'flexiones-v': {
-    t:[2, .2, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
+    m:['pecho', 'hombro', 'triceps'], t:[2, .2, 1, .6], ritmo:'Baja en 2 s · sube en 1 s',
     maq: SUELO,
     calc(k){
       const rod = [66, 143], ang = aLp(-34, -19, k);
@@ -7188,12 +7238,12 @@ const ANIMS = {
     }
   },
   puente: {
-    t:[1, .8, 2, .4], ritmo:'Sube en 1 s · aguanta · baja en 2 s',
+    m:['gluteo', 'femoral'], t:[1, .8, 2, .4], ritmo:'Sube en 1 s · aguanta · baja en 2 s',
     maq: SUELO,
     calc: animPuente
   },
   'puente-v': {
-    t:[1, .8, 2, .4], ritmo:'Sube en 1 s · aguanta · baja en 2 s',
+    m:['gluteo', 'femoral'], t:[1, .8, 2, .4], ritmo:'Sube en 1 s · aguanta · baja en 2 s',
     maq: SUELO,
     calc(k){
       const p = animPuente(k);
@@ -7203,7 +7253,7 @@ const ANIMS = {
     }
   },
   zancada: {
-    t:[2, .3, 1, .5], ritmo:'Baja en 2 s · sube en 1 s',
+    m:['cuadriceps', 'gluteo'], t:[2, .3, 1, .5], ritmo:'Baja en 2 s · sube en 1 s',
     maq: SUELO + '<path d="M132 58V147" stroke-width="5"/>',
     calc(k){
       const p = animZancada(k);
@@ -7212,7 +7262,7 @@ const ANIMS = {
     }
   },
   'zancada-v': {
-    t:[2, .3, 1, .5], ritmo:'Baja en 2 s · sube en 1 s',
+    m:['cuadriceps', 'gluteo'], t:[2, .3, 1, .5], ritmo:'Baja en 2 s · sube en 1 s',
     maq: SUELO,
     calc(k){
       const p = animZancada(k);
@@ -7220,8 +7270,8 @@ const ANIMS = {
       return Object.assign(p, { codo, mano });
     }
   },
-  superman: { t:[1, 2, 1.5, .8], ritmo:'Sube · aguanta 2 s · baja despacio', maq: SUELO, calc: animSuperman },
-  'superman-v': { t:[1, 3, 1.5, .8], ritmo:'Sube · aguanta 3 s · baja despacio', maq: SUELO, calc: animSuperman }
+  superman: { m:['lumbar', 'gluteo'], t:[1, 2, 1.5, .8], ritmo:'Sube · aguanta 2 s · baja despacio', maq: SUELO, calc: animSuperman },
+  'superman-v': { m:['lumbar', 'gluteo'], t:[1, 3, 1.5, .8], ritmo:'Sube · aguanta 3 s · baja despacio', maq: SUELO, calc: animSuperman }
 };
 function animSentadilla(k){
   const tob = [112, 143];
@@ -7233,7 +7283,7 @@ function animSentadilla(k){
 }
 function animPuente(k){
   const sho = [64, 138];
-  const hip = aPol(sho, aLp(-6, -44, k), 50);
+  const hip = aPol(sho, aLp(-4, -22.5, k), 50);
   const [rod, tob] = aIK(hip, [146, 139], 36, 34, -1);
   return { hip, sho, head:[48, 139], rod, tob, punta:[158, 146], codo:[92, 143], mano:[118, 144] };
 }
@@ -7252,15 +7302,18 @@ function animSuperman(k){
 
 /* Crea los elementos la primera vez y luego solo mueve coordenadas. */
 function animElems(g, items){
-  const mismos = g.childNodes.length === items.length &&
-    items.every((it, i) => g.childNodes[i].tagName === (it.o ? 'circle' : 'line'));
+  const tipo = it => it.d ? 'path' : it.l ? 'line' : 'circle';
+  const mismos = g.childNodes.length === items.length && items.every((it, i) => g.childNodes[i].tagName === tipo(it));
   if(!mismos){
     g.textContent = '';
-    items.forEach(it => g.appendChild(document.createElementNS(ANIM_NS, it.o ? 'circle' : 'line')));
+    items.forEach(it => g.appendChild(document.createElementNS(ANIM_NS, tipo(it))));
   }
   items.forEach((it, i) => {
     const e = g.childNodes[i];
-    if(it.o){
+    if(it.d){
+      e.setAttribute('d', it.d);
+      if(it.o !== undefined) e.setAttribute('opacity', it.o.toFixed(2));
+    } else if(it.o){
       e.setAttribute('cx', it.o[0].toFixed(1)); e.setAttribute('cy', it.o[1].toFixed(1)); e.setAttribute('r', it.r);
     } else {
       e.setAttribute('x1', it.l[0][0].toFixed(1)); e.setAttribute('y1', it.l[0][1].toFixed(1));
@@ -7275,16 +7328,35 @@ function animPintar(svg, ahora){
   const rig = ANIMS[svg.getAttribute('data-rig')];
   if(!rig) return;
   if(!svg._anim){
-    svg.innerHTML = '<g class="maq">' + (rig.maq || '') + '</g><g></g><g></g><g></g>';
-    svg._anim = { t0: ahora };
+    svg.innerHTML = '<g class="maq">' + (rig.maq || '') + '</g><g class="antes"></g><g></g><g></g><g></g>';
+    svg._anim = { t0: ahora, parte: -1 };
   }
-  const fija = svg.getAttribute('data-k');
-  const k = fija !== null ? parseFloat(fija) : animQuieta() ? 1 : animFase(rig.t, (ahora - svg._anim.t0) / 1000);
-  const p = rig.calc(k);
+  const fija = svg.getAttribute('data-k'), quieta = animQuieta();
+  const seg = (ahora - svg._anim.t0) / 1000;
+  const k = fija !== null ? parseFloat(fija) : quieta ? 1 : animFase(rig.t, seg);
+  const figura = q => {
+    const p = rig.calc(q);
+    p.fuerza = .3 + .7 * q;
+    return [p, rig.figura ? rig.figura(p) : animFigura(p, rig.m)];
+  };
+  const [p, cuerpo] = figura(k);
   const g = svg.childNodes;
-  animElems(g[1], rig.atras ? rig.atras(p) : []);
-  animElems(g[2], rig.figura ? rig.figura(p) : animFigura(p));
-  animElems(g[3], rig.delante ? rig.delante(p) : []);
+  if(quieta && fija === null) animElems(g[1], figura(0)[1].filter(it => it.c === 'f'));
+  animElems(g[2], (rig.pila ? aPila(k, rig.pila) : []).concat(rig.atras ? rig.atras(p) : []));
+  animElems(g[3], cuerpo);
+  animElems(g[4], rig.delante ? rig.delante(p) : []);
+  if(!quieta && fija === null) animMarcarParte(svg, rig.t, seg);
+}
+/* En el texto de debajo se marca lo que toca en cada momento: empuja, aguanta, vuelve. */
+function animMarcarParte(svg, t, seg){
+  const partes = svg.parentNode.querySelectorAll('.anim-ritmo [data-parte]');
+  if(partes.length < 2) return;
+  const x = seg % (t[0] + t[1] + t[2] + t[3]);
+  const fase = x < t[0] ? 0 : x < t[0] + t[1] ? 1 : 2;
+  const parte = partes.length === 3 ? fase : fase === 2 ? 1 : 0;
+  if(parte === svg._anim.parte) return;
+  svg._anim.parte = parte;
+  partes.forEach((e, i) => e.classList.toggle('on', i === parte));
 }
 let animRaf = 0;
 function animVisible(s){
@@ -7316,7 +7388,9 @@ function animHTML(ej){
   const rig = ANIMS[k];
   if(!rig) return '';
   return '<div class="anim-caja"><svg class="anim" data-rig="' + k + '" viewBox="0 0 240 160" role="img" aria-label="' +
-    esc('Cómo se mueve: ' + ej.nombre) + '"></svg><span class="anim-ritmo">' + esc(rig.ritmo) + '</span></div>';
+    esc('Cómo se mueve: ' + ej.nombre) + '"></svg><span class="anim-ritmo">' +
+    (k === 'plancha' ? esc(rig.ritmo) : rig.ritmo.split(' · ').map(x => '<span data-parte>' + esc(x) + '</span>').join(' · ')) +
+    '<small>En color, el músculo que trabaja</small></span></div>';
 }
 
 /* En la sesión, las primeras veces con un ejercicio la figura sale abierta;
