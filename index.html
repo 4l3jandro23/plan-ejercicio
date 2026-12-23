@@ -1740,7 +1740,7 @@
     <p style="font-size:var(--t-xs); color:var(--muted); margin-top:12px;">Aquí no hay rachas que romper. Los números de arriba solo suben, nunca bajan, pase lo que pase.</p>
     <button class="btn-second" style="margin-top:10px;" onclick="compartirProgreso()"><svg class="ic-v" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir mis números como imagen</button>
     <p style="font-size:var(--t-xs); color:var(--muted); margin-top:8px;">Genera una imagen con los tres números de arriba y nada más. No sale ninguna fecha, ninguna semana en cero ni nada que no quieras enseñar.</p>
-    <button class="btn-second" style="margin-top:10px;" onclick="abrirResumenMes()"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg>Tu mes, en una imagen</button>
+    <button class="btn-second" style="margin-top:10px;" onclick="abrirResumenMes()"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg>Tu mes o tu año, en una imagen</button>
   </div>
 
   <!-- Aparece solo cuando hay al menos un peso que haya cambiado. Es el único
@@ -1773,6 +1773,8 @@
     <textarea id="checkNota" placeholder="Lo que sea. O nada." oninput="guardarNota()"></textarea>
     <div class="saved-note" id="savedNote" role="status"></div>
   </div>
+  <button class="btn-second" style="margin-top:12px;" onclick="copiarSemana()"><svg class="ic-v" aria-hidden="true"><use href="#i-nota"/></svg>Copiar mi semana</button>
+  <p style="font-size:var(--t-xs); color:var(--muted); margin-top:8px;">Copia un resumen en texto para pegarlo en el chat con Claude. No se envía nada solo.</p>
 
   <div id="cierresBox"></div>
   <div id="medidasBox" style="margin-top:28px;"></div>
@@ -3064,6 +3066,31 @@ function mejorHora(d){
   return { h: h, n: g.horas[h], ahora: h === d.getHours() };
 }
 function personasTxt(n){ return n + (n === 1 ? ' persona' : ' personas'); }
+function tituloMejorHora(d){
+  const m = mejorHora(d);
+  if(!m) return '';
+  return m.ahora ? 'Buen momento ahora: unas ' + personasTxt(m.n) : 'Tu mejor hora hoy: ' + m.h + ':00, unas ' + personasTxt(m.n);
+}
+function graficaGenteHTML(d){
+  const g = genteHoy(d);
+  if(!g) return '';
+  const m = mejorHora(d), van = horasQueVan(d), hh = d.getHours();
+  let b = '';
+  for(let h = 7; h <= 23; h++){
+    const n = g.horas[h], esMejor = m && m.h === h;
+    b += '<button class="gente-h' + (van.indexOf(h) !== -1 ? ' va' : '') + (esMejor ? ' mejor' : '') + '" onclick="verGente(this,' + h + ',' + n + ')" ' +
+      'aria-label="' + h + ':00, unas ' + personasTxt(n) + '" title="' + h + ':00 · unas ' + personasTxt(n) + '">' +
+      '<span class="gente-n">' + (esMejor ? n : '') + '</span><i style="height:' + Math.max(3, Math.round(n / 24 * 72)) + 'px"></i>' +
+      '<em>' + (h === hh ? 'ahora' : (h % 4 === 0 && Math.abs(h - hh) > 1 ? h : '')) + '</em></button>';
+  }
+  return '<div class="gente"><b>Gente en ' + esc(g.nombre) + ' hoy, hora a hora</b><div class="gente-g">' + b + '</div>' +
+    '<p id="genteTxt">' + (g.fest ? 'Es festivo: te enseño la media de un domingo, es orientativo. ' : '') + 'En azul, las horas que te van. Toca una barra para ver cuánta gente suele haber.</p></div>';
+}
+function verGente(el, h, n){
+  Array.prototype.forEach.call(document.querySelectorAll('.gente-h.sel'), x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('genteTxt').innerHTML = '<b>' + h + ':00</b> · suele haber unas <b>' + personasTxt(n) + '</b>.';
+}
 function renderAforo(){
   const cont = document.getElementById('hoyAforo');
   /* Si el rescate.js que hay cargado es de una versión sin horarios, esto no
@@ -3132,7 +3159,7 @@ function renderAforo(){
   const hoy = new Date();
   /* Siempre plegado en una línea (rediseño de Hoy): a un toque, sin empujar
      la sesión hacia abajo. El titular va en la propia línea. */
-  cont.innerHTML = '<details class="aforo-plegado"><summary>' + 'Gimnasio ahora: ' + titulo + '</summary>' + tarjeta + '</details>';
+  cont.innerHTML = '<details class="aforo-plegado"><summary>' + (tituloMejorHora(hoy) || 'Gimnasio ahora: ' + titulo) + '</summary>' + graficaGenteHTML(hoy) + tarjeta + '</details>';
 }
 
 /* ===== Los tres botones de rescate en Hoy ===== */
@@ -4906,6 +4933,9 @@ function posponerAvisoCopia(){
 function novedadesId(){ return '2026-12-23'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-23', t:'<b>Tu mejor hora de hoy:</b> la gente que suele haber en Les Corts hora a hora, y cuál te va mejor.' },
+    { id:'2026-12-23', t:'<b>Copiar mi semana:</b> en Semana › Check-in. Un toque y lo pegas en el chat.' },
+    { id:'2026-12-23', t:'<b>Tu año en una imagen,</b> en Semana.' },
     { id:'2026-12-23', t:'<b>Cinta con minutos reales,</b> y si te olvidas de guardar una sesión, se guarda sola en su día.' },
     { id:'2026-12-06', t:'<b>App más ordenada.</b> Ahora son 4 pestañas: Hoy, Máquinas, Semana y Ayuda. En Máquinas, toca una para ver cómo se usa y hazle una foto en Les Corts o en Mataró para reconocerla. Lo de \'Volver\' está dentro de Ayuda.' },
     { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Ayuda › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
@@ -6030,8 +6060,10 @@ function mesesConEntrenos(){
   const log = getLog(), todos = getEntrenos(), meses = {};
   Object.keys(log).forEach(k => { if(esSesion(log[k])) meses[k.slice(0, 7)] = true; });
   Object.keys(todos).forEach(k => { meses[k.slice(0, 7)] = true; });
+  /* Además de los meses, el año entero ('2026'), delante. */
   const claves = Object.keys(meses).sort().reverse();
-  return claves.slice(0, 6);
+  const anios = Array.from(new Set(claves.map(k => k.slice(0, 4)))).slice(0, 2);
+  return anios.concat(claves.slice(0, 6));
 }
 function nombreMes(mes, conAnio){
   if(mes.length === 4) return mes;
@@ -6142,7 +6174,7 @@ function abrirResumenMes(){
   const meses = mesesConEntrenos();
   if(!meses.length){ toast('En cuanto entrenes, aquí sale tu mes'); return; }
   abrirSheet('i-compartir', 'En una imagen',
-    cabSheet('Tu mes, en una imagen', 'Solo lo que hiciste. Mantén pulsada la imagen para guardarla, o compártela.') +
+    cabSheet('Tu mes o tu año, en una imagen', 'Solo lo que hiciste. Mantén pulsada la imagen para guardarla, o compártela.') +
     '<div class="mes-opts" id="mesOpts">' + meses.map(m => '<button data-mes="' + m + '" onclick="verResumenMes(\'' + m + '\')">' + esc(nombreMes(m)) + '</button>').join('') + '</div>' +
     '<div class="mes-previa" id="mesPrevia"></div>');
   verResumenMes(meses.find(m => m.length === 7) || meses[0]);
@@ -7575,6 +7607,51 @@ function avisoGuardado(){
   el.textContent = '✓ Guardado';
   clearTimeout(el._t);
   el._t = setTimeout(() => { el.textContent = ''; }, 2000);
+}
+/* La semana en texto, para pegarla en el check-in del domingo en vez de
+   contarla de memoria. Solo dice lo que hay; de lo que no hay, nada. */
+function textoSemana(){
+  const lunes = lunesDe(new Date()), domingo = new Date(lunes);
+  domingo.setDate(domingo.getDate() + 6);
+  const log = getLog(), todos = getEntrenos(), lineas = [];
+  const desde = dateKey(lunes), hasta = dateKey(domingo);
+  for(let i = 0; i < 7; i++){
+    const d = new Date(lunes); d.setDate(d.getDate() + i);
+    const k = dateKey(d), e = log[k] ? todos[k] : null, t = log[k];
+    if(!t) continue;
+    const ej = e && Array.isArray(e.ej) ? e.ej : [];
+    const series = ej.reduce((a, x) => a + (x.s || 0), 0);
+    const partes = [etiqueta(t).corto.toLowerCase(), e && e.min ? e.min + ' min' : '', series ? series + ' series' : '',
+      e && e.cinta ? 'cinta ' + e.cinta + ' min' + (e.inc ? ' al ' + String(e.inc).replace('.', ',') + ' %' : '') + (e.vel ? ' a ' + String(e.vel).replace('.', ',') + ' km/h' : '') : (tieneExtra(k, 'cinta') ? 'y cinta' : ''),
+      e && e.andar ? e.andar + ' min andando' : '', e && e.fin ? 'acabé ' + ({ fresco:'con energía', bien:'bien', ko:'KO' })[e.fin] : ''].filter(Boolean);
+    lineas.push('- ' + DIAS_LARGOS[d.getDay()] + ' ' + d.getDate() + ': ' + partes.join(', '));
+    if(ej.length) lineas.push('  ' + ej.map(x => nombreEj(x.id) + (x.kg ? ' ' + String(x.kg).replace('.', ',') + ' kg' : '') +
+      (Array.isArray(x.r) && x.r.length ? ' (' + x.r.join('/') + ')' : Array.isArray(x.seg) && x.seg.length ? ' (' + x.seg.join('/') + ' s)' : '')).join('; '));
+    if(e && e.nota) lineas.push('  Nota: ' + e.nota);
+  }
+  const antes = mejoresMarcas(desde), ahora = mejoresMarcas(null);
+  const marcas = Object.keys(ahora).filter(id => antes[id] && ahora[id].f >= desde && ahora[id].f <= hasta && mejorQue(ahora[id], antes[id]))
+    .map(id => nombreEj(id) + ' ' + textoMarca(ahora[id]));
+  const c = checkActual(), extra = [];
+  if(c.energia) extra.push('Energía: ' + ({ baja:'bajo mínimos', normal:'normal', alta:'con fuerza' })[c.energia]);
+  if(c.ropa && c.ropa !== 'nose') extra.push('Ropa: ' + c.ropa);
+  if(c.nota) extra.push('Notas: ' + c.nota);
+  return ['Mi semana de ejercicio (' + lunes.getDate() + ' de ' + MESES[lunes.getMonth()] + ' al ' + domingo.getDate() + ' de ' + MESES[domingo.getMonth()] + ')']
+    .concat(lineas.length ? lineas : ['- Semana tranquila, sin nada apuntado.'])
+    .concat(marcas.length ? ['Mejores marcas: ' + marcas.join('; ')] : [], extra).join('\n');
+}
+async function copiarSemana(){
+  const txt = textoSemana();
+  let ok = false;
+  try{ await navigator.clipboard.writeText(txt); ok = true; }catch(e){}
+  if(!ok){
+    const a = document.createElement('textarea');
+    a.value = txt; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a); a.select();
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    a.remove();
+  }
+  toast(ok ? 'Copiada. Pégala en el chat' : 'No se ha podido copiar');
 }
 function renderCheckin(){
   const c = checkActual();
