@@ -693,6 +693,19 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .ficha-img.con-foto{ height:min(440px, 105vw); padding:0; }
 .ses-foto.con-foto{ height:200px; }
 
+/* Tu mejor hora de hoy: barras de gente por hora. En azul las que te van. */
+.gente{ padding:4px 18px 0; }
+.gente > b{ display:block; font-size:var(--t-sm); font-weight:600; margin-bottom:6px; }
+.gente > p{ font-size:var(--t-xs); color:var(--muted); margin:8px 0 12px; min-height:2.6em; }
+.gente-g{ display:flex; align-items:flex-end; gap:2px; }
+.gente-h{ flex:1 1 0; min-width:0; height:112px; padding:0; border:none; background:none; font:inherit; color:var(--muted); cursor:pointer; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+.gente-h i{ width:100%; border-radius:4px 4px 0 0; background:var(--active); }
+.gente-h.va i{ background:color-mix(in srgb, var(--accent) 38%, var(--card)); }
+.gente-h.mejor i{ background:var(--accent); }
+.gente-h.sel i{ box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.gente-h em{ font-style:normal; font-size:.6875rem; line-height:18px; height:18px; white-space:nowrap; }
+.gente-n{ font-size:var(--t-xs); font-weight:600; color:var(--ink); line-height:18px; }
+
 /* Aire entre los botones sueltos de la sesión */
 .ses-descanso > .btn-undo{ margin-top:14px; }
 .ses-descanso > .ses-prepara{ margin-top:12px; }
