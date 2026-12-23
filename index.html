@@ -2725,6 +2725,45 @@ function degradado(semilla){
   return DEGRADADOS[n % DEGRADADOS.length];
 }
 
+/* ===================== MOVIMIENTO =====================
+   Lo mismo que en la app de alimentación. Son adornos: si el móvil tiene puesto
+   «Reducir movimiento» o el navegador no sabe, no se anima y todo funciona igual. */
+const SIN_MOV = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+function mueve(el, pasos, ms, curva){
+  if(!el || !el.animate || SIN_MOV.matches) return null;
+  return el.animate(pasos, { duration: ms, easing: curva || 'cubic-bezier(0.32, 0.72, 0, 1)' });
+}
+/* «show» se quita al momento (el resto del código lo usa para saber qué hay
+   abierto) y «saliendo» solo la deja a la vista, sin poder tocarla, mientras se va. */
+function abreCapa(id){
+  const el = document.getElementById(id);
+  clearTimeout(el._sale); el.classList.remove('saliendo'); el.classList.add('show');
+}
+function cierraCapa(id){
+  const el = document.getElementById(id);
+  if(!el.classList.contains('show')) return;
+  el.classList.remove('show');
+  if(SIN_MOV.matches) return;
+  el.classList.add('saliendo');
+  clearTimeout(el._sale);
+  el._sale = setTimeout(() => el.classList.remove('saliendo'), 230);
+}
+/* Desplegables: la tarjeta crece o encoge en vez de saltar. Solo al tocarlos. */
+document.addEventListener('click', e => {
+  const s = e.target.closest && e.target.closest('summary');
+  const d = s && s.parentElement;
+  if(!d || d.tagName !== 'DETAILS' || SIN_MOV.matches || !d.animate) return;
+  const h0 = d.offsetHeight;
+  setTimeout(() => {
+    if(!d.isConnected) return;
+    const h1 = d.offsetHeight;
+    if(h0 === h1) return;
+    const ms = Math.min(340, 200 + Math.abs(h1 - h0) / 6);
+    mueve(d, [{ height:h0 + 'px', overflow:'hidden' }, { height:h1 + 'px', overflow:'hidden' }], ms);
+    if(d.open) Array.prototype.forEach.call(d.children, c => { if(c !== s) mueve(c, [{ opacity:0 }, { opacity:1 }], ms, 'ease-out'); });
+  }, 0);
+});
+
 /* ===== Hoja genérica, con su propia pila para poder volver atrás =====
    El estado vive en una variable, no en el DOM: el cuerpo de una hoja son
    varios kilobytes de HTML y no tiene ningún sentido meterlos en un atributo. */
@@ -2743,7 +2782,7 @@ function abrirSheet(icono, tipo, cuerpo, apilar){
   else if(!apilar) sheetPila = [];
   sheetActual = { icono:icono, tipo:tipo, cuerpo:cuerpo };
   pintarSheet(sheetActual);
-  document.getElementById('sheetBack').classList.add('show');
+  abreCapa('sheetBack');
   document.body.classList.add('sesion-abierta');
 }
 function volverSheet(){
@@ -2755,7 +2794,7 @@ function volverSheet(){
 function cerrarSheet(){
   sheetPila = [];
   sheetActual = null;
-  document.getElementById('sheetBack').classList.remove('show');
+  cierraCapa('sheetBack');
   if(!S.activa && !RESP.activa) document.body.classList.remove('sesion-abierta');
 }
 function sheetAbierta(){ return document.getElementById('sheetBack').classList.contains('show'); }
@@ -3765,7 +3804,7 @@ function marcarDia(key, tipo){
 function toggleEscape(){
   const c = document.getElementById('escapeCard');
   const abre = c.classList.toggle('show');
-  if(abre) setTimeout(() => c.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+  if(abre) setTimeout(() => c.scrollIntoView({ behavior:scrollBehavior(), block:'start' }), 50);
 }
 
 
@@ -3892,7 +3931,7 @@ const RESP_CICLOS = 6;
 
 function abrirRespira(){
   RESP.fase = 0; RESP.ciclo = 0; RESP.activa = true;
-  document.getElementById('respira').classList.add('show');
+  abreCapa('respira');
   document.body.classList.add('sesion-abierta');
   pasoRespira();
 }
@@ -3930,7 +3969,7 @@ function pasoRespira(){
 function cerrarRespira(){
   RESP.activa = false;
   clearInterval(RESP.t);
-  document.getElementById('respira').classList.remove('show');
+  cierraCapa('respira');
   if(!S.activa) document.body.classList.remove('sesion-abierta');
 }
 
@@ -3956,7 +3995,7 @@ function abrirEstira(){
   pararEstira();
   E.activa = true; E.i = -1; E.pausada = false;
   prepararSonido();
-  document.getElementById('estira').classList.add('show');
+  abreCapa('estira');
   document.body.classList.add('sesion-abierta');
   document.getElementById('estira').scrollTop = 0;
   pintarEstira();
@@ -4013,7 +4052,7 @@ function saltarEstira(){ irAEstiramiento(E.i + 1); }
 function cerrarEstira(){
   E.activa = false;
   pararEstira();
-  document.getElementById('estira').classList.remove('show');
+  cierraCapa('estira');
   if(!S.activa){
     document.body.classList.remove('sesion-abierta');
     pantallaEncendida(false);
@@ -4152,7 +4191,7 @@ function seguirConCinta(){
 
 function abrirSesion(){
   document.getElementById('escapeCard').classList.remove('show');
-  document.getElementById('sesion').classList.add('show');
+  abreCapa('sesion');
   document.body.classList.add('sesion-abierta');
   prepararSonido();
   pantallaEncendida(true);
@@ -4184,15 +4223,27 @@ function salirSesion(){
   S.activa = false;
   borrarSesionGuardada();
   pantallaEncendida(false);
-  document.getElementById('sesion').classList.remove('show');
+  cierraCapa('sesion');
   document.body.classList.remove('sesion-abierta');
   renderHoy(); renderSemana();
+}
+
+/* Al pasar de serie a descanso o a otro ejercicio, un fundido corto. Solo
+   opacidad y solo si cambia la pantalla: los botones responden desde el primer
+   momento, y tocar el peso o las repeticiones no mueve nada. */
+let pasoSesion = '';
+function fundirPasoSesion(){
+  const paso = [S.tipo, S.iEj, S.serie, S.descansando, S.aguantando, S.preparando, S.calentando, S.viendoLista, S.terminada, S.tanda].join('|');
+  if(paso === pasoSesion) return;
+  pasoSesion = paso;
+  mueve(document.getElementById('sesBody'), [{ opacity:.25 }, { opacity:1 }], 200, 'ease-out');
 }
 
 /* Cada repintado guarda la sesión: es el único punto por el que pasan todos
    los cambios, así que si iOS cierra la app, se pierde como mucho un toque. */
 function pintarSesion(){
   pintarSesionDentro();
+  fundirPasoSesion();
   ajustarCabecera();
   guardarSesion();
   activarAnimaciones();
@@ -6381,7 +6432,7 @@ function cerrarSesion(){
   pararTick();
   borrarSesionGuardada();
   pantallaEncendida(false);
-  document.getElementById('sesion').classList.remove('show');
+  cierraCapa('sesion');
   document.body.classList.remove('sesion-abierta');
 }
 
@@ -7352,7 +7403,9 @@ function renderFases(){
 }
 function setVista(v){
   ['gym','cinta','casa'].forEach(k => {
-    document.getElementById('vista' + k.charAt(0).toUpperCase() + k.slice(1)).style.display = (v === k) ? 'block' : 'none';
+    const el = document.getElementById('vista' + k.charAt(0).toUpperCase() + k.slice(1)), antes = el.style.display;
+    el.style.display = (v === k) ? 'block' : 'none';
+    if(v === k && antes === 'none') mueve(el, [{ opacity:0 }, { opacity:1 }], 200, 'ease-out');
   });
   document.getElementById('btnVerGym').classList.toggle('active', v === 'gym');
   document.getElementById('btnVerCinta').classList.toggle('active', v === 'cinta');
@@ -7775,7 +7828,13 @@ function setTam(v){ setLS(K.tam, v); aplicarTam(); renderAjustes(); }
 function setContraste(v){ setLS(K.contraste, v); aplicarContraste(); renderAjustes(); }
 function setTono(v){ setLS(K.tono, v); renderAjustes(); renderHoy(); }
 function setInicio(v){ setLS(K.inicio, v); renderAjustes(); }
-function setTema(v){ setLS(K.theme, v); aplicarTema(); renderAjustes(); }
+function setTema(v){
+  setLS(K.theme, v);
+  const cambia = () => { aplicarTema(); renderAjustes(); };
+  /* Fundido entre claro y oscuro, donde el navegador sepa hacerlo. */
+  if(!document.startViewTransition || SIN_MOV.matches) return cambia();
+  document.startViewTransition(cambia).ready.catch(() => {});
+}
 
 function aplicarTam(){
   const t = getTam();
@@ -7791,9 +7850,12 @@ function oscuroTocaAhora(){
   const h = new Date().getHours();
   return h < 7 || h >= 20;
 }
-function aplicarTema(){
+function temaOscuro(){
   const modo = getTema();
-  const oscuro = modo === 'dark' || (modo === 'auto' && oscuroTocaAhora());
+  return modo === 'dark' || (modo === 'auto' && oscuroTocaAhora());
+}
+function aplicarTema(){
+  const oscuro = temaOscuro();
   document.documentElement.classList.toggle('dark', oscuro);
   const b = document.getElementById('themeBtn');
   const u = document.getElementById('themeUse');
@@ -7803,7 +7865,7 @@ function aplicarTema(){
 /* El botón de la cabecera sigue siendo un interruptor directo: al usarlo se
    sale del modo automático, que es lo que uno espera al pulsarlo. */
 function toggleThemeManual(){
-  setTema(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+  setTema(temaOscuro() ? 'light' : 'dark');
 }
 
 function renderAjustes(){
@@ -8448,6 +8510,9 @@ function showTab(name, btn){
      al crecer la página y te dejaba a mitad de la pestaña nueva: tocabas Guía
      desde Hoy y aparecías en "Que te avise el iPhone", al final de todo. */
   window.scrollTo({ top:0, behavior:'auto' });
+  /* La pestaña entra desde el lado en el que está su botón. */
+  const de = TABS.indexOf((document.querySelector('.tabpanel.active') || { id:'' }).id.slice(4)), a = TABS.indexOf(name);
+  document.documentElement.style.setProperty('--entra', de === a ? '0px' : a > de ? '18px' : '-18px');
   Array.prototype.forEach.call(document.querySelectorAll('.tabpanel'), p => p.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   Array.prototype.forEach.call(document.querySelectorAll('#tabnav button'), b => {

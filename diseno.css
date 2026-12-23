@@ -711,3 +711,29 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .ses-descanso > .ses-prepara{ margin-top:12px; }
 .ses-sensacion + .ses-pasos{ margin-top:18px; }
 .ses-fin > .btn-second{ margin-top:10px; }
+
+/* ===== Movimiento (dic. 2026) =====
+   Igual que en alimentación: corto y solo con transform/opacidad. «Reducir
+   movimiento» lo apaga todo (regla general de index.html y SIN_MOV en el código). */
+@keyframes fondo-entra{ from{ background-color:transparent; } }
+@keyframes fondo-sale{ to{ background-color:transparent; } }
+@keyframes entra-lado{ from{ opacity:0; transform:translateX(var(--entra, 0px)); } }
+@keyframes sube-hoja{ from{ transform:translateY(100%); } }
+@keyframes baja-hoja{ to{ transform:translateY(100%); } }
+@keyframes se-va{ to{ opacity:0; } }
+@keyframes pastilla{ from{ transform:scaleX(.55); opacity:.3; } }
+.tabpanel.active{ animation:entra-lado .28s var(--ease-drawer); }
+main{ overflow-x:clip; }
+.sheet-back.show{ animation:fondo-entra .24s ease-out; }
+.sheet{ animation:sube-hoja .4s var(--ease-drawer); }
+.sheet-back.saliendo{ display:flex; pointer-events:none; animation:fondo-sale .23s ease-in forwards; }
+.sheet-back.saliendo .sheet{ animation:baja-hoja .23s cubic-bezier(.4,0,1,1) forwards; }
+.sesion.show, .estira.show{ animation:sube-hoja .4s var(--ease-drawer); }
+.sesion.saliendo, .estira.saliendo{ display:flex; pointer-events:none; animation:baja-hoja .23s cubic-bezier(.4,0,1,1) forwards; }
+.respira.saliendo{ display:flex; pointer-events:none; animation:se-va .23s ease-in forwards; }
+.bottomnav button.active .ic{ animation:pastilla .28s var(--ease-drawer); }
+.bottomnav button, .bottomnav .ic-v{ transition:color .18s ease; }
+@media (min-width:640px){
+  @keyframes sube-hoja{ from{ transform:translateY(24px); opacity:0; } }
+  @keyframes baja-hoja{ to{ transform:translateY(24px); opacity:0; } }
+}
