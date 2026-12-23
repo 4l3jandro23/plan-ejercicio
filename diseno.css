@@ -737,3 +737,34 @@ main{ overflow-x:clip; }
   @keyframes sube-hoja{ from{ transform:translateY(24px); opacity:0; } }
   @keyframes baja-hoja{ to{ transform:translateY(24px); opacity:0; } }
 }
+
+/* ===== La sesión de Hoy en movimiento, lo que viene y el final ===== */
+.pv-escena{ display:block; width:100%; padding:0; border:none; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer; }
+.pv-escena:active{ transform:none; }
+.pv-barras{ display:flex; gap:4px; }
+.pv-barras i{ flex:1; height:4px; border-radius:99px; background:var(--active); overflow:hidden; }
+.pv-barras b{ display:block; height:100%; border-radius:99px; background:var(--accent); transform:scaleX(0); transform-origin:left; }
+.pv .anim{ height:146px; margin:12px auto 6px; }
+.pv-pie{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.pv-pie b{ font-family:var(--font-display); font-size:var(--t-lg); font-weight:600; letter-spacing:-.015em; }
+.pv-pie span{ font-size:var(--t-md); color:var(--muted); white-space:nowrap; }
+.card .pv-lista{ margin:12px 0 -8px; background:none; border:none; box-shadow:none; border-radius:0; }
+.card .pv-lista > summary{ padding:12px 0; font-size:var(--t-sm); color:var(--muted); font-family:inherit; font-weight:500; border-top:1px solid var(--border); }
+.viene{ display:flex; align-items:center; gap:14px; margin:20px 0 4px; padding:12px 16px 12px 10px; border-radius:var(--r-lg); background:var(--card); box-shadow:var(--sh-card); text-align:left; }
+.viene .anim{ width:138px; flex:none; margin:0; }
+.viene small, .viene span{ display:block; font-size:var(--t-sm); color:var(--muted); }
+.viene b{ display:block; margin:2px 0; font-family:var(--font-display); font-size:var(--t-md); font-weight:600; line-height:1.2; }
+.mapa svg{ display:block; width:100%; max-width:270px; margin:0 auto 10px; }
+.mapa-base{ fill:var(--control); opacity:.55; }
+.mapa-on{ fill:var(--accent); }
+.ses-fin .mapa p{ font-size:var(--t-sm); margin:0 auto 18px; }
+.ses-fin .mapa b{ color:var(--ink); font-weight:600; }
+@keyframes enciende{ from{ opacity:0; } 60%{ opacity:1; fill:var(--ink); } }
+@keyframes brota{ from{ transform:scale(.4); opacity:0; } }
+@keyframes onda{ from{ transform:scale(1); opacity:.5; } to{ transform:scale(2.1); opacity:0; } }
+@keyframes traza{ from{ stroke-dashoffset:32; } }
+.ses-fin.entra .mapa-on{ animation:enciende .5s ease-out both; }
+.ses-fin .emo{ position:relative; }
+.ses-fin.entra .emo{ animation:brota .5s var(--ease-spring) both; }
+.ses-fin.entra .emo::after{ content:""; position:absolute; inset:0; border-radius:50%; border:3px solid var(--accent); animation:onda .9s .25s ease-out both; }
+.ses-fin.entra .emo .ic-v{ stroke-dasharray:32; animation:traza .5s .3s ease-out both; }
