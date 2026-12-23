@@ -2582,6 +2582,40 @@ function tipoDeDia(d){
   return 'libre';
 }
 /* Próximo día con algo programado (mira 8 días por si no hay ninguno). */
+/* Un día de fuerza que cae en Navidad, Sant Esteve, Año Nuevo o Reyes no se
+   entrena. Aquí se busca el mejor hueco de esa misma semana, el que queda más
+   lejos de los otros días de fuerza, por si apetece moverlo. Solo se propone:
+   si no se mueve, no pasa nada y no se vuelve a decir. */
+function huecoFiesta(){
+  if(getLugar() !== 'gym') return null;
+  const dias = getDias(), hoy = new Date(), log = getLog();
+  const esF = d => dias.fijos.indexOf(d.getDay()) !== -1;
+  const mas = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const base = mas(hoy, 0);
+  const mejorHueco = fiesta => {
+    const lunes = lunesDe(fiesta);
+    let mejor = null, dist = 1;
+    for(let j = 0; j < 7; j++){
+      const c = mas(lunes, j), f = festivo(c);
+      if(tipoDeDia(c) !== 'libre' || (f && f.grande)) continue;
+      let cerca = 9;
+      for(let q = -4; q <= 4; q++) if(q && tipoDeDia(mas(c, q)) === 'fijo') cerca = Math.min(cerca, Math.abs(q));
+      if(cerca > dist || (cerca === dist && mejor && c > mejor)){ mejor = c; dist = cerca; }
+    }
+    return mejor;
+  };
+  for(let i = -5; i <= 3; i++){
+    const d = mas(base, i), f = festivo(d);
+    if(!f || !f.grande || !esF(d)) continue;
+    const h = mejorHueco(d);
+    if(!h || h < base) continue;
+    /* Ya se ha entrenado fuerza después de la fiesta (o el propio hueco): nada que proponer. */
+    let hecho = false;
+    for(let x = mas(d, 0); x <= h; x = mas(x, 1)) if(/^(fuerza|minima|express)$/.test(log[dateKey(x)] || '')) hecho = true;
+    if(!hecho) return { fiesta: d, nombre: f.nombre, hueco: h, esHoy: dateKey(h) === dateKey(base) };
+  }
+  return null;
+}
 function proximoDiaFuerza(){
   for(let i = 1; i <= 8; i++){
     const d = new Date();
@@ -3448,6 +3482,14 @@ function avisosHTML(tipo, marcado){
   const nC = sesionesCinta();
   const esFuerza = tipo === 'fijo' || tipo === 'flex';
 
+  const fiesta = marcado ? null : huecoFiesta();
+  if(fiesta && fiesta.esHoy){
+    html += '<div class="aviso-nivel"><b>Hoy es buen día para la sesión del ' + DIAS_LARGOS[fiesta.fiesta.getDay()].toLowerCase() + '</b>, que cae en ' + fiesta.nombre + '. Solo si te apetece.' +
+      '<button class="btn-second" style="margin-top:10px;" onclick="empezarSesion(\'fuerza\')">' + ic('i-play') + 'Empezar la sesión</button></div>';
+  } else if(fiesta && !(festivo(new Date()) || {}).grande){
+    const dia = d => DIAS_LARGOS[d.getDay()].toLowerCase() + ' ' + d.getDate();
+    html += '<div class="aviso-nivel"><b>El ' + dia(fiesta.fiesta) + ' es ' + fiesta.nombre + ': no toca gimnasio.</b> Si quieres mover esa sesión, el ' + dia(fiesta.hueco) + ' va bien. Si no, tampoco pasa nada.</div>';
+  }
   /* Justo al cruzar el umbral de la 4ª serie. Solo en la transición. */
   if(esFuerza && !marcado && (nF === 12 || nF === 13)){
     html += '<div class="aviso-nivel"><b>Hoy son 4 series</b> en los cuatro primeros ejercicios, no 3. ' +
@@ -4933,10 +4975,11 @@ function posponerAvisoCopia(){
 function novedadesId(){ return '2026-12-23'; }
 function novedadesFechadas(){
   return [
-    { id:'2026-12-23', t:'<b>Tu mejor hora de hoy:</b> la gente que suele haber en Les Corts hora a hora, y cuál te va mejor.' },
-    { id:'2026-12-23', t:'<b>Copiar mi semana:</b> en Semana › Check-in. Un toque y lo pegas en el chat.' },
-    { id:'2026-12-23', t:'<b>Tu año en una imagen,</b> en Semana.' },
-    { id:'2026-12-23', t:'<b>Cinta con minutos reales,</b> y si te olvidas de guardar una sesión, se guarda sola en su día.' },
+    { id:'2026-12-23b', t:'<b>Semanas con fiesta:</b> si un día de fuerza cae en Navidad, Año Nuevo o Reyes, te propone otro hueco. Solo si quieres.' },
+    { id:'2026-12-23b', t:'<b>Tu mejor hora de hoy:</b> la gente que suele haber en Les Corts hora a hora, y cuál te va mejor.' },
+    { id:'2026-12-23b', t:'<b>Copiar mi semana:</b> en Semana › Check-in. Un toque y lo pegas en el chat.' },
+    { id:'2026-12-23b', t:'<b>Tu año en una imagen,</b> en Semana.' },
+    { id:'2026-12-23b', t:'<b>Cinta con minutos reales,</b> y si te olvidas de guardar una sesión, se guarda sola en su día.' },
     { id:'2026-12-06', t:'<b>App más ordenada.</b> Ahora son 4 pestañas: Hoy, Máquinas, Semana y Ayuda. En Máquinas, toca una para ver cómo se usa y hazle una foto en Les Corts o en Mataró para reconocerla. Lo de \'Volver\' está dentro de Ayuda.' },
     { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Ayuda › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
     { id:'2026-11-24b', t:'<b>Horas de Les Corts con datos reales:</b> las franjas y el aviso de Hoy salen ahora del medidor de ocupación de la app de Anytime. Hoy te dice cuánta gente suele haber a esa hora. Lo más vacío: noches entre semana, viernes por la noche y tardes de fin de semana.' },
@@ -7982,7 +8025,8 @@ async function sincronizar(motivo){
       setRaw(K.syncError, '');
       if(cambiaLocal) renderTodo();
     }catch(e){
-      if(e.status === 401 || e.status === 403) setRaw(K.syncError, 'token');
+      /* 403 también es "demasiadas peticiones seguidas": no es culpa del token. */
+      if(e.status === 401) setRaw(K.syncError, 'token');
       else if(e.status === 404){ try{ localStorage.removeItem(K.gistId); }catch(_){} setRaw(K.syncError, 'gist'); }
       else setRaw(K.syncError, navigator.onLine ? 'red' : 'offline');
     }finally{
