@@ -1,6 +1,6 @@
 /* Al cambiar el contenido de la app, sube este número:
    es lo que hace saltar el aviso de "hay una versión nueva". */
-const CACHE_VERSION = 'plan-ejercicio-v82';
+const CACHE_VERSION = 'plan-ejercicio-v83';
 
 const APP_SHELL = [
   './',
@@ -65,16 +65,20 @@ self.addEventListener('fetch', event => {
   // datos nuevos.
   if (new URL(event.request.url).origin !== self.location.origin) return;
 
+  /* Lo guardado manda, y no se refresca archivo a archivo por detrás: así
+     nunca se mezclan un index nuevo y un rescate.js viejo. Lo nuevo llega
+     entero al subir CACHE_VERSION. */
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const network = fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+      if (response && response.ok) {
+        const clone = response.clone();
+        event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone)));
+      }
+      return response;
+    }).catch(err => {
+      /* Sin conexión y con algo raro en la dirección (?utm=…): la app, igual. */
+      if (event.request.mode === 'navigate') return caches.match('./index.html');
+      throw err;
+    }))
   );
 });

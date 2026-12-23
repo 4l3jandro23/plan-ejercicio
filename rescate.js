@@ -1,12 +1,9 @@
 /* ==========================================================================
    Plan de Ejercicio — RESCATE
    --------------------------------------------------------------------------
-   Este archivo existe por una frase suya: "llevo 3 meses sin ir al gym,
-   principalmente porque el gym está muy lleno y me agobia".
-
-   Eso no es falta de ganas. Es un plan que solo tiene una entrada — ir al
-   gimnasio a la hora que está a reventar — y cuando esa entrada se bloquea,
-   la semana entera se va a cero. Lo que hay aquí son las otras entradas.
+   Las salidas para el día en que el plan no encaja: gimnasio lleno, día sin
+   ganas o día sin gimnasio. Un plan con una sola entrada se cae entero cuando
+   esa entrada se bloquea; aquí están las otras.
 
    Reglas de tono, las mismas que en la app de alimentación:
    cero moralina, cero "tú puedes", cero "no pasa nada, mañana lo intentas".
@@ -17,8 +14,8 @@
 /* ==========================================================================
    1. ESTÁ LLENO
    Estás allí (o de camino) y no hay máquinas. Planes que NO dependen de
-   encontrar sitio. El objetivo aquí no es entrenar bien: es no dar media
-   vuelta, porque dar media vuelta una vez es lo que se convierte en tres meses.
+   encontrar sitio. El objetivo aquí no es entrenar bien: es que tengas
+   algo fácil que hacer ya que estás allí.
    ========================================================================== */
 const LLENO = [
   {
@@ -43,8 +40,8 @@ const LLENO = [
       'Colchoneta: dos planchas de 30 segundos.',
       'Y ya está. Fuera.'
     ],
-    porQue:'La zona de cardio y la de colchonetas son las dos únicas que casi nunca se llenan del todo, porque hay muchas unidades. Además esto es literalmente lo que mejor se te da: 106 de tus 140 entrenos registrados eran caminar.',
-    truco:'Si te da rabia "no haber hecho pesas": esta sesión es la que más le sirve a tu colesterol de todas las que puedes hacer. No es el plan B de nada.'
+    porQue:'La zona de cardio y la de colchonetas son las dos únicas que casi nunca se llenan del todo, porque hay muchas unidades.',
+    truco:'Si te da rabia "no haber hecho pesas": andar en cuesta es de lo mejor que hay para el corazón. No es el plan B de nada.'
   },
   {
     id:'sustitutos', icono:'i-cambiar', min:30, cuenta:'fuerza',
@@ -80,7 +77,7 @@ const LLENO = [
       'Dos series. Ya.',
       'A la calle.'
     ],
-    porQue:'Esto no es por el ejercicio, es por la puerta: lo caro de ir al gimnasio no son las pesas, es cruzar la entrada. Cada vez que la cruzas, la siguiente vez cuesta menos. Seis minutos mantienen viva la costumbre; tres meses sin cruzarla la matan.',
+    porQue:'Esto no es por el ejercicio, es por la puerta: lo caro de ir al gimnasio no son las pesas, es cruzar la entrada. Cada vez que la cruzas, la siguiente vez cuesta menos. Con seis minutos basta.',
     truco:'Los días de agobio de verdad, esta es la buena. No la de tres máquinas: esta.'
   },
   {
@@ -92,8 +89,8 @@ const LLENO = [
       'En vez de coger el metro o el bus, vuelves andando. Treinta minutos a paso vivo.',
       'Lo marcas como caminar en la app y se acabó el tema.'
     ],
-    porQue:'Hay días en que entrar y estar ahí dentro es más de lo que puedes. Eso pasa y no significa nada. Lo que sí significa algo es lo que haces en los quince minutos siguientes: si vuelves andando, el día cuenta y mañana no arrastras nada. Si vuelves en metro pensando que la has liado, mañana tampoco vas.',
-    truco:'Esta es exactamente la misma idea que en la app de comida: lo que rompe el plan no es la sesión que no hiciste, es el "ya da igual" de después.'
+    porQue:'Hay días en que entrar y estar ahí dentro es más de lo que puedes. Eso pasa y no significa nada. Volver andando te despeja y cuenta. Y si vuelves en metro, tampoco pasa nada.',
+    truco:'Un día así no cambia nada: el siguiente empieza igual de limpio.'
   }
 ];
 
@@ -170,7 +167,7 @@ const NO_VOY = [
     id:'andar-30', icono:'i-andar', min:30, marca:'caminar',
     nombre:'Salir a andar 30 minutos',
     resumen:'Paso vivo, sin parar, sin ruta especial.',
-    porQue:'Es lo que mejor se te da y lo que más te ha durado: 106 de tus 140 entrenos eran esto. Y para el colesterol es de lo más útil que puedes hacer.',
+    porQue:'Fácil de mantener durante años y de lo más útil que hay para el corazón.',
     truco:'Ponte un podcast y sal por la puerta sin decidir a dónde. Decidir la ruta es una excusa más para no salir.'
   },
   {
@@ -184,7 +181,7 @@ const NO_VOY = [
     id:'reconocimiento', icono:'i-buscar', min:10, marca:'reconocimiento',
     nombre:'Solo ir a mirar',
     resumen:'Entrar, dar una vuelta, salir. Cuenta como sesión.',
-    porQue:'Después de tres meses fuera, lo que cuesta no es el ejercicio: es entrar. Esta sesión desactiva eso y nada más, que ya es bastante.',
+    porQue:'Tras una pausa, lo que cuesta no es el ejercicio: es entrar. Esta sesión desactiva eso y nada más, que ya es bastante.',
     truco:'Va bien especialmente ahora, con gimnasio nuevo: ve a la hora a la que irías de verdad, mira cómo está y dónde queda cada máquina. Eso es un dato, no una sesión perdida.'
   },
   {
@@ -200,7 +197,6 @@ const NO_VOY = [
 /* ==========================================================================
    4. ANDAR EN SERIO
    Su punto fuerte real, ascendido de premio de consolación a plan principal.
-   En Roma hizo 36 km en un día casi sin agujetas: la base aeróbica es buena.
    ========================================================================== */
 const ANDAR = [
   {
@@ -226,7 +222,7 @@ const ANDAR = [
   {
     nombre:'Ruta larga sin objetivo', min:90, icono:'i-corazon',
     como:'El Passeig Marítim de punta a punta, o cruzar la ciudad hasta donde te canses.',
-    nota:'En Roma hiciste 36 km en un día casi sin agujetas. Esto lo tienes de sobra: úsalo cuando te apetezca, no como castigo.'
+    nota:'Úsalo cuando te apetezca, no como castigo.'
   }
 ];
 
@@ -246,7 +242,7 @@ const ANDAR = [
    está lleno AHORA MISMO sin tener que interpretar el texto de `cuando`.
    Dentro de un mismo día las franjas no se pisan. */
 const FRANJAS = [
-  { cuando:'Lunes a jueves, 7:00 - 9:00', corto:'Antes de trabajar hay sitio', nivel:'bien', dias:[0,1,2,3], desde:420, hasta:540, quePasa:'Unas 10-16 personas. Ojo con las 6:00: hay un pico de madrugadores de casi 20.', veredicto:'Un buen extra si un día te despiertas pronto. Con tu sueño irregular, no la base del plan.' },
+  { cuando:'Lunes a jueves, 7:00 - 9:00', corto:'Antes de trabajar hay sitio', nivel:'bien', dias:[0,1,2,3], desde:420, hasta:540, quePasa:'Unas 10-16 personas. Ojo con las 6:00: hay un pico de madrugadores de casi 20.', veredicto:'Un buen extra si un día te despiertas pronto. No como base del plan.' },
   { cuando:'Lunes a jueves, 16:00 - 20:00', corto:'Por la tarde, lo más lleno', nivel:'lleno', dias:[0,1,2,3], desde:960, hasta:1200, quePasa:'La hora más llena de la semana: unas 22-24 personas de lunes a miércoles, unas 17-18 el jueves.', veredicto:'De espacio vas sobrado: son unos 600 m², y para agobiar harían falta más de 100 personas. Lo que pasa es que hay una máquina de cada, así que puede tocarte esperar alguna. Lleva abierto «Está lleno» y cambia de máquina en vez de esperar.' },
   { cuando:'Lunes a jueves, 20:00 - 21:30', corto:'Va bajando', nivel:'bien', dias:[0,1,2,3], desde:1200, hasta:1290, quePasa:'Baja de unas 18 personas a unas 10.', veredicto:'Si sales tarde de trabajar, es mejor esperar a esta hora que ir a las 19:00.' },
   { cuando:'Lunes a jueves, 21:30 - 1:00', corto:'Por la noche, casi vacío', nivel:'vacio', dias:[0,1,2,3], desde:1290, hasta:1500, quePasa:'Menos de 10 personas, y a partir de las 22:00 unas 5.', veredicto:'El hueco vacío de entre semana. Pega con tu horario; solo vigila que no te robe sueño.' },
@@ -298,11 +294,11 @@ const GIMNASIOS = [
    Se enseña una al azar en la hoja de rescate. Nada de "tú puedes".
    ========================================================================== */
 const FRASES_AGOBIO = [
-  'Tres meses sin ir no son tres meses de fracaso. Son tres meses de dato: esa hora no funciona.',
+  'Si una hora no funciona, no eres tú: es la hora.',
   'La sesión buena no es la mejor. Es la que haces.',
   'Nadie del gimnasio se acuerda de ti al salir. Ni de ti ni de nadie.',
   'Volver no tiene ceremonia. Es solo el día siguiente al que no fuiste.',
   'Si está lleno, no es culpa tuya ni es una prueba de carácter. Es un problema de aforo.',
-  'Lo que rompe el plan no es el día que faltas: es el "ya da igual" de después.',
-  'Seis minutos cuentan. Cero no.'
+  'Un día sin ir no rompe nada. El plan sigue donde lo dejaste.',
+  'Seis minutos cuentan. Y descansar también es parte del plan.'
 ];

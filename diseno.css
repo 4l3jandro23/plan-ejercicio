@@ -594,7 +594,7 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .sem7{ margin-top:16px; }
 
 /* ---- Rediseño de Hoy (diciembre 2026): menos cosas a la vista ---- */
-#tab-hoy #hoyActions .btn-escape{ display:block; width:100%; margin-top:10px; }
+#tab-hoy #hoyActions .btn-escape{ display:flex; width:100%; margin-top:10px; }
 #tab-hoy .hoy-yaesta{ display:block; margin:12px auto 0; background:none; color:var(--muted); font-size:var(--t-sm); font-weight:500; }
 #tab-hoy .escape-card .sos-row{ margin:4px 0 14px; }
 #tab-hoy #hoyAforo{ margin-top:18px; }
@@ -692,3 +692,9 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
 .maq-img.con-foto{ height:120px; }
 .ficha-img.con-foto{ height:min(440px, 105vw); padding:0; }
 .ses-foto.con-foto{ height:200px; }
+
+/* Aire entre los botones sueltos de la sesión */
+.ses-descanso > .btn-undo{ margin-top:14px; }
+.ses-descanso > .ses-prepara{ margin-top:12px; }
+.ses-sensacion + .ses-pasos{ margin-top:18px; }
+.ses-fin > .btn-second{ margin-top:10px; }

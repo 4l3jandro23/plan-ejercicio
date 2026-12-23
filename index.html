@@ -1139,7 +1139,6 @@
     .weeks{gap:6px;}
   }
 </style>
-</style>
 <link rel="stylesheet" href="diseno.css">
 </head>
 <body>
@@ -1353,7 +1352,7 @@
         <button class="style-opt" data-tema="light" onclick="setTema('light')"><svg class="ic-v" aria-hidden="true"><use href="#i-sol"/></svg>Claro</button>
         <button class="style-opt" data-tema="dark" onclick="setTema('dark')"><svg class="ic-v" aria-hidden="true"><use href="#i-luna"/></svg>Oscuro</button>
       </div>
-      <div class="settings-hint">Por hora: claro de 7:00 a 20:00, oscuro el resto. Útil si entrenas a las 6:45 o a las 23:00.</div>
+      <div class="settings-hint">Por hora: claro de 7:00 a 20:00, oscuro el resto. Útil si entrenas de noche.</div>
     </div>
 
     <div class="settings-row">
@@ -1417,8 +1416,7 @@
   <div id="hoyMedirMes"></div>
   <div id="hoyResumenSemana"></div>
 
-  <!-- El aforo va justo debajo, en una línea plegada: lo que le paró tres
-       meses fue encontrarse el gimnasio lleno, así que sigue a un toque. -->
+  <!-- El aforo va justo debajo, en una línea plegada: a un toque. -->
   <div id="hoyAforo"></div>
 
   <details class="hoy-mas" id="hoyMas">
@@ -1444,7 +1442,7 @@
   <button class="btn-second" style="margin-bottom:6px;" onclick="abrirSustitutos()"><svg class="ic-v" aria-hidden="true"><use href="#i-cambiar"/></svg>Si la máquina está ocupada, ¿cuál vale?</button>
 
   <div id="vistaCinta" style="display:none;">
-    <p class="lead">30 minutos andando en cuesta, en dos tandas de 15. Sin correr. Esto es lo que más le conviene ahora mismo a tu colesterol, y es lo que tu propio historial dice que sí sostienes: 106 de tus 140 entrenos registrados eran caminar.</p>
+    <p class="lead">30 minutos andando en cuesta, en dos tandas de 15. Sin correr. Es de lo mejor que hay para el corazón y de lo más fácil de mantener en el tiempo.</p>
 
     <div id="cintaNivel"></div>
 
@@ -1548,7 +1546,7 @@
     <button class="btn-second" style="margin-top:12px;" onclick="abrirEstira()"><svg class="ic-v" aria-hidden="true"><use href="#i-respirar"/></svg>Y después, estirar 7 minutos</button>
 
     <h3 style="margin-top:32px;">Versión viaje — unos <span data-minplan="viaje">5</span> minutos</h3>
-    <p style="font-size:var(--t-base);">Para cuando estés fuera de Barcelona: hotel, casa de tu padre, donde sea. Los <b>cuatro primeros</b> de la lista de arriba, una sola serie de cada, sin descanso largo entre medias. Caben en el hueco entre la ducha y salir por la puerta, y no necesitas ni zapatillas.</p>
+    <p style="font-size:var(--t-base);">Para cuando estés fuera de Barcelona: hotel, casa de la familia, donde sea. Los <b>cuatro primeros</b> de la lista de arriba, una sola serie de cada, sin descanso largo entre medias. Caben en el hueco entre la ducha y salir por la puerta, y no necesitas ni zapatillas.</p>
     <button class="btn-main" onclick="empezarSesion('viaje')"><svg class="ic-v" aria-hidden="true"><use href="#i-play"/></svg>Empezar la versión viaje</button>
     <div class="quiet" style="margin-top:16px;">
       Si estás de viaje y el sitio tiene gimnasio, mejor eso: <b>cinta en cuesta 15 minutos</b> y listo. Y si no hay nada de nada, andar rápido 30 minutos por donde estés cuenta igual — de hecho es lo que mejor se te da.
@@ -1568,14 +1566,12 @@
     Mejor un 80% sostenido durante meses que un 100% perfecto durante dos semanas. Si se rompe, no se recupera al día siguiente: se retoma en la siguiente sesión y ya está.
   </div>
 
-  <h3>Tus propios datos, que son la mejor prueba</h3>
-  <p style="font-size:var(--t-base);">De mayo 2024 a mayo 2026 registraste <b>140 entrenamientos</b>. En marzo de 2025 hiciste <b>39 en un solo mes</b>. Y en noviembre de 2025 y enero de 2026 hiciste <b>cero</b>.</p>
-  <p style="font-size:var(--t-base);">Léelo otra vez: el problema nunca ha sido que no puedas, ni que no sepas, ni que te falte intensidad. Eres perfectamente capaz de hacer 39 sesiones en un mes. Lo que falla es lo de después. Por eso esta app no intenta que entrenes más — intenta que <b>el hueco entre una racha y la siguiente sea más corto</b>.</p>
+  <div id="volverDatos"></div>
 
   <div class="card">
-    <h3 style="margin-top:0;" id="volverTitulo">Los tres meses que llevas</h3>
-    <p style="font-size:var(--t-base);" id="volverTexto">Lo digo sin rodeos porque es lo que hay y porque no cambia nada malo: llevas unos tres meses sin ir, y el motivo que das es que el gimnasio está lleno y te agobia. Eso no es una excusa ni una recaída — es un plan que solo tenía una puerta de entrada, y esa puerta llevaba meses cerrada de 18:00 a 22:30.</p>
-    <p style="font-size:var(--t-base); margin-bottom:0;">Lo que ha cambiado en la app es justo eso: ahora hay más de una puerta. El botón <b>«Está lleno»</b> de la pestaña Hoy da seis maneras de entrenar sin depender de encontrar máquina, y el de <b>«Hoy no voy»</b> da seis que no pasan por el gimnasio.</p>
+    <h3 style="margin-top:0;" id="volverTitulo">Se retoma y ya está</h3>
+    <p style="font-size:var(--t-base);" id="volverTexto">No hay nada que recuperar ni que compensar. Empieza por la mínima, o por ir a mirar, y sigue desde ahí.</p>
+    <p style="font-size:var(--t-base); margin-bottom:0;">Y hay más de una puerta. El botón <b>«Está lleno»</b> de la pestaña Hoy da seis maneras de entrenar sin depender de encontrar máquina, y el de <b>«Hoy no voy»</b> da seis que no pasan por el gimnasio.</p>
     <div class="actions" style="margin-top:14px;">
       <button class="btn-main" onclick="empezarSesion('express')"><svg class="ic-v" aria-hidden="true"><use href="#i-rayo"/></svg>Volver hoy en <span data-minplan="express">5</span> minutos</button>
       <button class="btn-second" onclick="marcar('reconocimiento')"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg>Ir solo a mirar, y que cuente</button>
@@ -1593,16 +1589,16 @@
 
   <div class="warn">
     <b>Lo que NO hay que hacer al volver</b><br>
-    Ir a saco el primer día para "compensar". Es tu patrón exacto y es lo que te lleva otra vez al cero: agujetas de tres días, la semana rota, y la sensación de que no sirve de nada. La primera semana de vuelta tiene que salirte tan fácil que te dé hasta un poco de vergüenza.
+    Ir a saco el primer día para "compensar". Suele acabar en agujetas de tres días y en no querer volver. La primera semana de vuelta tiene que salirte tan fácil que te dé hasta un poco de vergüenza.
   </div>
 
   <h3>Si te has saltado un día suelto</h3>
-  <p style="font-size:var(--t-base);">No hagas nada. No lo recuperes, no lo muevas al día siguiente, no lo compenses caminando el doble. El siguiente día que toque, vas. Un día suelto no significa absolutamente nada, y tratarlo como si significara algo es justo lo que lo convierte en tres semanas.</p>
+  <p style="font-size:var(--t-base);">No hagas nada. No lo recuperes, no lo muevas al día siguiente, no lo compenses caminando el doble. El siguiente día que toque, vas. Un día suelto no significa absolutamente nada, y no hay que hacer nada con él.</p>
 
-  <h3>Si estás en un momento malo de ansiedad</h3>
+  <h3>Si estás en una semana mala</h3>
   <p style="font-size:var(--t-base);">Baja el listón hasta donde haga falta y sin negociarlo contigo mismo. Caminar 10 minutos cuenta. Ir al gimnasio y hacer un solo ejercicio cuenta. La app te lo va a dar por bueno igual, porque en esas semanas el objetivo no es entrenar: es no perder del todo el hilo, para que retomar después sea cuestión de días y no de meses.</p></div></details>
   <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-gente"/></svg></span>Cuando está lleno</summary><div class="ayuda-cuerpo">
-  <p class="lead">Esto es lo que te ha parado de verdad, así que va primero. No es una excusa tuya: a las siete de la tarde en septiembre no cabe la gente, y no hay fuerza de voluntad que arregle un problema de aforo.</p>
+  <p class="lead">Que esté lleno no es cosa tuya: es un problema de aforo, y para eso hay plan.</p>
 
   <div class="card">
     <h3 style="margin-top:0;">La idea que lo cambia todo</h3>
@@ -1646,10 +1642,10 @@
   <ul style="font-size:var(--t-base);">
     <li><b>Luz nada más levantarte.</b> Cinco minutos al sol sin gafas, aunque esté nublado. Es lo que más mueve el cansancio de fondo, más que casi cualquier otra cosa.</li>
     <li><b>Cafeína hasta media tarde, no más.</b> Cortar sobre las 14-15h devuelve calidad de sueño sin que lo notes al hacerlo.</li>
-    <li><b>Si el cansancio dura semanas, coméntalo en el médico.</b> A veces tiene una causa sencilla de mirar (una analítica, el sueño, la hora a la que tomas algún tratamiento). Eso lo decide el médico, no esta app, pero merece la pregunta directa.</li>
+    <li><b>Si el cansancio dura semanas, coméntalo en el médico.</b> A veces tiene una causa sencilla de mirar (el sueño, por ejemplo). Eso lo decide el médico, no esta app, pero merece la pregunta directa.</li>
   </ul>
   <div class="quiet">
-    Un día cansado no es un día de fracaso. Es un día para la sesión mínima o para caminar, no para forzar la sesión completa y luego no volver en tres meses.
+    Un día cansado no es un día de fracaso. Es un día para la sesión mínima o para caminar, no para forzar la completa.
   </div></div></details>
   <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-brujula"/></svg></span>Sobre la vergüenza</summary><div class="ayuda-cuerpo">
   <p class="lead">Lo otro que cuesta de verdad, y que no se arregla diciendo "no te preocupes":</p>
@@ -1664,7 +1660,7 @@
 
   <div class="tip">
     <b>El primer día puede ser solo ir a mirar.</b><br>
-    En serio. Entras, das una vuelta, localizas las 6 máquinas, te sientas en cada una y haces el movimiento con el peso más bajo. Diez minutos y a casa. En esta app <b>eso cuenta como sesión</b>, y no es un premio de consolación: es la forma más rápida de que la segunda vez ya no te dé nada de corte. Después de tres meses fuera, además, es probablemente la mejor manera de volver.
+    En serio. Entras, das una vuelta, localizas las 6 máquinas, te sientas en cada una y haces el movimiento con el peso más bajo. Diez minutos y a casa. En esta app <b>eso cuenta como sesión</b>, y no es un premio de consolación: es la forma más rápida de que la segunda vez ya no te dé nada de corte. También es una buena manera de volver tras una pausa.
   </div></div></details>
   <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Qué máquinas son las tuyas</summary><div class="ayuda-cuerpo">
   <p class="lead">En un gimnasio puede haber dos tipos de máquina que se parecen y no son lo mismo. Saber distinguirlas te ahorra el mal rato de sentarte en la que no toca.</p>
@@ -1687,7 +1683,7 @@
     <b>Truco para el primer día:</b> las máquinas de placas tienen todas el mismo mecanismo. Cuando entiendas cómo se saca y se mete el pin en una, ya sabes usarlas todas. Es literalmente el único gesto técnico que necesitas aprender para hacer la rutina entera.
   </div></div></details>
   <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg></span>Andar cuenta como entrenar</summary><div class="ayuda-cuerpo">
-  <p class="lead">De tus 140 entrenos registrados, <b>106 eran caminar</b>. Y en Roma hiciste 36 km en un día casi sin agujetas. Eso no es el plan B: es lo único de tu historial que ha durado años, y para tu colesterol es de lo más útil que puedes hacer.</p>
+  <p class="lead">Andar no es el plan B: es fácil de mantener durante años y de lo más útil que hay para el corazón.</p>
   <div id="andarBox"></div>
   <div class="quiet">
     Andar no sustituye a la fuerza — la fuerza hace cosas que caminar no hace — pero un mes andando cuatro días a la semana vale infinitamente más que un mes de gimnasio perfecto que no existe.
@@ -1739,7 +1735,7 @@
        le cuentan nada a nadie. -->
   <div id="semanaHistorial">
     <h3>Las últimas 8 semanas</h3>
-    <p class="lead" style="margin-bottom:10px;">Sesiones por semana. Las semanas en cero salen en gris, no en rojo: son información, no una falta.</p>
+    <p class="lead" style="margin-bottom:10px;">Sesiones por semana. Un punto es una semana tranquila, nada más.</p>
     <div class="weeks" id="weeksGrid"></div>
     <p style="font-size:var(--t-xs); color:var(--muted); margin-top:12px;">Aquí no hay rachas que romper. Los números de arriba solo suben, nunca bajan, pase lo que pase.</p>
     <button class="btn-second" style="margin-top:10px;" onclick="compartirProgreso()"><svg class="ic-v" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir mis números como imagen</button>
@@ -2483,7 +2479,7 @@ function nivelCinta(){
   }
   if(yv > 0) vel = inc >= nInc ? Math.max(yv, Math.min(nVel, Math.round((yv + 0.2) * 10) / 10)) : yv;
   if(inc === nInc && vel === nVel) return niv;
-  return Object.assign({}, niv, { inc: String(inc).replace('.', ','), vel: vel.toFixed(1).replace('.', ',') });
+  return Object.assign({}, niv, { nota: 'Parte de lo que hiciste la última vez. Si te sobra al acabar, sube la cuesta un punto la próxima; si te cuesta hablar, bájala.', inc: String(inc).replace('.', ','), vel: vel.toFixed(1).replace('.', ',') });
 }
 /* La velocidad de la última cinta de las tres últimas semanas, si la apuntó. */
 function velCintaReciente(){
@@ -2496,6 +2492,13 @@ function cintasAlNivel(ya){
   const todos = getEntrenos();
   const limite = new Date(); limite.setDate(limite.getDate() - 21);
   return Object.keys(todos).filter(k => todos[k] && todos[k].cinta && todos[k].inc >= ya && desdeKey(k) >= limite).length;
+}
+/* Si hiciste la cinta de un tirón o con el móvil bloqueado, el contador puede
+   quedarse corto: aquí se corrige antes de guardar. */
+function minRealHTML(){
+  return '<label class="ses-ajuste"><span>Minutos de cinta (cámbialo si fueron otros)</span>' +
+    '<input type="number" inputmode="numeric" min="1" max="180" value="' + minCinta() + '" ' +
+    'onchange="S.minReal = Math.max(0, Math.min(180, Math.round(parseFloat(this.value) || 0))); guardarSesion(); pintarSesion()"></label>';
 }
 function incRealHTML(niv){
   const num = v => parseFloat(String(v).replace(',', '.'));
@@ -2529,6 +2532,9 @@ function dateKey(d){
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
 function hoyKey(){ return dateKey(new Date()); }
+/* El día al que pertenece la sesión en marcha: el de cuando empezó. Una sesión
+   que cruza la medianoche se guarda en el día en que fuiste, no en el siguiente. */
+function diaSesion(){ return (S.activa && S.inicio) ? dateKey(new Date(S.inicio)) : hoyKey(); }
 function desdeKey(k){ const p = k.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
 
 /* Semana ISO: el lunes manda, igual que en el calendario de aquí. */
@@ -2548,7 +2554,24 @@ function lunesDe(d){
 }
 
 /* ===================== QUÉ TOCA ===================== */
+/* Festivos de Barcelona. Los cinco días "grandes" no piden gimnasio aunque
+   caigan en día de entreno; los demás solo se avisan (se puede ir a otra hora). */
+function festivo(d){
+  const md = (d.getMonth() + 1) + '-' + d.getDate(), y = d.getFullYear();
+  const fijos = { '1-1':'Año Nuevo', '1-6':'Reyes', '5-1':'1 de Mayo', '6-24':'Sant Joan', '8-15':'la Asunción', '9-11':'la Diada',
+    '9-24':'la Mercè', '10-12':'el Pilar', '11-1':'Todos los Santos', '12-6':'la Constitución', '12-8':'la Inmaculada', '12-25':'Navidad', '12-26':'Sant Esteve' };
+  if(fijos[md]) return { nombre: fijos[md], grande: ['1-1','1-6','12-25','12-26'].indexOf(md) !== -1 };
+  /* Domingo de Pascua (Gauss-Butcher). */
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const mas = x => dateKey(new Date(y, Math.floor(n / 31) - 1, n % 31 + 1 + x)), k = dateKey(d);
+  if(k === mas(-2)) return { nombre:'Viernes Santo', grande:false };
+  if(k === mas(1)) return { nombre:'Lunes de Pascua', grande:false };
+  return null;
+}
 function tipoDeDia(d){
+  const f = festivo(d);
+  if(f && f.grande) return 'libre';
   const dias = getDias();
   const dow = d.getDay();
   if(dias.fijos.indexOf(dow) !== -1) return 'fijo';
@@ -2851,7 +2874,7 @@ function tarjetasAndar(){
 function abrirAndar(apilar){
   abrirSheet('i-andar', 'Andar',
     cabSheet('Andar es entrenar',
-      '106 de tus 140 entrenos registrados eran esto. No es el plan B de nada.') +
+      'Cuenta igual que ir al gimnasio. No es el plan B de nada.') +
     tarjetasAndar() +
     '<button class="sheet-cta" onclick="marcarDesdeSheet(\'caminar\')" style="margin-top:10px;">' +
       ic('i-check') + 'He caminado hoy</button>',
@@ -2893,8 +2916,7 @@ function rescateAlAzar(){
 }
 
 /* ===== CÓMO ESTÁ EL GIMNASIO AHORA =====
-   El motivo real de los tres meses sin ir no fue la pereza: fue llegar y no
-   caber. Esa información ya existía en la app, pero en la pestaña Guía, que
+   Lo que más frena no es la pereza: es llegar y no caber. Esa información ya existía en la app, pero en la pestaña Guía, que
    es donde vas cuando te acuerdas — y el día que te agobias no te acuerdas.
 
    Sale de las mismas FRANJAS que la Guía, no de datos nuevos. Aquí solo se
@@ -2994,7 +3016,7 @@ function abrirComparar(apilar){
 
 function aforoAhora(d){
   d = d || new Date();
-  const dia = (d.getDay() + 6) % 7;
+  const dia = festivo(d) ? 6 : (d.getDay() + 6) % 7;   // un festivo va como un domingo
   const min = d.getHours() * 60 + d.getMinutes();
   /* `dias` vive en rescate.js, que es otro archivo y otra entrada de caché.
      Si el navegador se queda con un rescate.js viejo y un index nuevo, esto
@@ -3014,6 +3036,34 @@ function aforoAhora(d){
     finde: dia >= 5
   };
 }
+/* ===== TU MEJOR HORA DE HOY =====
+   La media de gente por hora ya estaba, pero escondida en texto. Aquí se
+   cruza con las horas a las que puedes ir: la primera con sitio de sobra
+   (12 personas o menos) y, si no la hay, la que menos gente tenga. */
+const HORA_COMODA = 12;
+function horasQueVan(d){
+  const dow = d.getDay(), finde = dow === 0 || dow === 6 || !!festivo(d);
+  const desde = finde ? 9 : dow === 5 ? 15 : 18;
+  const h = [];
+  for(let i = Math.max(desde, d.getHours()); i <= 22; i++) h.push(i);
+  return h;
+}
+function genteHoy(d){
+  const g = (typeof GIMNASIOS !== 'undefined' && Array.isArray(GIMNASIOS)) ? GIMNASIOS.find(x => Array.isArray(x.personas)) : null;
+  if(!g) return null;
+  /* De los festivos no hay dato: se usa la curva del domingo y se dice. */
+  return { nombre: g.nombre, horas: g.personas[festivo(d) ? 6 : (d.getDay() + 6) % 7], fest: !!festivo(d) };
+}
+function mejorHora(d){
+  const g = genteHoy(d);
+  if(!g) return null;
+  const van = horasQueVan(d);
+  if(!van.length) return null;
+  const comoda = van.find(h => g.horas[h] <= HORA_COMODA);
+  const h = comoda != null ? comoda : van.reduce((a, b) => g.horas[b] < g.horas[a] ? b : a);
+  return { h: h, n: g.horas[h], ahora: h === d.getHours() };
+}
+function personasTxt(n){ return n + (n === 1 ? ' persona' : ' personas'); }
 function renderAforo(){
   const cont = document.getElementById('hoyAforo');
   /* Si el rescate.js que hay cargado es de una versión sin horarios, esto no
@@ -3023,9 +3073,8 @@ function renderAforo(){
     return;
   }
   const a = aforoAhora();
-  const proximo = a.siguiente
-    ? 'Tu hueco de hoy empieza a las <b>' + hhmm(a.siguiente.desde) + '</b>.'
-    : '';
+  const mh = mejorHora(new Date());
+  const proximo = mh && !mh.ahora ? 'Tu mejor hora hoy: las <b>' + mh.h + ':00</b>.' : '';
 
   let nivel, titulo, texto, boton = '';
 
@@ -3050,8 +3099,8 @@ function renderAforo(){
     texto = a.ahora.veredicto;
   } else if(a.siguiente){
     nivel = 'bien';
-    titulo = 'No es hora punta, pero tampoco tu mejor hueco';
-    texto = proximo + ' ' + a.siguiente.veredicto;
+    titulo = 'Ni lleno ni vacío';
+    texto = proximo || 'Se puede ir sin problema.';
   } else if(a.finde){
     /* La hora punta apuntada es solo de lunes a viernes. Decir que el finde
        "entra en hora punta" era inventárselo. */
@@ -3067,14 +3116,7 @@ function renderAforo(){
             ic('i-gente') + 'Ver los planes para gimnasio lleno</button>';
   }
 
-  /* La media de gente de Les Corts a esta hora, y dónde mirar la de ahora. */
-  const base = (typeof GIMNASIOS !== 'undefined' && Array.isArray(GIMNASIOS)) ? GIMNASIOS.find(g => Array.isArray(g.personas)) : null;
-  if(base){
-    const ah = new Date();
-    const n = base.personas[(ah.getDay() + 6) % 7][ah.getHours()];
-    texto += ' <br><br>En ' + esc(base.nombre) + ', a esta hora suele haber unas <b>' + n + (n === 1 ? ' persona' : ' personas') + '</b> (en la hora más llena de la semana, unas 24). ' +
-             'Las de ahora mismo: app de Anytime › Medidor de ocupación.';
-  }
+  texto += ' <br><br>La gente que hay ahora mismo: app de Anytime › Medidor de ocupación.';
 
   if(!a.cerrado && hayComparador()){
     boton += '<button class="btn-second" style="margin-top:10px;" onclick="abrirComparar()">' +
@@ -3090,7 +3132,7 @@ function renderAforo(){
   const hoy = new Date();
   /* Siempre plegado en una línea (rediseño de Hoy): a un toque, sin empujar
      la sesión hacia abajo. El titular va en la propia línea. */
-  cont.innerHTML = '<details class="aforo-plegado"><summary>Gimnasio ahora: ' + titulo + '</summary>' + tarjeta + '</details>';
+  cont.innerHTML = '<details class="aforo-plegado"><summary>' + 'Gimnasio ahora: ' + titulo + '</summary>' + tarjeta + '</details>';
 }
 
 /* ===== Los tres botones de rescate en Hoy ===== */
@@ -3158,6 +3200,13 @@ function renderHoy(){
     titulo = 'Hoy no toca nada';
     sub = 'Día libre. Si te apetece caminar, genial; si no, también.';
   }
+  const fest = festivo(hoy);
+  if(fest && fest.grande){
+    titulo = fest.nombre === 'Año Nuevo' ? 'Feliz Año Nuevo' : fest.nombre === 'Navidad' ? 'Feliz Navidad' : 'Hoy es ' + fest.nombre;
+    sub = 'Hoy el gimnasio no toca. Disfruta el día; si te apetece un paseo, genial, y si no, también.';
+  } else if(fest && tipo !== 'libre'){
+    sub += ' Es ' + fest.nombre + ', así que tienes todo el día para elegir la hora.';
+  }
   if(primeraVez){
     titulo = 'Empezamos cuando quieras';
     sub = enCasa
@@ -3165,7 +3214,7 @@ function renderHoy(){
       : 'No hace falta que hoy sea un entrenamiento. Puede ser solo ir a ver dónde está cada máquina.';
   } else if(reentrada && tipo !== 'libre'){
     titulo = 'Qué bien verte';
-    sub = 'Empezamos por la sesión mínima: los 3 primeros ejercicios, peso bajo, unos ' + minutosPlan('minima') + ' minutos. Sin más.';
+    sub = tipo === 'cinta' ? 'Hoy cinta, tranquila. Con diez minutos ya vale.' : 'Hoy, versión corta: 3 ejercicios, unos ' + minutosPlan('minima') + ' minutos. Sin más.';
   }
 
   /* Antes, un domingo en que había entrenado seguía diciendo "Hoy no toca
@@ -3241,6 +3290,8 @@ function renderHoy(){
         '<button class="btn-second" onclick="empezarSesion(\'fuerza\')">' + ic('i-pesa') + 'Hacer fuerza</button>' +
         '<button class="btn-second" onclick="abrirEstira()">' + ic('i-respirar') + 'Estirar 7 minutos</button>' +
       '</div></details>';
+  } else if(tocaVueltaSuave(tipo, marcado)){
+    acciones.innerHTML = '<div class="actions">' + bCompleta + '</div>' + bSeTuerce + bYaEstaL('fuerza');
   } else {
     acciones.innerHTML =
       '<div class="actions">' +
@@ -3260,7 +3311,7 @@ function renderHoy(){
 function renderHoyEntreno(){
   const el = document.getElementById('hoyEntreno');
   if(!el) return;
-  const e = getEntrenos()[hoyKey()];
+  const e = getLog()[hoyKey()] ? getEntrenos()[hoyKey()] : null;
   const lista = e && Array.isArray(e.ej) ? e.ej : [];
   if(!e || (!lista.length && !e.cinta)){ el.innerHTML = ''; return; }
   const filas = lista.map(x =>
@@ -3541,16 +3592,15 @@ function cenaHTML(){
     }
   } else if(tocaEntrenar){
     if(dow === 5){
-      porque = 'Sales del gimnasio sobre las 17h: merienda al salir y cena tranquila. Hoy además tu plan te deja cena libre.';
+      porque = 'Si vas al salir de trabajar, merienda al acabar y cena tranquila. Hoy además tu plan te deja cena libre.';
     } else if(dow === 0 || dow === 6){
-      porque = 'Entrenas por la mañana, así que la cena no se mueve de su hora.';
+      porque = 'La cena no se mueve de su hora.';
     } else {
-      hora = '20:45';
-      porque = 'Si entrenas temprano, la cena va a su hora. Si acabas yendo de noche, cena antes de salir y algo ligero al volver — cenar a la 1:00 te descoloca el sueño, que ya lo tienes movido.';
+      porque = 'Si vas al salir de trabajar, cena al volver. Si prefieres ir más tarde, cena algo antes y toma algo ligero al volver: cenar a la 1:00 te descoloca el sueño.';
     }
   }
 
-  /* Snack: la merienda saltada es su disparador documentado de picoteo nocturno. */
+  /* Snack: llegar a la cena sin merendar da más hambre después. */
   let snack = '';
   if(tocaEntrenar && !entrenoHecho && h >= 15 && h < 20){
     snack = '<p class="cena-nota"><b>Antes de ir:</b> si hace más de tres horas que comiste, algo pequeño 30-60 min antes — una pieza de fruta o un yogur. No entrenes con el estómago vacío del todo, pero tampoco recién comido.</p>';
@@ -3597,6 +3647,22 @@ function renderHorario(){
     '</details>';
 }
 
+/* Al cerrar una sesión guiada. Si ese día ya había algo, se suma: una cinta
+   después de la fuerza no le quita la etiqueta de fuerza al día, y al revés. */
+function marcarSesion(tipo){
+  const log = getLog(), key = diaSesion(), previo = log[key];
+  const fuerza = x => x === 'fuerza' || x === 'minima';
+  const suma = (k, lista) => { if(lista.indexOf(key) === -1) saveJSON(k, lista.concat([key])); };
+  if(tipo === 'cinta' && fuerza(previo)){ suma(K.cintaExtra, diasCintaExtra()); tipo = previo; }
+  else if(fuerza(tipo) && previo === 'cinta') suma(K.cintaExtra, diasCintaExtra());
+  else if(tipo === 'minima' && previo === 'fuerza') tipo = 'fuerza';
+  if(previo === 'caminar') suma(K.andarExtra, diasAndarExtra());
+  log[key] = tipo;
+  saveJSON(K.log, log);
+  document.getElementById('escapeCard').classList.remove('show');
+  renderHoy();
+  renderSemana();
+}
 function marcar(tipo, silencioso){
   const log = getLog();
   log[hoyKey()] = tipo;
@@ -3613,6 +3679,7 @@ function desmarcar(){
   const log = getLog();
   delete log[hoyKey()];
   saveJSON(K.log, log);
+  limpiarExtras(hoyKey());
   renderHoy();
   renderSemana();
   toast('Deshecho');
@@ -3653,14 +3720,14 @@ function frasesChispa(momento){
     'Nadie del gimnasio se acuerda mañana de lo que hiciste aquí. Tú sí.'
   ] : [
     'No necesitas ganas. Las ganas llegan a los diez minutos, y no antes.',
-    'El día que menos te apetece es el que más cuenta, porque es el que rompe el patrón.',
-    'Puedes ir y hacerlo mal. Hacerlo mal está permitido; lo que no suma es no ir.',
-    'Tu problema nunca ha sido la intensidad. Ha sido dejar de aparecer.',
+    'Puedes ir sin ganas y salir contento. Pasa más de lo que parece.',
+    'Puedes ir y hacerlo mal. Hacerlo mal está permitido.',
+    'Tres ejercicios y a casa también es ir.',
     'Media hora de esto es el 2 % de tu día.',
-    'En 2018 aguantaste un año de CrossFit. No te falta capacidad: te sobra exigencia.',
+    'Capacidad tienes. Hoy puedes bajar la exigencia.',
     'No lo pienses como entrenar. Piénsalo como ir, ponerte los cascos y ver qué pasa.',
-    'Ir hoy con desgana es mejor que ir el lunes con ilusión, porque el lunes también existirá.',
-    'Si sales de allí igual de mal que has entrado, has perdido 40 minutos. Si sales mejor, has ganado la semana.'
+    'Si no es hoy, será otro día. Si es hoy, que sea fácil.',
+    'Prueba diez minutos. Si no va, te vuelves a casa y ya está.'
   ];
 }
 /* Razones sacadas de lo suyo, no inventadas: si el dato no está, no se enseña. */
@@ -3972,7 +4039,7 @@ function empezarSesion(modo){
   S.modo = modo; S.iEj = 0; S.serie = 0; S.activa = true; S.descansando = false; S.aguantando = false; S.preparando = false; S.hechos = 0;
   S.hechasPor = S.lista.map(() => 0); S.historial = []; S.terminada = false;
   S.valorados = {}; S.dureza = {}; S.notasEj = {}; S.incReal = 0; S.velReal = 0; S.fin = ''; S.avisosSes = {}; S.ultimoCompletado = null; S.viendoLista = false;
-  S.reg = {}; S.repsSel = {}; S.subeAguante = {}; S.segHecho = null; S.marcasHoy = {}; S.nota = ''; S.suave = false;
+  S.reg = {}; S.repsSel = {}; S.subeAguante = {}; S.segHecho = null; S.marcasHoy = {}; S.nota = ''; S.suave = false; S.segCinta = 0; S.minReal = 0; S.cintaExtra = false; S.tanda = 0;
   /* La sesión empieza calentando: en el gimnasio, en la cinta; en casa, con
      los movimientos guiados. En express y viaje no: son la salida rápida y
      tienen que empezar ya. */
@@ -3992,6 +4059,8 @@ function empezarCinta(){
   S.descansando = false; S.pausada = false; S.calentando = false;
   S.terminada = false; S.aguantando = false; S.preparando = false; S.viendoLista = false;
   S.reg = {}; S.repsSel = {}; S.subeAguante = {}; S.nota = '';
+  S.lista = []; S.hechasPor = []; S.historial = []; S.valorados = {}; S.dureza = {}; S.notasEj = {}; S.marcasHoy = {};
+  S.incReal = 0; S.velReal = 0; S.fin = ''; S.avisosSes = {}; S.suave = false; S.segCinta = 0; S.minReal = 0;
   S.finTanda = Date.now() + TANDA_MIN * 60000;
   S.inicio = Date.now();
   abrirSesion();
@@ -4004,7 +4073,7 @@ function empezarCinta(){
    progresión de series se basa en sesiones de fuerza, no se pierde nada). */
 function seguirConCinta(){
   S.tipo = 'cinta'; S.cintaExtra = true;
-  S.tanda = 0; S.tandaObjetivo = 1;
+  S.tanda = 0; S.tandaObjetivo = 1; S.segCinta = 0; S.minReal = 0;
   S.descansando = false; S.pausada = false;
   S.finTanda = Date.now() + TANDA_MIN * 60000;
   pito('tanda');
@@ -4021,21 +4090,28 @@ function abrirSesion(){
   pintarSesion();
 }
 
+/* Lo que haya hecho queda apuntado aunque sean dos series sueltas o media
+   tanda de cinta. Devuelve si había algo que guardar. */
+function guardarLoHecho(tipo){
+  const conCinta = minCinta() >= CINTA_CUENTA;
+  const conSeries = (S.tipo !== 'cinta' || S.cintaExtra) && seriesSesion() > 0;
+  if(!conCinta && !conSeries) return false;
+  if(!conCinta) S.minReal = 0;
+  guardarEntreno(tipo);
+  if(S.cintaExtra && conCinta) registrarCintaExtra();
+  marcarSesion(tipo);
+  return true;
+}
 function salirSesion(){
   pararTick();
+  pararContador();
   /* Si ya había acabado los 6 ejercicios y se fue a media cinta de propina,
      los 6 ejercicios siguen siendo lo que se guarda: es sesión de fuerza,
      no cinta a medias. */
   const tipo = S.cintaExtra ? 'fuerza'
              : S.tipo === 'cinta' ? 'cinta'
              : (S.hechos >= S.lista.length ? tipoDeModo() : 'minima');
-  /* Lo que haya hecho queda apuntado aunque sean dos series sueltas. */
-  guardarEntreno(tipo);
-  if(S.hechos > 0 && !getLog()[hoyKey()]){
-    /* Salió a medias pero hizo algo: cuenta, y cuenta sin preguntar nada. */
-    marcar(tipo, true);
-    toast('Guardado. Lo que has hecho cuenta.');
-  }
+  if(guardarLoHecho(tipo)) toast('Guardado. Lo que has hecho cuenta.');
   S.activa = false;
   borrarSesionGuardada();
   pantallaEncendida(false);
@@ -4073,7 +4149,7 @@ function pintarSesionDentro(){
                 : S.modo === 'casa'    ? 'Sesión en casa hecha'
                 : 'Sesión mínima hecha') + '</h3>' +
         '<p>' + (S.modo === 'express'
-          ? 'Ocho minutos en un día malo valen más que una sesión perfecta dentro de dos semanas. Cuenta igual que cualquier otra.'
+          ? 'Unos minutos en un día malo valen mucho. Cuenta igual que cualquier otra.'
           : T('Ya está. No hay nada más que rellenar ni que apuntar en ningún sitio.', 'Guardado.')) + '</p>' +
         resumenFinHTML() +
         bloqueFinPendientes() + preguntaSensacion(S.ultimoCompletado) + preguntaFinEj(S.ultimoCompletado) +
@@ -4266,15 +4342,15 @@ function pintarCintaDentro(){
     body.innerHTML = S.cintaExtra
       ? '<div class="ses-fin">' +
           '<span class="emo">' + ic('i-check','ic-lg') + '</span><h3>Fuerza + cinta hechas</h3>' +
-          '<p>La rutina completa y 15 minutos de cuesta encima. Esta es tu sesión de verdad, no una versión reducida.</p>' +
+          '<p>La rutina y ' + minCinta() + ' minutos de cuesta encima. Un entreno redondo.</p>' +
           resumenFinHTML() +
           notaSesionHTML() +
           '<button class="btn-main" onclick="terminarCintaExtra()">Guardar y salir</button>' +
           '<button class="btn-second" onclick="terminarCintaExtra(); abrirEstira()">' + ic('i-respirar') + ' Guardar y estirar 7 min</button>' +
         '</div>'
       : '<div class="ses-fin">' +
-          '<span class="emo">' + ic('i-check','ic-lg') + '</span><h3>30 minutos de cinta</h3>' +
-          '<p>Media hora andando en cuesta. Eso es exactamente lo que más le conviene ahora mismo a tu colesterol.</p>' +
+          '<span class="emo">' + ic('i-check','ic-lg') + '</span><h3>' + minCinta() + (minCinta() === 1 ? ' minuto' : ' minutos') + ' de cinta</h3>' +
+          '<p>Andar en cuesta es de lo mejor que hay para el corazón. Hecho.</p>' +
           notaSesionHTML() +
           '<button class="btn-main" onclick="terminarCinta()">Guardar y salir</button>' +
           '<button class="btn-second" onclick="terminarCinta(); abrirEstira()">' + ic('i-respirar') + ' Guardar y estirar 7 min</button>' +
@@ -4335,6 +4411,7 @@ function pausarCinta(){
 
 function finTanda(){
   pararTick();
+  S.segCinta = (S.segCinta || 0) + segTandaActual();
   S.pausada = false;
   S.tanda++;
   S.hechos++;
@@ -4348,7 +4425,7 @@ function finTanda(){
 function terminarCinta(){
   S.hechos = 2;
   guardarEntreno('cinta');
-  marcar('cinta', true);
+  marcarSesion('cinta');
   cerrarSesion();
   toast('Cinta hecha');
   showTabByName('hoy');
@@ -4360,14 +4437,14 @@ function terminarCinta(){
    sesiones. La cinta hecha de verdad se apunta aparte, para que también
    cuente en la progresión de nivel de cinta (ver sesionesCinta()). */
 function registrarCintaExtra(){
-  const key = hoyKey();
+  const key = diaSesion();
   const dias = diasCintaExtra();
   if(dias.indexOf(key) === -1){ dias.push(key); saveJSON(K.cintaExtra, dias); }
 }
 function terminarCintaExtra(){
-  registrarCintaExtra();
+  if(minCinta() >= CINTA_CUENTA) registrarCintaExtra();
   guardarEntreno('fuerza');
-  marcar('fuerza', true);
+  marcarSesion('fuerza');
   cerrarSesion();
   toast('Fuerza + cinta hechas');
   showTabByName('hoy');
@@ -4477,7 +4554,8 @@ function repsDe(i){ return (S.reg[i] || []).map(x => x.r).filter(n => n > 0); }
    se contesta sola. */
 function autoValorar(i){
   const e = S.lista[i];
-  if(!e || e.sinPeso || !getPesos()[e.id]) return;
+  /* Con una sola serie (express, viaje) no se sabe si "sobra": no se propone subir. */
+  if(!e || e.sinPeso || serieUnica() || !getPesos()[e.id]) return;
   const rs = repsDe(i);
   if(!rs.length) return;
   const v = rs.every(n => n >= 15) ? 'sobra' : Math.min.apply(null, rs) >= 10 ? 'justo' : 'corto';
@@ -4825,80 +4903,15 @@ function posponerAvisoCopia(){
    Se ha añadido mucho en poco tiempo y casi nada se ve si no se busca. Una
    tarjeta, una sola vez por tanda de novedades, que dice qué es y dónde está.
    Quien abre la app por primera vez no la ve: para él todo es nuevo. */
-function novedadesId(){ return '2026-11-10b'; }
+function novedadesId(){ return '2026-12-23'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-23', t:'<b>Cinta con minutos reales,</b> y si te olvidas de guardar una sesión, se guarda sola en su día.' },
     { id:'2026-12-06', t:'<b>App más ordenada.</b> Ahora son 4 pestañas: Hoy, Máquinas, Semana y Ayuda. En Máquinas, toca una para ver cómo se usa y hazle una foto en Les Corts o en Mataró para reconocerla. Lo de \'Volver\' está dentro de Ayuda.' },
     { id:'2026-11-24c', t:'<b>¿Son muchas 22 personas?</b> En Ayuda › Cuándo está vacío: de espacio vas sobrado; lo que puede pasar a las 19:00 es esperar alguna máquina, porque hay una de cada.' },
     { id:'2026-11-24b', t:'<b>Horas de Les Corts con datos reales:</b> las franjas y el aviso de Hoy salen ahora del medidor de ocupación de la app de Anytime. Hoy te dice cuánta gente suele haber a esa hora. Lo más vacío: noches entre semana, viernes por la noche y tardes de fin de semana.' },
-    { id:'2026-11-24', t:'<b>Gimnasio nuevo: Anytime Fitness.</b> La app ya sabe que es 24 horas y que vas sobre todo al de Les Corts y a veces al de Mataró (Ayuda › Tus dos gimnasios). Ojo: tus pesos apuntados son de las máquinas de antes, así que las primeras sesiones empieza con menos.' },
-    { id:'2026-11-10b', t:'<b>Todo cambiado, también la forma:</b> Hoy empieza con un bloque de lado a lado con el titular en grande y la semana en siete casillas con su fecha. Las salidas son cuatro fichas de color bajo «Si hoy se tuerce», los botones son píldoras y la barra de abajo es una cápsula que flota.' },
-    { id:'2026-11-09', t:'<b>Nuevo diseño con más color,</b> y una cosa nueva: si llevas una semana o más sin entrenar, Hoy te propone la <b>vuelta suave</b> (tres ejercicios, sin subir pesos, sin cinta) en vez de la sesión de siempre.' },
-    { id:'2026-11-01', t:'<b>Diseño más sobrio:</b> el color se queda solo para tus datos (la semana dibujada con tu acento). Todo lo demás es papel y tinta, con el botón principal casi negro, los iconos sueltos y las cifras como texto. Las etiquetas ya no van en mayúsculas pequeñas.' },
-    { id:'2026-10-31', t:'<b>Más a tu medida:</b> 1) al acabar, «¿cómo has acabado?» (con energía, bien, KO) y un apunte de mareo o dolor: en Semana ves cómo acabas y qué contarle al médico. 2) Cada mes, un aviso para medirte (cintura, pecho, brazo, muslo) y comprobar que cambias. 3) Si la última vez acabaste KO, Hoy te propone la versión corta. 4) En cada ejercicio, un recordatorio para soltar el aire y dejar 2-3 repeticiones de reserva. 5) En la cinta apuntas también la velocidad, y la app parte de lo que de verdad haces (5,4 y no 6,0).' },
-    { id:'2026-10-30', t:'<b>Nuevo diseño:</b> más limpio y plano, con titulares en otra letra, el bloque de color de Hoy con tu semana dibujada (los días sin nada son una línea fina, no un hueco) y el dorado reservado para cuando subes peso.' },
-    { id:'2026-10-22b', t:'<b>Varios cambios:</b> 1) «Saltos de peso» en cada máquina (placa amarilla de 2,5 kg, solo de 5 en 5…): la app solo te propone subidas que puedas poner. 2) El remo ahora es con mancuerna, con su ficha y su dibujo. 3) El curl de bíceps explica bien la máquina Arm Curl. 4) En la cinta apuntas la cuesta que has puesto de verdad, y la app solo propone subir un punto cuando llevas dos cintas seguidas a la misma.' },
-    { id:'2026-10-22', t:'<b>Plancha:</b> el pitido iba desfasado respecto al cronómetro. Ahora el audio se recoloca solo si se desvía más de medio segundo.' },
-    { id:'2026-10-20', t:'<b>Información al día:</b> los minutos de la sesión mínima, express, viaje y casa en la Guía ahora son los mismos que ves al empezar (decían 15, 8, 10 y 20; son 25, 5, 5 y 35). La Guía ya no dice que los seis ejercicios son «de máquina y sentado» (la plancha va en el suelo) y la regla del peso incluye lo de +2,5 kg y el «al límite».' },
-    { id:'2026-10-19', t:'<b>Tres cosas:</b> 1) al acabar cada ejercicio puedes dejar un comentario (lo ves en Semana y te sale la próxima vez que llegues a él). 2) La plancha ahora pita aunque el móvil esté bloqueado o en el bolsillo (la música se pausa mientras dura). 3) Remo con mancuerna, paso a paso, dentro de «¿Está ocupada?».' },
-    { id:'2026-10-11', t:'<b>«Hoy voy suave»:</b> al calentar, un botón para días con agujetas, resaca o poco sueño. Ese día no se propone subir peso y la plancha se queda en 30 s. Queda apuntado en Semana.' },
-    { id:'2026-10-09', t:'<b>¿Cómo de duro ha sido? (1-5):</b> al acabar cada ejercicio, también la plancha, puedes puntuar cuánto te ha costado. Es opcional. Si marcas 5 («al límite»), la app no te manda subir peso ni segundos. Y si corriges una plancha en Semana con menos segundos, el objetivo baja a eso.' },
-    { id:'2026-10-08', t:'<b>La cuesta de la cinta se apunta:</b> en Semana, dentro de una cinta, pones el % que usaste. La siguiente te propone, como mínimo, el que ya hiciste hace poco (si hiciste 9 %, no vuelve a decirte 6 %).' },
-    { id:'2026-10-05', t:'<b>Tus subidas, el mismo día:</b> al acabar una sesión, Hoy te dice qué pesos has subido respecto a la vez anterior.' },
-    { id:'2026-09-27e', t:'<b>¿Tienes agujetas?</b> Al calentar, qué hacer con el peso ese día y cuándo parar.' },
-    { id:'2026-09-27d', t:'<b>Días libres más tranquilos:</b> «Ahora mismo está a reventar» ya no sale en grande si hoy no toca o ya has entrenado. Está plegado, por si vas igual.' },
-    { id:'2026-09-27d', t:'<b>Pequeños arreglos:</b> la sesión en casa ya no dice «mínima» al acabar, y la cabecera de la cinta no repite los minutos.' },
-    { id:'2026-09-27c', t:'<b>Historial de pesos arreglado:</b> si cambiabas el peso a mitad de un ejercicio, se quedaba con el de la primera serie. Ahora cuenta el último que usas. Los 2 kg del remo de cardio ya no salen en «Lo que has subido».' },
-    { id:'2026-09-27c', t:'<b>Qué hay de nuevo</b> ya solo enseña lo que no has visto, no la lista entera.' },
-    { id:'2026-09-27c', t:'<b>Volver</b> ya no dice que llevas tres meses sin ir: ahora mira tus datos.' },
-    { id:'2026-09-27b', t:'<b>Plancha con pitido:</b> tic-tic-tic en los últimos 3 segundos y una melodía larga y distinta al acabar. Suena aunque tengas la música puesta o el móvil en el suelo.' },
-    { id:'2026-09-27', t:'<b>Máquina sin peso apuntado</b> (como el remo ahora): la sesión te dice con cuánto empezar.' },
-    { id:'2026-09-27', t:'<b>¿Todas las cintas ocupadas?</b> Dentro de la sesión de cinta: el remo de cardio, la bici o la elíptica valen igual.' },
-    { id:'2026-09-27', t:'<b>Arreglado:</b> empezar una cinta después de una sesión de fuerza sin cerrar la app arrastraba datos de la anterior.' },
-    { id:'2026-09-26b', t:'<b>Remo sentado:</b> la ficha explica cuál es la máquina (el asiento no se mueve; la de remar con asiento que se desliza es de cardio). Los 2 kg apuntados eran el nivel de esa otra máquina: la próxima vez te pregunta el peso de nuevo.' },
-    { id:'2026-09-26', t:'<b>«Que las cuente la app»</b>, debajo de las repeticiones: un tic cada 3 segundos marca el ritmo y cuenta por ti. Cuando no puedas más, «He parado». No corta la música.' },
-    { id:'2026-09-26', t:'<b>Jalón lleno:</b> cuatro alternativas en «¿Está ocupada?» y en Sustitutos (dominadas asistidas, otra polea alta, remo con mancuerna).' },
-    { id:'2026-09-26', t:'<b>Plancha:</b> la app vuelve a pedir que la pantalla no se apague al empezarla y con cada toque.' },
-    { id:'2026-09-24', t:'<b>Cinta:</b> nunca pasa del 15 % (el máximo de tu cinta). Durante la tanda, una línea te dice cuándo arrancar suave y cuándo soltar; el resto del tiempo, igual.' },
-    { id:'2026-09-23', t:'<b>«No me apetece»</b> en Hoy, y <b>«Me falta chispa»</b> en el descanso: una razón para ir (o para seguir) sacada de tus propios datos. Solo sale si la abres tú.' },
-    { id:'2026-09-23', t:'<b>Avisos por voz en corto:</b> en Ajustes. Habla dos segundos en vez de ocho y solo al cambiar de máquina, para que la música se corte lo menos posible.' },
-    { id:'2026-09-23', t:'<b>Medidas ampliadas</b> (Semana, abajo): brazo y muslo para el gimnasio, y cuello, cintura del pantalón, largo de pierna y de brazo para la ropa, con tu talla aproximada. Cada medida dice dónde se toma.' },
-    { id:'2026-09-23', t:'<b>Subidas de peso más grandes</b> cuando te sobra mucho: si te salen 20 o más en todas, la sesión te propone el peso con el que te saldrían unas 12, no solo +5 kg.' },
-    { id:'2026-09-23', t:'<b>Horas corregidas:</b> la app decía que el viernes a las 15:30 estaba vacío. Las gráficas de Google dicen que no, así que está cambiado. Lo que sí está flojo de verdad: antes de las 8:00 y a partir de las 23:00.' },
-    { id:'2026-09-23', t:'<b>¿Berlín o L&#39;Illa?</b> En Hoy, un botón que mira la hora que es y te dice cuál de los dos está en su rato más flojo.' },
-    { id:'2026-09-23', t:'<b>Medidas:</b> en Semana, abajo del todo. Una vez al mes, opcional, sin avisos.' },
-    { id:'2026-09-23', t:'<b>Fin de semana:</b> el aviso de aforo ya no dice que sábado y domingo por la tarde son hora punta. Esa hora punta solo está apuntada de lunes a viernes.' },
-    { id:'2026-09-23', t:'<b>¿La cinta antes o después?</b> Explicado desde cero en Rutina, debajo de «Cerrar con cinta».' },
-    { id:'2026-09-23', t:'<b>Cosas que igual no sabías:</b> en Guía, casi cincuenta cosas sobre músculo, cardio, técnica y descanso.' },
-    { id:'2026-09-23', t:'<b>Y además:</b> en Semana, un día de fuerza puede llevar también cinta o un paseo. No cuenta como otra sesión, pero suma donde tiene que sumar.' },
-    { id:'2026-09-23', t:'<b>En qué punto estás:</b> arriba de Semana, qué toca ahora y qué cambia más adelante.' },
-    { id:'2026-09-23', t:'<b>Plancha:</b> ahora tienes 10 segundos para colocarte antes de que empiece a contar. Si ya estás, «Ya estoy, empezar».' },
-    { id:'2026-09-23', t:'<b>Avisos por voz:</b> la app pide al iPhone que no pare tu música al hablar. Si aun así se para, ponlos en No: el pitido no la para.' },
-    { id:'2026-09-23', t:'<b>Remo sentado:</b> qué hacer si no notas nada en la espalda.' }
+    { id:'2026-11-24', t:'<b>Gimnasio nuevo: Anytime Fitness.</b> La app ya sabe que es 24 horas y que vas sobre todo al de Les Corts y a veces al de Mataró (Ayuda › Tus dos gimnasios). Ojo: tus pesos apuntados son de las máquinas de antes, así que las primeras sesiones empieza con menos.' }
   ];
-}
-function novedadesNuevas(){ return novedadesFechadas().filter(n => n.id === novedadesId()).map(n => n.t); }
-function novedadesAntes17(){
-  return [
-    '<b>Cómo se mueve cada máquina:</b> una figura hace el ejercicio con su ritmo. Sale en la sesión las primeras veces, y siempre en Rutina.',
-    '<b>Calentar en casa:</b> la sesión de casa empieza con seis movimientos guiados, sin material y sin saltos.',
-    '<b>La bolsa:</b> la noche antes de ir, una lista para marcar (toalla, agua, candado…). Se puede cambiar.',
-    '<b>Tu mes en una imagen</b> y <b>tus entrenos en Excel</b>, en Semana.'
-  ];
-}
-function novedades(){
-  return novedadesAntes17().concat([
-    '<b>En casa también se sube de nivel:</b> la versión difícil de cada ejercicio cuando te sobran repeticiones.',
-    '<b>Tus entrenos en el calendario del iPhone:</b> Guía → Que te avise el iPhone.',
-    '<b>Hoy más corto:</b> el botón de empezar sale antes, y «Cuándo ir hoy» va plegado.',
-    '<b>Cuánto dura:</b> los botones de empezar dicen cuánto vas a tardar, y en el descanso ves lo que te queda.',
-    '<b>Avisos por voz</b> con los AirPods: cuánto descansas y a qué máquina vas después. Ajustes → Avisos por voz.',
-    '<b>Descanso automático:</b> 90 s en prensa, jalón, pecho y remo; 60 en el resto.',
-    '<b>Repeticiones de cada serie</b> y <b>mejores marcas</b> en el momento. Si te equivocas, se corrige en Semana.',
-    '<b>Nota al acabar</b> la sesión («me molestaba el hombro»), que te recuerda la siguiente.',
-    '<b>Estiramientos guiados</b> de 7 minutos al terminar, y la plancha empieza en 30 s y sube sola.',
-    '<b>Tu historial de Hevy</b> se puede traer desde Ajustes.'
-  ]);
 }
 function novedadesHTML(){
   let vistas = '';
@@ -4906,11 +4919,10 @@ function novedadesHTML(){
   if(vistas === novedadesId()) return '';
   if(totalSesiones() === 0){ setRaw('planEjercicioNovedades', novedadesId()); return ''; }
   const todas = novedadesFechadas();
-  let nuevas = todas.filter(n => n.id > vistas);
-  if(!nuevas.length) nuevas = todas.filter(n => n.id === novedadesId());
-  const antes = todas.filter(n => nuevas.indexOf(n) === -1).map(n => n.t).concat(novedades());
+  const nuevas = todas.filter(n => n.id === novedadesId());
+  const antes = todas.filter(n => nuevas.indexOf(n) === -1).map(n => n.t);
   return '<div class="card aviso-hoy"><h3>Qué hay de nuevo</h3><ul>' + nuevas.map(n => '<li>' + n.t + '</li>').join('') + '</ul>' +
-    '<details class="novedades-antes"><summary>Lo de antes</summary><ul>' + antes.map(n => '<li>' + n + '</li>').join('') + '</ul></details>' +
+    (antes.length ? '<details class="novedades-antes"><summary>Lo de antes</summary><ul>' + antes.map(n => '<li>' + n + '</li>').join('') + '</ul></details>' : '') +
     '<button class="btn-second" onclick="cerrarNovedades()">Entendido</button></div>';
 }
 function cerrarNovedades(){
@@ -4950,7 +4962,7 @@ function registrarCaminata(min){
    se olvida en una semana y hace falta justo al volver. Opcional: el campo
    está en la pantalla final y si se deja vacío no pasa nada. */
 /* Cómo has acabado: opcional. Con el tiempo enseña si las sesiones largas te
-   dejan KO, y deja apuntado un mareo o una molestia para contárselo al médico. */
+   dejan KO, y deja apuntado un mareo o una molestia. */
 function cierreHTML(){
   const f = S.fin || '', av = S.avisosSes || {};
   const op = (v, t) => '<button class="' + (f === v ? 'on' : '') + '" onclick="elegirFin(\'' + v + '\')">' + t + '</button>';
@@ -4964,7 +4976,7 @@ function elegirFin(v){ S.fin = (S.fin === v) ? '' : v; guardarSesion(); pintarSe
 function alternarAviso(k){ S.avisosSes = S.avisosSes || {}; S.avisosSes[k] = !S.avisosSes[k]; guardarSesion(); pintarSesion(); }
 function notaSesionHTML(){
   const abierto = !!S.fin || Object.keys(S.avisosSes || {}).some(k => S.avisosSes[k]);
-  return ((S.tipo === 'cinta' || S.cintaExtra) ? incRealHTML(nivelCinta()) : '') +
+  return ((S.tipo === 'cinta' || S.cintaExtra) ? minRealHTML() + incRealHTML(nivelCinta()) : '') +
     '<details class="ses-alt" style="margin-top:18px;"' + (abierto ? ' open' : '') + '><summary>¿Cómo has acabado? (opcional)</summary><div class="content">' + cierreHTML() + '</div></details>' +
     '<label class="ses-nota"><span>¿Algo que recordar para la próxima? (opcional)</span>' +
     '<textarea rows="2" maxlength="200" placeholder="Me molestaba el hombro, la prensa del fondo tiene el pin roto…" ' +
@@ -5371,7 +5383,7 @@ function valorar(i, v){
    repeticiones, y cuando salen 15 en las tres series, +5 kg y otra vez desde 10. */
 function preguntaSensacion(i){
   const e = (i === undefined || i === null) ? null : S.lista[i];
-  if(!e || e.sinPeso || !getPesos()[e.id]) return '';
+  if(!e || e.sinPeso || serieUnica() || !getPesos()[e.id]) return '';
   const v = S.valorados[i];
   const rs = repsDe(i);
   if(rs.length && v){
@@ -5523,7 +5535,21 @@ function ajusteMaquinaHTML(ej){
    siguiente. Aquí se apunta una foto por día, sin pedirle nada: sale de lo
    que ya ha tocado en la sesión. */
 function getEntrenos(){ const e = loadJSON(K.entrenos, {}); return (e && typeof e === 'object') ? e : {}; }
-function minutosSesion(){ return S.inicio ? Math.max(1, Math.round((Date.now() - S.inicio) / 60000)) : 0; }
+/* Al rescatar una sesión olvidada, "ahora" es la última vez que se tocó. */
+function ahoraSesion(){ return S.ahoraFija || Date.now(); }
+function minutosSesion(){ return S.inicio ? Math.max(1, Math.round((ahoraSesion() - S.inicio) / 60000)) : 0; }
+/* Minutos de cinta de verdad: las tandas acabadas más lo que llevas de esta,
+   sin las pausas. Antes se apuntaban 15 por tanda, durase lo que durase. */
+function segTandaActual(){
+  if(S.tipo !== 'cinta' || S.descansando || S.tanda >= (S.tandaObjetivo || 2) || !S.finTanda) return 0;
+  const quedan = S.pausada ? S.restante : S.finTanda - ahoraSesion();
+  return Math.max(0, Math.min(TANDA_MIN * 60, TANDA_MIN * 60 - quedan / 1000));
+}
+function minCinta(){
+  if(S.tipo !== 'cinta') return 0;
+  return S.minReal > 0 ? S.minReal : Math.round(((S.segCinta || 0) + segTandaActual()) / 60);
+}
+const CINTA_CUENTA = 5;   // menos de 5 minutos es haberla abierto sin querer
 function seriesSesion(){
   if(S.tipo === 'cinta' && !S.cintaExtra) return 0;
   return S.lista.reduce((a, e, i) => a + Math.min(S.hechasPor[i] || 0, seriesDe(e, i)), 0);
@@ -5551,7 +5577,8 @@ function fotoEntreno(tipo){
     if(seg.length) o.seg = seg;
     return o;
   }).filter(Boolean);
-  const foto = { tipo: tipo, modo: S.modo, min: minutosSesion(), ej: ej, cinta: S.tipo === 'cinta' ? (S.tanda || 0) * TANDA_MIN : 0 };
+  const foto = { tipo: tipo, modo: S.modo, min: minutosSesion(), ej: ej, cinta: minCinta(), ini: S.inicio };
+  foto.min = Math.max(foto.min, foto.cinta);
   if(foto.cinta){
     const niv = nivelCinta();
     const inc = S.incReal > 0 ? S.incReal : parseFloat(String(niv.inc).replace(',', '.'));
@@ -5572,18 +5599,26 @@ function guardarEntreno(tipo){
   const foto = fotoEntreno(tipo);
   if(!foto.ej.length && !foto.cinta) return;
   const todos = getEntrenos();
-  const previo = todos[hoyKey()];
-  /* Dos visitas el mismo día (cinta por la mañana, fuerza por la tarde): se
-     suman en vez de pisarse. */
+  const dia = diaSesion();
+  const previo = todos[dia];
+  /* Dos visitas el mismo día (cinta por la mañana, fuerza por la tarde, o dos
+     de fuerza): se suman en vez de pisarse. */
   if(previo){
-    if(!foto.ej.length && Array.isArray(previo.ej)) foto.ej = previo.ej;
-    if(!foto.cinta && previo.cinta){ foto.cinta = previo.cinta; if(previo.inc) foto.inc = previo.inc; if(previo.vel) foto.vel = previo.vel; }
-    if(!foto.nota && previo.nota) foto.nota = previo.nota;
+    const otra = previo.ini !== foto.ini;
+    if(Array.isArray(previo.ej) && (otra || !foto.ej.length)) foto.ej = foto.ej.concat(previo.ej);
+    if(previo.cinta && (otra || !foto.cinta)){
+      foto.cinta += previo.cinta;
+      if(!foto.inc && previo.inc) foto.inc = previo.inc;
+      if(!foto.vel && previo.vel) foto.vel = previo.vel;
+    }
+    if(previo.nota && previo.nota !== foto.nota && (otra || !foto.nota)) foto.nota = foto.nota ? previo.nota + ' · ' + foto.nota : previo.nota;
     if(!foto.andar && previo.andar) foto.andar = previo.andar;
-    if(previo.min && previo.modo !== foto.modo) foto.min += previo.min;
+    if(!foto.fin && previo.fin) foto.fin = previo.fin;
+    if(!foto.av && previo.av) foto.av = previo.av;
+    if(previo.min && otra) foto.min += previo.min;
     if(previo.tipo === 'fuerza') foto.tipo = 'fuerza';
   }
-  todos[hoyKey()] = foto;
+  todos[dia] = foto;
   const fechas = Object.keys(todos).sort();
   while(fechas.length > 1000) delete todos[fechas.shift()];
   saveJSON(K.entrenos, todos);
@@ -5592,7 +5627,7 @@ function guardarEntreno(tipo){
 function pesoAnterior(id){
   const lista = getPesosHist()[id];
   if(!Array.isArray(lista)) return 0;
-  const hoy = hoyKey();
+  const hoy = diaSesion();
   for(let i = lista.length - 1; i >= 0; i--) if(lista[i].f < hoy) return lista[i].kg;
   return 0;
 }
@@ -5995,17 +6030,20 @@ function mesesConEntrenos(){
   const log = getLog(), todos = getEntrenos(), meses = {};
   Object.keys(log).forEach(k => { if(esSesion(log[k])) meses[k.slice(0, 7)] = true; });
   Object.keys(todos).forEach(k => { meses[k.slice(0, 7)] = true; });
-  return Object.keys(meses).sort().reverse().slice(0, 6);
+  const claves = Object.keys(meses).sort().reverse();
+  return claves.slice(0, 6);
 }
 function nombreMes(mes, conAnio){
+  if(mes.length === 4) return mes;
   const p = mes.split('-').map(Number);
   return MESES[p[1] - 1].replace(/^./, c => c.toUpperCase()) + ((conAnio || p[0] !== new Date().getFullYear()) ? ' ' + p[0] : '');
 }
 function resumenMes(mes){
   const log = getLog(), todos = getEntrenos();
-  const enMes = k => String(k).slice(0, 7) === mes;
+  const anual = mes.length === 4;
+  const enMes = k => String(k).slice(0, mes.length) === mes;
   const p = mes.split('-').map(Number);
-  const desde = mes + '-01', hasta = dateKey(new Date(p[0], p[1], 1));
+  const desde = anual ? mes + '-01-01' : mes + '-01', hasta = anual ? (p[0] + 1) + '-01-01' : dateKey(new Date(p[0], p[1], 1));
   let min = 0, series = 0, cardio = 0;
   Object.keys(todos).filter(enMes).forEach(k => {
     const e = todos[k] || {};
@@ -6059,7 +6097,7 @@ function dibujarResumenMes(r){
   g.fillStyle = '#ffffff'; g.font = titular;
   g.fillText(nombreMes(r.mes), 74, 234);
   g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '500 40px ' + sans;
-  g.fillText(r.mes.slice(0, 4), 80, 290);
+  g.fillText(r.mes.length === 4 ? 'Todo lo que has hecho este año' : r.mes.slice(0, 4), 80, 290);
 
   const horas = Math.floor(r.min / 60), resto = r.min % 60;
   const datos = [[r.sesiones, r.sesiones === 1 ? 'sesión' : 'sesiones']];
@@ -6093,8 +6131,8 @@ function dibujarResumenMes(r){
     });
     y += 76;
   };
-  lista('Mejores marcas del mes', r.marcas.slice(0, r.subidas.length ? 3 : 5));
-  lista('Lo que has subido', r.subidas.slice(0, 3));
+  lista(r.mes.length === 4 ? 'Mejores marcas del año' : 'Mejores marcas del mes', r.marcas.slice(0, r.subidas.length ? 3 : 5));
+  lista('Lo que has subido', r.subidas.slice(0, r.marcas.length ? 3 : 6));
   g.textAlign = 'center'; g.fillStyle = gris; g.font = '500 30px ' + sans;
   g.fillText('Sin rachas. Estos números solo suben.', 540, 1300);
   return c;
@@ -6103,11 +6141,11 @@ let mesArchivo = null;
 function abrirResumenMes(){
   const meses = mesesConEntrenos();
   if(!meses.length){ toast('En cuanto entrenes, aquí sale tu mes'); return; }
-  abrirSheet('i-compartir', 'Tu mes',
+  abrirSheet('i-compartir', 'En una imagen',
     cabSheet('Tu mes, en una imagen', 'Solo lo que hiciste. Mantén pulsada la imagen para guardarla, o compártela.') +
     '<div class="mes-opts" id="mesOpts">' + meses.map(m => '<button data-mes="' + m + '" onclick="verResumenMes(\'' + m + '\')">' + esc(nombreMes(m)) + '</button>').join('') + '</div>' +
     '<div class="mes-previa" id="mesPrevia"></div>');
-  verResumenMes(meses[0]);
+  verResumenMes(meses.find(m => m.length === 7) || meses[0]);
 }
 async function verResumenMes(mes){
   document.querySelectorAll('#mesOpts button').forEach(b => b.classList.toggle('on', b.getAttribute('data-mes') === mes));
@@ -6121,7 +6159,7 @@ async function verResumenMes(mes){
   }catch(e){}
   const c = dibujarResumenMes(resumenMes(mes));
   mesArchivo = null;
-  try{ c.toBlob(b => { if(b) mesArchivo = new File([b], 'mi-mes-' + mes + '.png', { type:'image/png' }); }, 'image/png'); }catch(e){}
+  try{ c.toBlob(b => { if(b) mesArchivo = new File([b], 'mi-' + (mes.length === 4 ? 'año-' : 'mes-') + mes + '.png', { type:'image/png' }); }, 'image/png'); }catch(e){}
   el.innerHTML = '<img src="' + c.toDataURL('image/png') + '" alt="' + esc('Resumen de ' + nombreMes(mes, true)) + '">' +
     '<button class="btn-main" onclick="compartirResumenMes()">' + ic('i-compartir') + 'Compartir o guardar</button>';
 }
@@ -6196,7 +6234,7 @@ function arrancarTick(){
         finAguante();
       } else if(S.tipo === 'cinta' && !S.descansando){
         /* Última tanda: es el fin de la sesión, no un cambio de tanda. */
-        pito(S.tanda + 1 >= 2 ? 'fin' : 'tanda');
+        pito(S.tanda + 1 >= (S.tandaObjetivo || 2) ? 'fin' : 'tanda');
         finTanda();
       } else {
         if(pitosProgramados.length) avisoYaProgramado(); else pito('seguir');
@@ -6296,8 +6334,9 @@ function medirPendiente(){
   return Date.now() >= hasta;
 }
 function medirPosponer(){
-  try{ localStorage.setItem('planEjercicioMedirHasta', String(Date.now() + 7 * 86400000)); }catch(e){}
+  try{ localStorage.setItem('planEjercicioMedirHasta', String(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).getTime())); }catch(e){}
   renderHoy();
+  toast('Vale. Si quieres, está en Semana › Medidas');
 }
 function abrirMedidas(){
   medidasAbierto = true;
@@ -6314,7 +6353,7 @@ function previewSesionHTML(){
     const sube = (!e.sinPeso && proximoPeso(e) > 0) ? '<span class="pv-sube">→ ' + String(proximoPeso(e)).replace('.', ',') + '</span>' : '';
     return '<div class="pv-fila"><span class="pv-n">' + esc(e.nombre) + '</span><span class="pv-kg">' + kg + sube + '</span></div>';
   }).join('');
-  return '<div class="card hoy-aviso pv"><b>Tu sesión de hoy</b><p>' + lista.length + ' ejercicios, unos ' + minutosPlan('fuerza') + ' minutos. La flecha es el peso que toca probar.</p>' + filas + '</div>';
+  return '<div class="card hoy-aviso pv"><b>Tu sesión de hoy</b><p>' + lista.length + ' ejercicios, unos ' + minutosPlan('fuerza') + ' minutos.' + (filas.indexOf('pv-sube') !== -1 ? ' La flecha es el peso que toca probar.' : '') + '</p>' + filas + '</div>';
 }
 /* ===================== MÁQUINAS: fichas y fotos =====================
    Rediseño de diciembre 2026. La pestaña Máquinas abre con una tarjeta por
@@ -6514,6 +6553,11 @@ function empezarSuave(){
   guardarSesion();
   pintarSesion();
 }
+/* Tras una semana o más sin nada, los días de fuerza proponen empezar suave.
+   Los días libres no se dice nada, y los de cinta la cinta ya es lo suave. */
+function tocaVueltaSuave(tipo, marcado){
+  return !marcado && (tipo === 'fijo' || tipo === 'flex') && diasSinEntrenar() >= 7 && getLugar() === 'gym';
+}
 function hoyExtraRender(tipo, marcado){
   const el = document.getElementById('hoyMedir');
   if(!el) return;
@@ -6524,22 +6568,22 @@ function hoyExtraRender(tipo, marcado){
       '<p>Si hoy vas, prueba la versión corta: tres ejercicios y a casa. Cuenta igual.</p>' +
       '<button class="btn-second" onclick="empezarSesion(\'minima\')">Hacer solo los 3 primeros</button></div>';
   }
-  const sinDias = diasSinEntrenar();
-  const vuelta = !marcado && sinDias >= 7;
+  const vuelta = tocaVueltaSuave(tipo, marcado);
   if(!marcado && (tipo === 'fijo' || tipo === 'flex') && !vuelta) h += previewSesionHTML();
   if(vuelta){
-    h += '<div class="card hoy-aviso"><b>Vuelves de una pausa.</b>' +
-      '<p>Llevas ' + sinDias + ' días sin entrenar y no pasa nada. Hoy, vuelta suave: los tres primeros ejercicios, los pesos de siempre sin subir nada y sin cinta. Si notas que cuesta, baja un 10-20 %. Cuenta igual.</p>' +
+    h += '<div class="card hoy-aviso"><b>Hoy, vuelta suave.</b>' +
+      '<p>Las pausas son parte del plan y no hay nada que recuperar. Los tres primeros ejercicios, los pesos de siempre sin subir nada y sin cinta. Si notas que cuesta, baja un 10-20 %. Cuenta igual.</p>' +
       '<button class="btn-main" onclick="empezarSuave()">Empezar la vuelta suave</button></div>';
   }
   /* El aviso de medirse va aparte, debajo de los botones: es una vez al mes
      y no debe empujar "Empezar" fuera de la pantalla. */
   let m = '';
-  if(!vuelta && medirPendiente()){
-    m += '<div class="card hoy-aviso"><b>Toca medirte este mes.</b>' +
+  const fest = festivo(new Date());
+  if(!vuelta && !(fest && fest.grande) && medirPendiente()){
+    m += '<div class="card hoy-aviso"><b>¿Te mides este mes?</b>' +
       '<p>Cintura, pecho, brazo y muslo: un minuto, una vez al mes. Es la forma de ver si cambias de verdad: el espejo engaña, la cinta no.</p>' +
       '<button class="btn-second" onclick="abrirMedidas()">Medirme ahora</button>' +
-      '<button class="btn-undo" onclick="medirPosponer()">Ahora no, recuérdamelo dentro de una semana</button></div>';
+      '<button class="btn-undo" onclick="medirPosponer()">Este mes no</button></div>';
   }
   el.innerHTML = h;
   const elM = document.getElementById('hoyMedirMes');
@@ -6563,26 +6607,6 @@ function renderCierres(){
     l.map(t => '<p style="margin:0 0 8px;">' + t + '</p>').join('') +
     '<p style="margin:6px 0 0; font-size:var(--t-xs); color:var(--muted);">Sale de lo que apuntas al terminar cada sesión. Es solo para ti.</p></div>';
 }
-/* La semana como un anillo de siete tramos: se enciende el de cada día que
-   haces algo. Un tramo apagado no es una falta, es un día sin nada. */
-function anilloSemanaHTML(){
-  const log = getLog(), hoy = new Date(), hk = dateKey(hoy);
-  const lun = new Date(hoy); lun.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
-  const R = 50, C = 2 * Math.PI * R, seg = C / 7, trazo = seg - 13;
-  let arcos = '', n = 0;
-  for(let i = 0; i < 7; i++){
-    const d = new Date(lun); d.setDate(lun.getDate() + i);
-    const k = dateKey(d), t = log[k];
-    const hecho = !!t && t !== 'descanso';
-    if(hecho) n++;
-    const cls = 'arco' + (hecho ? ' hecho' : '') + (t === 'descanso' ? ' reposo' : '') + (k === hk ? ' hoy' : '');
-    arcos += '<circle class="' + cls + '" cx="60" cy="60" r="' + R + '" stroke-dasharray="' + trazo.toFixed(2) + ' ' + (C - trazo).toFixed(2) +
-      '" transform="rotate(' + (-90 + i * 360 / 7 + 3.5).toFixed(2) + ' 60 60)"/>';
-  }
-  return '<div class="anillo" role="img" aria-label="Esta semana: ' + n + (n === 1 ? ' día con actividad' : ' días con actividad') + '">' +
-    '<svg viewBox="0 0 120 120" aria-hidden="true">' + arcos + '</svg>' +
-    '<div class="anillo-c"><b>' + n + '</b><span>esta semana</span></div></div>';
-}
 /* La semana en siete casillas con su fecha. Una casilla vacía no es una falta:
    es un día sin nada, y se pinta igual de tranquila que las demás. */
 function casillasSemanaHTML(){
@@ -6601,19 +6625,6 @@ function casillasSemanaHTML(){
   return '<div class="sem7" role="img" aria-label="' + pie + '">' + h + '</div><p class="sem-pie">' + pie + '</p>';
 }
 function tiraSemanaHTML(){ return casillasSemanaHTML(); }
-function tiraSemanaHTMLViejo(){
-  const log = getLog(), hoy = new Date(), hk = dateKey(hoy);
-  const lun = new Date(hoy); lun.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
-  const L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-  let h = '<div class="tira" role="img" aria-label="Tu semana">';
-  for(let i = 0; i < 7; i++){
-    const d = new Date(lun); d.setDate(lun.getDate() + i);
-    const k = dateKey(d), t = log[k];
-    const cls = (t ? (t === 'descanso' ? ' reposo' : ' hecho') : '') + (k === hk ? ' hoy' : '');
-    h += '<span class="tira-d' + cls + '"><i></i><b>' + L[i] + '</b></span>';
-  }
-  return h + '</div>';
-}
 function subidasDeHoy(){
   const hist = getPesosHist(), hoy = hoyKey();
   return EJERCICIOS_GYM.concat(EJERCICIOS_EXTRA).filter(e => !e.sinPeso).map(e => {
@@ -6632,7 +6643,7 @@ function terminarSesion(){
   const tipo = tipoDeModo();
   S.hechos = S.lista.length;
   guardarEntreno(tipo);
-  marcar(tipo, true);
+  marcarSesion(tipo);
   cerrarSesion();
   toast(etiqueta(tipo).txt);
   showTabByName('hoy');
@@ -6651,7 +6662,7 @@ function registrarPeso(id, kg){
   if(!id || !kg || kg <= 0) return;
   const hist = getPesosHist();
   const lista = Array.isArray(hist[id]) ? hist[id] : [];
-  const hoy = hoyKey();
+  const hoy = diaSesion();
   /* Si ya había uno de hoy, cuenta el último que has usado. */
   if(lista.length && lista[lista.length - 1].f === hoy) lista.pop();
   const ultimo = lista.length ? lista[lista.length - 1] : null;
@@ -7296,7 +7307,7 @@ function renderSemana(){
      que se pueda incumplir, a propósito.
 
      Antes de la primera sesión salían tres ceros enormes, que es exactamente
-     el recibimiento que no necesita alguien que lleva tres meses sin ir. Hasta
+     el recibimiento que no necesita alguien que vuelve. Hasta
      que haya algo que contar, esto dice qué va a aparecer aquí y ya está. */
   document.getElementById('statGrid').innerHTML = total === 0
     ? '<div class="stat vacio" style="grid-column:1 / -1;">' +
@@ -7304,7 +7315,7 @@ function renderSemana(){
         '<span>En cuanto hagas la primera sesión — la que sea, aunque sea ir a mirar — ' +
         'empiezan a salir tus números. Solo suben, nunca bajan.</span></div>'
     : '<div class="stat"><b>' + total + '</b><span>sesiones en total<br>desde que empezaste</span></div>' +
-      '<div class="stat"><b>' + estaSemana + '</b><span>esta semana</span></div>' +
+      '<div class="stat"><b>' + (estaSemana || '·') + '</b><span>' + (estaSemana ? 'esta semana' : 'esta semana,<br>por estrenar') + '</span></div>' +
       '<div class="stat"><b>' + mejor + '</b><span>tu mejor semana<br>hasta ahora</span></div>';
 
   let html = '';
@@ -7315,7 +7326,7 @@ function renderSemana(){
     const n = sesionesEnSemana(isoWeekKey(l));
     let cls = n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '';
     if(i === 0) cls += ' now';
-    html += '<div class="wcell"><div class="box ' + cls + '">' + n + '</div>' +
+    html += '<div class="wcell"><div class="box ' + cls + '">' + (n || '·') + '</div>' +
             '<small>' + l.getDate() + '/' + (l.getMonth()+1) + '</small></div>';
   }
   document.getElementById('weeksGrid').innerHTML = html;
@@ -7355,8 +7366,7 @@ function renderFaseResumen(){
 /* ===== MEDIDAS =====
    La báscula miente cuando a la vez ganas músculo y pierdes grasa; la cinta
    métrica no. Va aquí, plegado y opcional, y a propósito NO hay recordatorio
-   ni aviso en Hoy: con su historia con la comida, medirse a menudo es justo
-   lo que no interesa. Una vez al mes y punto. */
+   ni presión: medirse a menudo solo enseña ruido. Una vez al mes y punto. */
 /* Dos grupos. Las del gimnasio se apuntan una vez al mes y se comparan con
    el primer mes. Las de la ropa no se comparan: son las últimas que te tomaste
    y sirven para sacar la talla aproximada al comprar. */
@@ -8007,7 +8017,9 @@ function importarDatos(input){
     /* Se fusiona igual que el sync: restaurar una copia no borra lo de ahora. */
     Object.keys(datos).forEach(clave => {
       if(validas.indexOf(clave) === -1) return;
-      if(FUSIONABLES.indexOf(clave) !== -1 || clave === K.check){
+      if(SYNC_CFG.union[clave]){
+        setLS(clave, unirClave(SYNC_CFG.union[clave], localStorage.getItem(clave), datos[clave]));
+      } else if(FUSIONABLES.indexOf(clave) !== -1 || clave === K.check){
         setLS(clave, fusionarObjetos(localStorage.getItem(clave), datos[clave]));
       } else {
         setLS(clave, datos[clave]);
@@ -8120,7 +8132,7 @@ function toggleTheme(){ toggleThemeManual(); }
    y a la misma altura en vez de aparecer en Hoy. */
 const CAMPOS_SESION = ['activa','tipo','modo','iEj','serie','descansando','finDescanso','hechos',
   'tanda','tandaObjetivo','cintaExtra','finTanda','pausada','restante',
-  'aguantando','preparando','finAguante','segAguante','hechasPor','historial','terminada','valorados','dureza','notasEj','incReal','velReal','fin','avisosSes','ultimoCompletado','inicio',
+  'aguantando','preparando','finAguante','segAguante','hechasPor','historial','terminada','valorados','dureza','notasEj','incReal','velReal','segCinta','minReal','fin','avisosSes','ultimoCompletado','inicio',
   'reg','repsSel','calentando','finCalentar','calPaso','subeAguante','marcasHoy','nota','suave'];
 
 function guardarSesion(){
@@ -8130,14 +8142,12 @@ function guardarSesion(){
   setRaw(K.sesion, JSON.stringify(foto));
 }
 function borrarSesionGuardada(){ try{ localStorage.removeItem(K.sesion); }catch(e){} }
-function restaurarSesion(){
-  const foto = loadJSON(K.sesion, null);
-  if(!foto || !foto.activa) return false;
-  /* Una sesión de ayer, o de hace más de cuatro horas, ya no es "la de ahora". */
-  if(foto.dia !== hoyKey() || Date.now() - foto.guardada > 4 * 3600000){ borrarSesionGuardada(); return false; }
+const SESION_VIVA = 4 * 3600000;
+/* Mete en S lo guardado. Devuelve false si no hay nada aprovechable. */
+function cargarSesion(foto){
   const todos = catalogo();
   const lista = (foto.ids || []).map(id => todos.find(e => e.id === id)).filter(Boolean).map(conVariante);
-  if(foto.tipo !== 'cinta' && !lista.length){ borrarSesionGuardada(); return false; }
+  if(foto.tipo !== 'cinta' && !lista.length) return false;
   CAMPOS_SESION.forEach(c => { if(foto[c] !== undefined) S[c] = foto[c]; });
   S.lista = lista;
   if(!Array.isArray(S.hechasPor) || S.hechasPor.length !== lista.length){
@@ -8148,6 +8158,27 @@ function restaurarSesion(){
   ['reg','repsSel','subeAguante','marcasHoy','dureza','notasEj','avisosSes'].forEach(c => { if(!S[c] || typeof S[c] !== 'object') S[c] = {}; });
   S.segHecho = null;
   S.viendoLista = false; S.tick = null; S.ultimoSeg = -1; S.animAbierta = {};
+  return true;
+}
+/* Se te olvidó tocar "Guardar y salir" y han pasado horas: antes se tiraba
+   todo. Ahora se guarda lo que hiciste, en el día en que lo hiciste. */
+function guardarSesionOlvidada(foto){
+  pararTick();
+  if(cargarSesion(foto) && S.inicio){
+    S.ahoraFija = foto.guardada;
+    const dia = desdeKey(diaSesion());
+    const tipo = S.cintaExtra ? 'fuerza' : S.tipo === 'cinta' ? 'cinta' : (S.hechos >= S.lista.length ? tipoDeModo() : 'minima');
+    if(guardarLoHecho(tipo)) toast('Tu sesión del ' + DIAS_LARGOS[dia.getDay()] + ' ha quedado guardada');
+    S.ahoraFija = 0;
+  }
+  cerrarSesion();
+  renderHoy(); renderSemana();
+}
+function restaurarSesion(){
+  const foto = loadJSON(K.sesion, null);
+  if(!foto || !foto.activa) return false;
+  if(Date.now() - foto.guardada > SESION_VIVA){ guardarSesionOlvidada(foto); return false; }
+  if(!cargarSesion(foto)){ borrarSesionGuardada(); return false; }
   abrirSesion();
   const cintaEnMarcha = S.tipo === 'cinta' && !S.pausada && S.tanda < (S.tandaObjetivo || 2);
   if(S.aguantando || S.descansando || cintaEnMarcha || (S.calentando && S.finCalentar)) arrancarTick();
@@ -8255,6 +8286,8 @@ document.addEventListener('visibilitychange', () => {
     guardarVuelta();
     if(timerSubida){ clearTimeout(timerSubida); timerSubida = null; sincronizar('salir'); }
   } else {
+    const foto = S.activa ? loadJSON(K.sesion, null) : null;
+    if(foto && foto.guardada && Date.now() - foto.guardada > SESION_VIVA) guardarSesionOlvidada(foto);
     if(S.activa) pantallaEncendida(true);
     if(Date.now() - ultimaSincro > 15000) sincronizar('volver');
   }
@@ -8265,10 +8298,12 @@ window.addEventListener('pagehide', () => { guardarSesion(); guardarVuelta(); })
 function scrollBehavior(){
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 }
-/* La tarjeta de Volver se escribió cuando llevaba tres meses sin ir. Si ha
-   entrenado estas semanas, lo dice con sus datos; si lleva tiempo sin ir,
-   dice cuánto, sin dramatizar. */
+/* La tarjeta de Volver: si ha entrenado estas semanas, lo dice con sus datos;
+   si no, cómo retomar. Nunca dice cuántos días han pasado. */
 function pintarVolver(){
+  /* Los datos salen de este móvil: en el código, que es público, no hay ninguno. */
+  const vd = document.getElementById('volverDatos'), rz = razonesChispa();
+  if(vd) vd.innerHTML = rz.length ? '<h3>Lo que ya has hecho</h3><div class="chispa-datos">' + rz.map(x => '<span>' + x + '</span>').join('') + '</div>' : '';
   const t = document.getElementById('volverTitulo'), p = document.getElementById('volverTexto');
   if(!t || !p) return;
   const log = getLog();
@@ -8282,8 +8317,8 @@ function pintarVolver(){
     t.textContent = 'Ahora mismo estás dentro';
     p.innerHTML = 'Llevas <b>' + recientes + ' ' + (recientes === 1 ? 'sesión' : 'sesiones') + ' en las últimas tres semanas</b>. Esta pestaña no es para hoy: se queda aquí para el día que la necesites, y ese día no habrá que empezar de cero.';
   } else {
-    t.textContent = 'Los ' + dias + ' días que llevas';
-    p.innerHTML = 'Tu última sesión fue hace ' + dias + ' días. No es una recaída ni hay nada que recuperar: se retoma con la mínima y ya está.';
+    t.textContent = 'Se retoma y ya está';
+    p.innerHTML = 'No hay nada que recuperar ni que compensar. Empieza por la mínima, o por ir a mirar, y sigue desde ahí.';
   }
 }
 function showTab(name, btn){
@@ -8342,7 +8377,7 @@ function toast(msg){
    Lo que queda es lo que sí funciona: todo vive en este dispositivo, y para
    llevártelo a otro está la copia manual. La fusión clave a clave sigue aquí
    porque restaurar una copia no debe borrar lo que hayas hecho desde entonces. */
-const FUSIONABLES = [K.log, K.pesos, K.sensacion, K.entrenos, K.ajustesMaq, K.aguante, K.casaVariante, K.pasoMaq];
+const FUSIONABLES = [K.log, K.pesos, K.sensacion, K.entrenos, K.ajustesMaq, K.aguante, K.casaVariante, K.pasoMaq, K.medidas, K.medidasRopa];
 
 function fusionarObjetos(localRaw, remotoRaw){
   let local = {}, remoto = {};
