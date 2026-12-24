@@ -6548,7 +6548,7 @@ function pvPasar(){
 }
 function pvTick(ahora){
   const svg = document.getElementById('pvFig'), rig = svg && ANIMS[svg.getAttribute('data-rig')];
-  if(!rig || animQuieta() || !animVisible(svg)) return;
+  if(!rig || animQuieta()) return;
   if(!PV.t0 || ahora - PV.ultimo > 1000) { PV.t0 = ahora; svg._anim = null; }   // recién llegado o de vuelta a la pantalla
   PV.ultimo = ahora;
   const x = (ahora - PV.t0) / 1000 / rig.t.reduce((a, b) => a + b, 0);
@@ -6617,10 +6617,40 @@ function pintarFotos(raiz){
   Array.prototype.forEach.call((raiz || document).querySelectorAll('[data-foto]'), el => {
     const id = el.getAttribute('data-foto'), gym = el.getAttribute('data-gym');
     (gym ? fotoURL(id, gym) : fotoCualquiera(id)).then(u => {
-      if(u){ el.style.backgroundImage = 'url("' + u + '")'; el.classList.add('con-foto'); }
-      else { el.style.backgroundImage = ''; el.classList.remove('con-foto'); }
+      if(el._foto === u) return;
+      el._foto = u;
+      el.classList.toggle('con-foto', !!u);
+      if(!u){ el.style.removeProperty('--foto'); el.style.removeProperty('--fondo'); return; }
+      el.style.setProperty('--foto', 'url("' + u + '")');
+      fondoBorroso(u).then(b => { if(b && el._foto === u) el.style.setProperty('--fondo', 'url("' + b + '")'); });
     });
   });
+}
+/* El fondo difuminado de cada foto se hace una vez, en pequeño, y se estira.
+   Con filter:blur() el móvil lo recalculaba para las diez fichas a la vez al
+   entrar en Máquinas. */
+const fondosBorrosos = {};
+function fondoBorroso(u){
+  if(!fondosBorrosos[u]) fondosBorrosos[u] = new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const lienzo = (w, h, de) => {
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(de, 0, 0, w, h);
+          return c;
+        };
+        const alto = img.naturalHeight / img.naturalWidth;
+        const mini = lienzo(12, Math.max(1, Math.round(12 * alto)), img);
+        const c = lienzo(96, Math.max(1, Math.round(96 * alto)), mini), g = c.getContext('2d');
+        g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .8));
+      }catch(e){ res(''); }
+    };
+    img.onerror = () => res('');
+    img.src = u;
+  });
+  return fondosBorrosos[u];
 }
 /* Reduce la foto antes de guardarla: una foto del iPhone pesa 3-5 MB y aquí
    con 1000 px de lado sobra para reconocer una máquina. */
@@ -6689,7 +6719,11 @@ function renderMisMaquinas(){
       ((dato || ultima) ? '<span class="maq-u">' + [dato ? '<b>' + dato + '</b>' : '', ultima].filter(Boolean).join(' · ') + '</span>' : '') +
     '</button>';
   }).join('');
-  el.innerHTML = '<div class="maq-grid maq-grid-fichas">' + tarjetas + '</div>';
+  /* Si no ha cambiado nada no se rehace: así las fotos no parpadean al entrar. */
+  if(el._html !== tarjetas){
+    el._html = tarjetas;
+    el.innerHTML = '<div class="maq-grid maq-grid-fichas">' + tarjetas + '</div>';
+  }
   pintarFotos(el);
   activarAnimaciones();
 }
@@ -7413,7 +7447,7 @@ function animElems(g, items){
     if(e.getAttribute('class') !== it.c) e.setAttribute('class', it.c);
   });
 }
-function animQuieta(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function animQuieta(){ return SIN_MOV.matches; }
 function animPintar(svg, ahora){
   const rig = ANIMS[svg.getAttribute('data-rig')];
   if(!rig) return;
@@ -7424,6 +7458,8 @@ function animPintar(svg, ahora){
   const fija = svg.getAttribute('data-k'), quieta = animQuieta();
   const seg = (ahora - svg._anim.t0) / 1000;
   const k = fija !== null ? parseFloat(fija) : quieta ? 1 : animFase(rig.t, seg);
+  /* En las pausas la figura no se mueve: no hay nada que redibujar. */
+  if(svg._anim.k === k) return void (!quieta && fija === null && animMarcarParte(svg, rig.t, seg));
   const figura = q => {
     const p = rig.calc(q);
     p.fuerza = .3 + .7 * q;
@@ -7431,6 +7467,7 @@ function animPintar(svg, ahora){
   };
   const [p, cuerpo] = figura(k);
   const g = svg.childNodes;
+  svg._anim.k = k;
   if(quieta && fija === null) animElems(g[1], figura(0)[1].filter(it => it.c === 'f'));
   animElems(g[2], (rig.pila ? aPila(k, rig.pila) : []).concat(rig.atras ? rig.atras(p) : []));
   animElems(g[3], cuerpo);
@@ -7448,7 +7485,7 @@ function animMarcarParte(svg, t, seg){
   svg._anim.parte = parte;
   partes.forEach((e, i) => e.classList.toggle('on', i === parte));
 }
-let animRaf = 0;
+let animRaf = 0, animVivas = [], animMirado = 0;
 function animVisible(s){
   const r = s.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < (window.innerHeight || 900);
@@ -7456,15 +7493,24 @@ function animVisible(s){
 function animTick(ahora){
   animRaf = 0;
   if(document.hidden) return;
-  pvTick(ahora);
-  const vivas = Array.prototype.filter.call(document.querySelectorAll('svg.anim'), animVisible);
-  vivas.forEach(s => animPintar(s, ahora));
-  if(vivas.length && !animQuieta()) animRaf = requestAnimationFrame(animTick);
+  /* Medir qué figuras se ven obliga a recalcular la página: se mira cuatro
+     veces por segundo y al tocar algo, no en cada fotograma. */
+  if(!animMirado || ahora - animMirado > 250){
+    animMirado = ahora;
+    animVivas = Array.prototype.filter.call(document.querySelectorAll('svg.anim'), animVisible);
+  }
+  if(animVivas.some(s => s.id === 'pvFig')) pvTick(ahora);
+  animVivas.forEach(s => { if(s.isConnected) animPintar(s, ahora); });
+  /* Con !animRaf: al pasar de ejercicio ya se había pedido el siguiente fotograma,
+     y pedir otro dejaba dos bucles a la vez, luego tres, luego cuatro… */
+  if(animVivas.length && !animQuieta() && !animRaf) animRaf = requestAnimationFrame(animTick);
 }
-function activarAnimaciones(){ if(!animRaf) animRaf = requestAnimationFrame(animTick); }
+function activarAnimaciones(){ animMirado = 0; if(!animRaf) animRaf = requestAnimationFrame(animTick); }
 /* Al hacer scroll (también dentro de la sesión), abrir una ficha o volver a la
    app, se reanuda: el bucle se para solo cuando no hay ninguna a la vista. */
-document.addEventListener('scroll', activarAnimaciones, { passive:true, capture:true });
+document.addEventListener('scroll', () => { if(!animRaf) activarAnimaciones(); }, { passive:true, capture:true });
+/* Sin esto, el iPhone no enseña el efecto de «pulsado» de los botones. */
+document.addEventListener('touchstart', () => {}, { passive:true });
 document.addEventListener('toggle', activarAnimaciones, true);
 document.addEventListener('visibilitychange', activarAnimaciones);
 window.addEventListener('resize', activarAnimaciones);
