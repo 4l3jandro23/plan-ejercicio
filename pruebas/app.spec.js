@@ -1,0 +1,161 @@
+const fs = require('fs');
+const path = require('path');
+const { test, expect, RAIZ, MIERCOLES, vigilar, recorrerPestanas, instalada, GitHubFalso } = require('./ayudas');
+
+const PESTANAS = ['hoy', 'rutina', 'semana', 'guia'];
+const HOY = '2027-01-13', MES = '2027-01';
+
+const leer = (page, clave) => page.evaluate(k => JSON.parse(localStorage.getItem(k)), clave);
+const registro = page => leer(page, 'planEjercicioLog');
+const medidas = page => leer(page, 'planEjercicioMedidas');
+
+async function marcarHoy(page){
+  await page.locator('#tabnav button').nth(0).click();
+  await page.locator('#tab-hoy [onclick="marcar(\'reconocimiento\')"]').first().click();
+}
+async function apuntarCintura(page, cm){
+  await page.locator('#tabnav button').nth(2).click();
+  await page.locator('#med-cintura').evaluate(el => { for(let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
+  await page.locator('#med-cintura').fill(String(cm));
+  await page.locator('#med-cintura').blur();
+}
+
+test.beforeEach(async ({ context }) => { await context.clock.setFixedTime(MIERCOLES); });
+
+for(const [nombre, fecha] of [['un miércoles', MIERCOLES], ['un domingo', '2027-01-17T17:30:00+01:00'], ['un festivo', '2027-01-06T10:00:00+01:00']]){
+  test('abre sin errores ' + nombre, async ({ context, page, servidor }) => {
+    await context.clock.setFixedTime(fecha);
+    const fallos = vigilar(page);
+    await page.goto(servidor.url);
+    await recorrerPestanas(page, PESTANAS);
+    expect(fallos).toEqual([]);
+  });
+}
+
+test('funciona sin conexión', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await instalada(page);
+  await page.close();
+  await servidor.apagar();
+
+  const sinRed = await context.newPage();
+  const fallos = vigilar(sinRed);
+  await sinRed.goto(servidor.url);
+  await recorrerPestanas(sinRed, PESTANAS);
+  await marcarHoy(sinRed);
+  expect(await registro(sinRed)).toEqual({ [HOY]:'reconocimiento' });
+
+  const fotos = fs.readdirSync(path.join(RAIZ, 'fotos'));
+  const faltan = await sinRed.evaluate(async lista => {
+    const mal = [];
+    for(const f of lista) await fetch('./fotos/' + f).then(r => { if(!r.ok) mal.push(f); }, () => mal.push(f));
+    return mal;
+  }, fotos);
+  expect(faltan, 'Fotos que no se ven sin conexión').toEqual([]);
+  expect(fallos).toEqual([]);
+});
+
+test('no pierde lo apuntado al cerrar y abrir', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await marcarHoy(page);
+  await apuntarCintura(page, 100);
+  await page.close();
+
+  const otra = await context.newPage();
+  await otra.goto(servidor.url);
+  expect(await registro(otra)).toEqual({ [HOY]:'reconocimiento' });
+  expect((await medidas(otra))[MES].cintura).toBe(100);
+  await expect(otra.locator('#med-cintura')).toHaveValue('100');
+});
+
+test('recupera una sesión a medias', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await page.locator('[onclick="empezarSesion(\'minima\')"]:visible').first().click();
+  await page.locator('#sesBody [onclick="finCalentar()"]').click();
+  await page.locator('#sesBody [onclick="serieHecha()"]').click();
+  await page.close();
+
+  const otra = await context.newPage();
+  await otra.goto(servidor.url);
+  await expect(otra.locator('#sesBody')).toBeVisible();
+  expect((await leer(otra, 'planEjercicioSesionActiva')).hechasPor).toEqual([1, 0, 0]);
+});
+
+test('no pierde datos al llegar una versión nueva', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  await instalada(page);
+  await marcarHoy(page);
+  await page.close();
+
+  servidor.version = '-nueva';
+  const otra = await context.newPage();
+  await expect(async () => {
+    await otra.goto(servidor.url);
+    await expect.poll(() => otra.evaluate(async () => (await caches.keys()).join()), { timeout: 5000 }).toMatch(/^[^,]+-nueva$/);
+  }).toPass({ timeout: 40000 });
+  await otra.waitForLoadState();
+  expect(await registro(otra)).toEqual({ [HOY]:'reconocimiento' });
+});
+
+test('la copia se descarga y se restaura entera', async ({ browser, page, servidor }) => {
+  await page.goto(servidor.url);
+  await marcarHoy(page);
+  await apuntarCintura(page, 100);
+  /* Sin recargar, para que la app no intente usar este token inventado. */
+  await page.evaluate(() => localStorage.setItem('planEjercicioGhToken', 'token-inventado'));
+  const descarga = page.waitForEvent('download');
+  await page.evaluate(() => exportarDatos());
+  const archivo = await (await descarga).path();
+  expect(fs.readFileSync(archivo, 'utf8')).not.toContain('token-inventado');
+
+  const nuevo = await browser.newContext();
+  await nuevo.clock.setFixedTime(MIERCOLES);
+  const otra = await nuevo.newPage();
+  await otra.goto(servidor.url);
+  /* Restaurar suma: lo que ya hay en este dispositivo se queda. */
+  await otra.evaluate(() => marcarDia('2027-01-11', 'cinta'));
+  await otra.locator('#inpImport').setInputFiles({ name:'copia.json', mimeType:'application/json', buffer: fs.readFileSync(archivo) });
+  await expect.poll(() => registro(otra)).toEqual({ '2027-01-11':'cinta', [HOY]:'reconocimiento' });
+  expect((await medidas(otra))[MES].cintura).toBe(100);
+  await nuevo.close();
+});
+
+test('móvil y ordenador juntan sus datos sin perder nada', async ({ browser, servidor }) => {
+  const github = new GitHubFalso();
+  const abrir = async () => {
+    /* Sin service worker: así todas las llamadas a GitHub pasan por el de mentira. */
+    const c = await browser.newContext({ serviceWorkers:'block' });
+    await c.clock.setFixedTime(MIERCOLES);
+    await github.conectar(c);
+    const p = await c.newPage();
+    await p.goto(servidor.url);
+    return p;
+  };
+  const conectar = async p => {
+    await p.evaluate(() => { renderSyncEstado(); document.getElementById('inpToken').value = 'token-inventado'; return conectarSync(); });
+    expect(await p.evaluate(() => localStorage.getItem('planEjercicioSyncError'))).toBe('');
+  };
+  const movil = await abrir(), pc = await abrir();
+  await marcarHoy(movil);
+  await apuntarCintura(pc, 100);
+
+  await conectar(movil);
+  await conectar(pc);
+  await movil.evaluate(() => sincronizarAhora());
+  for(const p of [movil, pc]){
+    expect(await registro(p)).toEqual({ [HOY]:'reconocimiento' });
+    expect((await medidas(p))[MES].cintura).toBe(100);
+  }
+
+  /* Borrar en uno también cuenta: no reaparece al abrir el otro. */
+  await movil.context().clock.setFixedTime('2027-01-13T18:05:00+01:00');
+  await movil.evaluate(() => { desmarcar(); return sincronizarAhora(); });
+  await pc.evaluate(() => sincronizarAhora());
+  await movil.evaluate(() => sincronizarAhora());
+  for(const p of [movil, pc]){
+    expect(await registro(p)).toEqual({});
+    expect((await medidas(p))[MES].cintura).toBe(100);
+  }
+  await movil.context().close();
+  await pc.context().close();
+});

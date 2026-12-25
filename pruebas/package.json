@@ -1,0 +1,7 @@
+{
+  "name": "pruebas-plan-ejercicio",
+  "private": true,
+  "description": "Pruebas automáticas de la app. No forman parte de la app: el móvil no las descarga.",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}
