@@ -1,6 +1,6 @@
 /* Al cambiar el contenido de la app, sube este número:
    es lo que hace saltar el aviso de "hay una versión nueva". */
-const CACHE_VERSION = 'plan-ejercicio-v89';
+const CACHE_VERSION = 'plan-ejercicio-v90';
 
 const APP_SHELL = [
   './',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './fonts/instrument-serif.woff2',
   './fonts/fraunces-600.woff2',
   './rescate.js',
+  './movimiento.js',
   './manifest.json',
   './fonts/jetbrains-mono-400.woff',
   './fonts/jetbrains-mono-700.woff',
