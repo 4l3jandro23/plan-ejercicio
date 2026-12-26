@@ -99,6 +99,18 @@ test('al acabar, una frase con lo que ha ido a más', async ({ page, servidor })
   expect(await frase(null, { ej: [], cinta: 20 })).toBe('Hoy has andado 20 minutos en cuesta.');
 });
 
+test('esconde lo que casi no se usa y con «Todo» vuelve', async ({ page, servidor }) => {
+  await page.goto(servidor.url);
+  await page.locator('#tabnav button').nth(3).click();
+  const escondidos = page.locator('.tabpanel.active .poco-uso');
+  expect(await escondidos.count()).toBeGreaterThan(0);
+  for(const e of await escondidos.all()) await expect(e).toBeHidden();
+  await page.evaluate(() => setVerTodo(true));
+  await page.reload();
+  await page.locator('#tabnav button').nth(3).click();
+  await expect(escondidos.first()).toBeVisible();
+});
+
 test('no pierde datos al llegar una versión nueva', async ({ context, page, servidor }) => {
   await page.goto(servidor.url);
   await instalada(page);
