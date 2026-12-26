@@ -93,8 +93,12 @@ test('no pierde datos al llegar una versión nueva', async ({ context, page, ser
     await otra.goto(servidor.url);
     await expect.poll(() => otra.evaluate(async () => (await caches.keys()).join()), { timeout: 5000 }).toMatch(/^[^,]+-nueva$/);
   }).toPass({ timeout: 40000 });
-  await otra.waitForLoadState();
-  expect(await registro(otra)).toEqual({ [HOY]:'reconocimiento' });
+  /* Al ponerse la versión nueva la app se recarga sola, y puede pillar a la lectura
+     a medias: se abre otra vez y se mira con la nueva ya puesta. */
+  await expect(async () => {
+    await otra.goto(servidor.url);
+    expect(await registro(otra)).toEqual({ [HOY]:'reconocimiento' });
+  }).toPass({ timeout: 15000 });
 });
 
 test('la copia se descarga y se restaura entera', async ({ browser, page, servidor }) => {
