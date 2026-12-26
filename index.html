@@ -1805,6 +1805,7 @@
 </nav>
 
 <script src="rescate.js"></script>
+<script src="movimiento.js"></script>
 <script>
 /* ==========================================================================
    Plan de Ejercicio — Alejandro
@@ -2743,7 +2744,7 @@ function mueve(el, pasos, ms, curva){
    abierto) y «saliendo» solo la deja a la vista, sin poder tocarla, mientras se va. */
 function abreCapa(id){
   const el = document.getElementById(id);
-  clearTimeout(el._sale); el.classList.remove('saliendo'); el.classList.add('show');
+  clearTimeout(el._sale); el.classList.remove('saliendo', 'con-vuelo', 'crece'); hojaEnSuSitio(el); el.classList.add('show');
 }
 function cierraCapa(id){
   const el = document.getElementById(id);
@@ -2786,9 +2787,11 @@ function pintarSheet(estado){
 function abrirSheet(icono, tipo, cuerpo, apilar){
   if(apilar && sheetActual) sheetPila.push(sheetActual);
   else if(!apilar) sheetPila = [];
+  const encima = apilar && sheetAbierta();
   sheetActual = { icono:icono, tipo:tipo, cuerpo:cuerpo };
   pintarSheet(sheetActual);
-  abreCapa('sheetBack');
+  if(encima) mueve(document.getElementById('sheetScroll'), [{ transform:'translateX(26px)', opacity:0 }, { transform:'none', opacity:1 }], 260);
+  if(!sheetAbierta()) abreCapa('sheetBack');
   document.body.classList.add('sesion-abierta');
 }
 function volverSheet(){
@@ -2796,10 +2799,12 @@ function volverSheet(){
   if(!anterior) return cerrarSheet();
   sheetActual = anterior;
   pintarSheet(anterior);
+  mueve(document.getElementById('sheetScroll'), [{ transform:'translateX(-26px)', opacity:0 }, { transform:'none', opacity:1 }], 260);
 }
 function cerrarSheet(){
   sheetPila = [];
   sheetActual = null;
+  fotoDeVuelta();
   cierraCapa('sheetBack');
   if(!S.activa && !RESP.activa) document.body.classList.remove('sesion-abierta');
 }
@@ -3788,7 +3793,18 @@ function marcar(tipo, silencioso){
   if(!silencioso){
     toast(etiqueta(tipo).txt);
     window.scrollTo({top:0, behavior:scrollBehavior()});
+    diaMarcado(120);
   }
+}
+/* El día de hoy se llena de color. Un descanso también tiene su gesto: vale igual. */
+function diaMarcado(espera){
+  if(SIN_MOV.matches) return;
+  setTimeout(() => {
+    const d = document.querySelector('#hoyHero .sem-d.hoy');
+    if(!d) return;
+    if(d.classList.contains('hecho')){ d.classList.add('recien'); chispas(d, 10, 44); }
+    mueve(d, [{ transform:'scale(.88)' }, { transform:'scale(1.08)', offset:.55 }, { transform:'none' }], 420, 'ease-out');
+  }, espera);
 }
 function desmarcar(){
   const log = getLog();
@@ -4197,12 +4213,15 @@ function seguirConCinta(){
 }
 
 function abrirSesion(){
-  document.getElementById('escapeCard').classList.remove('show');
+  const boton = recienTocado('.btn-main, .btn-second');
   abreCapa('sesion');
   document.body.classList.add('sesion-abierta');
   prepararSonido();
   pantallaEncendida(true);
   pintarSesion();
+  /* Antes de plegar «Se me tuerce»: el botón tocado puede estar dentro. */
+  creceDesde(document.getElementById('sesion'), boton);
+  document.getElementById('escapeCard').classList.remove('show');
 }
 
 /* Lo que haya hecho queda apuntado aunque sean dos series sueltas o media
@@ -4242,13 +4261,23 @@ let pasoSesion = '';
 function fundirPasoSesion(){
   const paso = [S.tipo, S.iEj, S.serie, S.descansando, S.aguantando, S.preparando, S.calentando, S.viendoLista, S.terminada, S.tanda].join('|');
   if(paso === pasoSesion) return;
+  const antes = pasoSesion.split('|');
   pasoSesion = paso;
-  mueve(document.getElementById('sesBody'), [{ opacity:.25 }, { opacity:1 }], 200, 'ease-out');
+  const body = document.getElementById('sesBody');
+  /* Otro ejercicio entra desde el lado; dentro del mismo, solo un fundido. */
+  if(antes[0] === 'fuerza' && antes[1] !== String(S.iEj) && !S.descansando)
+    mueve(body, [{ opacity:0, transform:'translateX(' + (S.iEj > +antes[1] ? 26 : -26) + 'px)' }, { opacity:1, transform:'none' }], 280);
+  else mueve(body, [{ opacity:.25 }, { opacity:1 }], 200, 'ease-out');
+  if(SIN_MOV.matches) return;
+  const desc = body.querySelector('.ses-descanso.tras-serie');
+  if(desc && antes[3] === 'false') desc.classList.add('entra');
+  mueve(body.querySelector('.ses-serie.actual'), [{ transform:'scale(.9)' }, { transform:'scale(1.05)', offset:.6 }, { transform:'none' }], 320, 'ease-out');
   const fin = document.querySelector('#sesBody .ses-fin');
-  if(!fin || SIN_MOV.matches) return;
+  if(!fin) return;
   /* Solo al llegar: si luego apuntas algo y se repinta, no se repite. */
   fin.classList.add('entra');
   fin.querySelectorAll('.ses-resumen b').forEach(contarHasta);
+  setTimeout(() => chispas(fin.querySelector('.emo'), 14, 78), 380);
 }
 
 /* El número sube desde cero hasta el suyo. */
@@ -4443,7 +4472,7 @@ function pintarDescanso(ej, nSeries){
     ? (sigIdx !== -1 ? S.lista[sigIdx].nombre : 'terminar')
     : ej.nombre + ' · serie ' + (S.serie+1);
   body.innerHTML =
-    '<div class="ses-descanso">' + anilloHTML(descansoActual()) +
+    '<div class="ses-descanso tras-serie">' + anilloHTML(descansoActual()) +
       '<p>Descansa. Respira. No hay prisa.</p>' +
       '<div style="display:flex; gap:8px;">' +
         '<button class="btn-timer" onclick="masDescanso()">+15s</button>' +
@@ -4476,6 +4505,8 @@ function anilloHTML(valor){
     '<circle class="avance" id="ringAvance" cx="100" cy="100" r="88" ' +
       'transform="rotate(-90 100 100)" stroke-dasharray="552.9" stroke-dashoffset="0"></circle>' +
     '<text class="ring-txt" x="100" y="100" text-anchor="middle" dominant-baseline="central" id="ringTxt">' + valor + '</text>' +
+    /* El visto de «serie hecha», que sale un momento antes de la cuenta atrás. */
+    '<path class="ring-ok" pathLength="1" d="M70 102l21 21 40-44"></path>' +
   '</svg>';
 }
 
@@ -4666,7 +4697,7 @@ function cambiarReps(d){
   const n = Math.max(1, Math.min(50, repsActual(S.iEj) + d));
   S.repsSel[S.iEj] = n;
   const el = document.getElementById('repsNum');
-  if(el) el.textContent = n;
+  if(el){ el.textContent = n; rueda(el, d > 0); }
   guardarSesion();
 }
 /* Contar a la vez que empujas, con música, es de lo que más cuesta. La app
@@ -6456,6 +6487,8 @@ function actualizarRing(forzar){
   txt.textContent = quedan >= 60
     ? Math.floor(quedan/60) + ':' + String(quedan % 60).padStart(2,'0')
     : String(quedan);
+  /* Los tres últimos segundos laten una vez cada uno: se nota sin leer. */
+  if(quedan > 0 && quedan <= 3) mueve(txt, [{ transform:'scale(1.22)' }, { transform:'none' }], 420, 'ease-out');
   anillo.setAttribute('stroke-dashoffset', String(552.9 * (1 - Math.min(1, quedan / Math.max(1,total)))));
   const fase = document.getElementById('cintaFase');
   if(fase && enTanda) fase.innerHTML = faseCintaHTML(quedan);
@@ -6765,8 +6798,18 @@ function abrirFicha(id, gym){
     ocupadaHTML(e) +
     '<div class="ex-field"><div>Para qué sirve</div>' + esc(e.musculo) + '</div>' +
     (u ? '<div class="quiet">Última vez (' + u.f.slice(8) + '/' + u.f.slice(5, 7) + '): ' + esc(detalleSeries(u.x)) + '</div>' : '');
+  const foto = recienTocado('.maq-ficha, .ses-foto');
+  const origen = foto && (foto.matches('.con-foto') ? foto : foto.querySelector('.maq-img.con-foto'));
+  ultimoVuelo = null;
   abrirSheet('i-maquina', 'Máquina', cuerpo);
+  if(origen) document.getElementById('sheetBack').classList.add('con-vuelo');
   pintarFotos(document.getElementById('sheetScroll'));
+  if(origen) fotoURL(id, gym).then(u => {
+    const destino = document.querySelector('#sheetScroll .ficha-img');
+    if(!u || !destino || fichaAbierta !== id || !sheetAbierta()) return;
+    destino.classList.add('con-foto');   // ya con su tamaño final, para saber adónde vuela
+    fotoALaFicha(origen, destino);
+  });
   activarAnimaciones();
 }
 
@@ -6882,6 +6925,8 @@ function terminarSesion(){
   cerrarSesion();
   toast(etiqueta(tipo).txt);
   showTabByName('hoy');
+  window.scrollTo(0, 0);
+  diaMarcado(260);
 }
 
 /* ---------- Historial de pesos ----------
@@ -6922,7 +6967,7 @@ function cambiarPeso(id, delta){
   if(nuevo === 0) delete pesos[id]; else pesos[id] = nuevo;
   saveJSON(K.pesos, pesos);
   const inp = document.getElementById('inpPeso');
-  if(inp) inp.value = pesos[id] || '';
+  if(inp){ inp.value = pesos[id] || ''; rueda(inp, delta > 0); }
 }
 
 /* Pitido al acabar. En iPhone la vibración no existe desde la web, así que el
@@ -8042,9 +8087,7 @@ function setInicio(v){ setLS(K.inicio, v); renderAjustes(); }
 function setTema(v){
   setLS(K.theme, v);
   const cambia = () => { aplicarTema(); renderAjustes(); };
-  /* Fundido entre claro y oscuro, donde el navegador sepa hacerlo. */
-  if(!document.startViewTransition || SIN_MOV.matches) return cambia();
-  document.startViewTransition(cambia).ready.catch(() => {});
+  temaEnCirculo(cambia);
 }
 
 function aplicarTam(){
@@ -8723,7 +8766,7 @@ function showTab(name, btn){
   window.scrollTo({ top:0, behavior:'auto' });
   /* La pestaña entra desde el lado en el que está su botón. */
   const de = TABS.indexOf((document.querySelector('.tabpanel.active') || { id:'' }).id.slice(4)), a = TABS.indexOf(name);
-  document.documentElement.style.setProperty('--entra', de === a ? '0px' : a > de ? '18px' : '-18px');
+  const btnAntes = document.querySelector('#tabnav button.active');
   Array.prototype.forEach.call(document.querySelectorAll('.tabpanel'), p => p.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   Array.prototype.forEach.call(document.querySelectorAll('#tabnav button'), b => {
@@ -8734,6 +8777,18 @@ function showTab(name, btn){
   setLS(K.tab, name);
   rellenarMinutos();
   if(name === 'rutina') renderMisMaquinas();
+  if(de === a) return;
+  muevePastilla(btnAntes, btn);
+  entraPanel(document.getElementById('tab-' + name), a > de ? 22 : -22);
+  if(name === 'semana') entraSemana();
+}
+/* Tus números suben hasta su sitio y las semanas aparecen de izquierda a derecha. */
+function entraSemana(){
+  if(SIN_MOV.matches) return;
+  document.querySelectorAll('#statGrid b').forEach(contarHasta);
+  document.querySelectorAll('#weeksGrid .box').forEach((b, i) => b.animate(
+    [{ transform:'scale(.5)', opacity:0 }, { transform:'scale(1.06)', opacity:1, offset:.7 }, { transform:'none', opacity:1 }],
+    { duration:320, delay:140 + i * 40, easing:'ease-out', fill:'backwards' }));
 }
 /* Desde el rediseño de diciembre son 4 pestañas. "Volver" vive ahora dentro
    de Ayuda como una sección plegada: si algo pide 'volver', se abre esa. */
@@ -8822,6 +8877,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try{ tab = localStorage.getItem(K.tab) || 'hoy'; }catch(e){}
     if(TABS.indexOf(tab) !== -1 && tab !== 'hoy') showTabByName(tab);
   }
+  if(!S.activa && window.scrollY === 0) entraPanel(document.querySelector('.tabpanel.active'), 0);
 
   if(!navigator.onLine) showBanner('offlineBanner');
   sincronizar('abrir');

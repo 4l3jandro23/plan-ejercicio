@@ -716,12 +716,9 @@ body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
    movimiento» lo apaga todo (regla general de index.html y SIN_MOV en el código). */
 @keyframes fondo-entra{ from{ background-color:transparent; } }
 @keyframes fondo-sale{ to{ background-color:transparent; } }
-@keyframes entra-lado{ from{ opacity:0; transform:translateX(var(--entra, 0px)); } }
 @keyframes sube-hoja{ from{ transform:translateY(100%); } }
 @keyframes baja-hoja{ to{ transform:translateY(100%); } }
 @keyframes se-va{ to{ opacity:0; } }
-@keyframes pastilla{ from{ transform:scaleX(.55); opacity:.3; } }
-.tabpanel.active{ animation:entra-lado .28s var(--ease-drawer); }
 main{ overflow-x:clip; }
 .sheet-back.show{ animation:fondo-entra .24s ease-out; }
 .sheet{ animation:sube-hoja .4s var(--ease-drawer); }
@@ -730,7 +727,6 @@ main{ overflow-x:clip; }
 .sesion.show, .estira.show{ animation:sube-hoja .4s var(--ease-drawer); }
 .sesion.saliendo, .estira.saliendo{ display:flex; pointer-events:none; animation:baja-hoja .23s cubic-bezier(.4,0,1,1) forwards; }
 .respira.saliendo{ display:flex; pointer-events:none; animation:se-va .23s ease-in forwards; }
-.bottomnav button.active .ic{ animation:pastilla .28s var(--ease-drawer); }
 .bottomnav button, .bottomnav .ic-v{ transition:color .18s ease; }
 @media (min-width:640px){
   @keyframes sube-hoja{ from{ transform:translateY(24px); opacity:0; } }
@@ -773,3 +769,33 @@ main{ overflow-x:clip; }
    movimiento se pinta en su propia capa, sin arrastrar la tarjeta entera. */
 button, a, summary, label, [onclick]{ touch-action:manipulation; }
 svg.anim{ will-change:transform; }
+
+/* ===== Movimiento, tercera vuelta (26 dic. 2026) =====
+   Lo que hace movimiento.js. Mismo bloque en las dos apps. */
+.tabpanel.active{ animation:none; }
+.bottomnav button .ic{ position:relative; }
+.bottomnav button.active .ic{ background:none; animation:none; }
+.bottomnav button.active .ic::before{ content:""; position:absolute; inset:0; z-index:-1; border-radius:15px; background:var(--accent-soft); }
+.foto-vuela{ position:fixed !important; z-index:95; margin:0 !important; max-width:none !important; max-height:none !important; aspect-ratio:auto !important; object-fit:cover; overflow:hidden; pointer-events:none; }
+.con-vuelo.show .sheet, .con-vuelo.show .ficha{ animation:hoja-aparece .26s ease-out; }
+@keyframes hoja-aparece{ from{ opacity:0; } }
+.crece.show{ animation:none; }
+.chispas{ position:fixed; z-index:96; width:0; height:0; pointer-events:none; }
+.chispas i{ position:absolute; width:7px; height:7px; margin:-3.5px; border-radius:50%; background:var(--accent); }
+.chispas i:nth-child(3n){ background:color-mix(in srgb, var(--accent) 45%, var(--card)); }
+.tema-circulo::view-transition-old(root), .tema-circulo::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
+@media (max-width:639px){
+  .sheet-top, .ficha-top{ position:relative; touch-action:none; }
+  .sheet-top::before, .ficha-top::before{ content:""; position:absolute; top:6px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:99px; background:var(--control); }
+}
+/* Solo en Ejercicio: la serie hecha, los últimos segundos y el día marcado */
+.ring-txt{ transform-box:fill-box; transform-origin:center; }
+.ring .ring-ok{ fill:none; stroke:var(--accent); stroke-width:11; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; opacity:0; }
+.ses-descanso.entra .ring{ animation:brota-suave .42s ease-out both; }
+.ses-descanso.entra .ring-ok{ animation:visto .95s ease-out both; }
+.ses-descanso.entra .ring-txt{ animation:hoja-aparece .25s .8s ease-out both; }
+@keyframes brota-suave{ from{ transform:scale(.86); } 60%{ transform:scale(1.03); } }
+@keyframes visto{ 0%{ stroke-dashoffset:1; opacity:1; } 38%, 78%{ stroke-dashoffset:0; opacity:1; } 100%{ stroke-dashoffset:0; opacity:0; } }
+.sem-d.recien{ position:relative; isolation:isolate; background:var(--accent-soft) !important; }
+.sem-d.recien::before{ content:""; position:absolute; inset:0; z-index:-1; border-radius:14px; background:var(--accent); animation:llena .5s ease-out both; }
+@keyframes llena{ from{ clip-path:circle(0% at 50% 60%); } to{ clip-path:circle(100% at 50% 60%); } }
