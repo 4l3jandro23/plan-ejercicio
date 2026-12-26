@@ -81,6 +81,24 @@ test('recupera una sesión a medias', async ({ context, page, servidor }) => {
   expect((await leer(otra, 'planEjercicioSesionActiva')).hechasPor).toEqual([1, 0, 0]);
 });
 
+test('al acabar, una frase con lo que ha ido a más', async ({ page, servidor }) => {
+  await page.goto(servidor.url);
+  const frase = (antes, hoy) => page.evaluate(([a, h]) => {
+    localStorage.setItem('planEjercicioEntrenos', JSON.stringify({ '2027-01-11': a }));
+    return fraseEntreno(h, '2027-01-13');
+  }, [antes, hoy]);
+  const ej = (id, kg, r) => ({ id, s: 3, kg, r });
+  const base = { ej: [ej('prensa', 40, [12, 12, 12]), ej('remo', 10, [10, 10, 10])] };
+  expect(await frase(base, { ej: [ej('prensa', 45, [10, 10, 10])] })).toBe('Hoy has subido en prensa: de 40 a 45 kg.');
+  expect(await frase(base, { ej: [ej('prensa', 45, [10, 10, 10]), ej('remo', 12.5, [10, 10, 10])] })).toBe('Hoy has subido en prensa y remo.');
+  expect(await frase(base, { ej: [ej('prensa', 40, [13, 12, 12])] })).toBe('Hoy te han salido más repeticiones en prensa.');
+  expect(await frase(base, base)).toBe('Hoy has mantenido todos tus pesos: así se conserva el músculo.');
+  /* Un día flojo no se menciona como tal. */
+  expect(await frase(base, { ej: [ej('prensa', 30, [8, 8, 8])] })).toBe('Hoy has hecho un ejercicio, y cuenta.');
+  expect(await frase({ cinta: 30, inc: 6, vel: 5 }, { ej: [], cinta: 30, inc: 9, vel: 5.5 })).toBe('Hoy has andado con más cuesta: al 9 %.');
+  expect(await frase(null, { ej: [], cinta: 20 })).toBe('Hoy has andado 20 minutos en cuesta.');
+});
+
 test('no pierde datos al llegar una versión nueva', async ({ context, page, servidor }) => {
   await page.goto(servidor.url);
   await instalada(page);

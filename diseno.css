@@ -397,6 +397,7 @@ html.contraste .card, html.contraste details{ border:2px solid var(--ink); }
 .ses-resumen div, .entrenos-total div, .fase{ border-radius:var(--r-md); background:var(--card); border:none; box-shadow:none; }
 .ses-resumen b, .entrenos-total b{ font-family:var(--font-body); font-weight:400; letter-spacing:-.02em; color:var(--ink); }
 .ses-fin h3{ font-family:var(--font-serif); font-weight:400; font-size:2rem; }
+.ses-fin p.ses-frase{ color:var(--ink); font-size:var(--t-lg); font-weight:600; line-height:1.35; margin:0 auto 10px; max-width:26ch; text-wrap:balance; }
 .ses-fin .emo{ border-radius:50%; background:var(--accent) !important; color:var(--on-accent); box-shadow:none; }
 .cinta-num b{ font-family:var(--font-body); font-weight:400; letter-spacing:-.03em; color:var(--ink); font-size:2.25rem; }
 .opts button{ border:none; background:var(--active); border-radius:var(--r-sm); }

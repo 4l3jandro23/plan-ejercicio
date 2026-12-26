@@ -3332,7 +3332,7 @@ function renderHoy(){
      nada · Día libre" encima de "Sesión de fuerza hecha". */
   if(yaEntreno){
     titulo = 'Hoy ya has entrenado';
-    sub = resumenEntrenoTxt(getEntrenos()[key]) || 'Lo de hoy ya está guardado. Descansar ahora también es parte del plan.';
+    sub = [fraseEntreno(getEntrenos()[key], key), resumenEntrenoTxt(getEntrenos()[key])].filter(Boolean).join(' ') || 'Lo de hoy ya está guardado. Descansar ahora también es parte del plan.';
   }
 
   document.getElementById('hoyHero').innerHTML =
@@ -4322,6 +4322,7 @@ function pintarSesionDentro(){
                 : S.modo === 'viaje'   ? 'Sesión de viaje hecha'
                 : S.modo === 'casa'    ? 'Sesión en casa hecha'
                 : 'Sesión mínima hecha') + '</h3>' +
+        fraseFinHTML(tipoDeModo()) +
         '<p>' + (S.modo === 'express'
           ? 'Unos minutos en un día malo valen mucho. Cuenta igual que cualquier otra.'
           : T('Ya está. No hay nada más que rellenar ni que apuntar en ningún sitio.', 'Guardado.')) + '</p>' +
@@ -4527,6 +4528,7 @@ function pintarCintaDentro(){
     body.innerHTML = S.cintaExtra
       ? '<div class="ses-fin">' +
           '<span class="emo">' + ic('i-check','ic-lg') + '</span><h3>Fuerza + cinta hechas</h3>' +
+          fraseFinHTML('fuerza') +
           '<p>La rutina y ' + minCinta() + ' minutos de cuesta encima. Un entreno redondo.</p>' +
           resumenFinHTML() +
           notaSesionHTML() +
@@ -4535,6 +4537,7 @@ function pintarCintaDentro(){
         '</div>'
       : '<div class="ses-fin">' +
           '<span class="emo">' + ic('i-check','ic-lg') + '</span><h3>' + minCinta() + (minCinta() === 1 ? ' minuto' : ' minutos') + ' de cinta</h3>' +
+          fraseFinHTML('cinta') +
           '<p>Andar en cuesta es de lo mejor que hay para el corazón. Hecho.</p>' +
           notaSesionHTML() +
           '<button class="btn-main" onclick="terminarCinta()">Guardar y salir</button>' +
@@ -5088,9 +5091,10 @@ function posponerAvisoCopia(){
    Se ha añadido mucho en poco tiempo y casi nada se ve si no se busca. Una
    tarjeta, una sola vez por tanda de novedades, que dice qué es y dónde está.
    Quien abre la app por primera vez no la ve: para él todo es nuevo. */
-function novedadesId(){ return '2026-12-24'; }
+function novedadesId(){ return '2026-12-26'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-26', t:'<b>Una frase al acabar:</b> lo mejor de la sesión en una línea, tipo «Hoy has subido en prensa». Sale sola.' },
     { id:'2026-12-24', t:'<b>Muñecos nuevos</b> en cada ejercicio: se ve en color el músculo que trabaja, las placas suben y bajan, y el texto marca cuándo empujar y cuándo volver.' },
     { id:'2026-12-23b', t:'<b>Semanas con fiesta:</b> si un día de fuerza cae en Navidad, Año Nuevo o Reyes, te propone otro hueco. Solo si quieres.' },
     { id:'2026-12-23b', t:'<b>Tu mejor hora de hoy:</b> la gente que suele haber en Les Corts hora a hora, y cuál te va mejor.' },
@@ -5820,6 +5824,68 @@ function pesoAnterior(id){
   const hoy = diaSesion();
   for(let i = lista.length - 1; i >= 0; i--) if(lista[i].f < hoy) return lista[i].kg;
   return 0;
+}
+/* ---------- Una frase al acabar ----------
+   Lo más bonito de la sesión, en una línea. Compara cada ejercicio con su vez
+   anterior y solo cuenta lo que ha ido a más; si no hay nada que haya subido,
+   dice lo que se ha hecho. Nunca menciona lo que ha bajado ni lo que falta. */
+const FRASE_EJ = { prensa:'prensa', jalon:'jalón', pecho:'pecho', remo:'remo', hombros:'hombros', plancha:'plancha', 'plancha-casa':'plancha' };
+function enFrase(id){ return FRASE_EJ[id] || nombreEj(id).charAt(0).toLowerCase() + nombreEj(id).slice(1); }
+function listaTxt(l){ return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]; }
+function fraseEntreno(e, dia){
+  if(!e) return '';
+  const lista = Array.isArray(e.ej) ? e.ej : [];
+  const todos = getEntrenos();
+  const antes = Object.keys(todos).filter(f => f < dia && todos[f]).sort().reverse();
+  const previo = id => {
+    for(const f of antes){
+      const x = (Array.isArray(todos[f].ej) ? todos[f].ej : []).find(y => y.id === id);
+      if(x) return x;
+    }
+    return null;
+  };
+  const coma = n => String(n).replace('.', ',');
+  const suma = a => (Array.isArray(a) ? a : []).reduce((t, n) => t + n, 0);
+  const mejor = a => Array.isArray(a) && a.length ? Math.max.apply(null, a) : 0;
+  const subidas = [], reps = [], aguante = [], vistos = {};
+  let iguales = 0, conPeso = 0;
+  lista.forEach(x => {
+    if(vistos[x.id]) return;
+    vistos[x.id] = true;
+    const p = previo(x.id);
+    if(x.kg > 0) conPeso++;
+    if(!p) return;
+    if(x.kg > 0 && p.kg > 0 && x.kg > p.kg) subidas.push({ id: x.id, de: p.kg, a: x.kg });
+    else if(mejor(x.seg) > mejor(p.seg) && mejor(p.seg)) aguante.push({ id: x.id, seg: mejor(x.seg) });
+    else if((x.kg || 0) === (p.kg || 0)){
+      if(x.kg > 0) iguales++;
+      /* Mismas series, para no llamar mejora a haber hecho una serie más. */
+      if(x.s === p.s && suma(p.r) && suma(x.r) > suma(p.r) && x.r.length === p.r.length) reps.push(x.id);
+    }
+  });
+  if(subidas.length === 1) return 'Hoy has subido en ' + enFrase(subidas[0].id) + ': de ' + coma(subidas[0].de) + ' a ' + coma(subidas[0].a) + ' kg.';
+  if(subidas.length > 3) return 'Hoy has subido peso en ' + subidas.length + ' ejercicios.';
+  if(subidas.length) return 'Hoy has subido en ' + listaTxt(subidas.map(x => enFrase(x.id))) + '.';
+  if(reps.length > 3) return 'Hoy te han salido más repeticiones en ' + reps.length + ' ejercicios.';
+  if(reps.length) return 'Hoy te han salido más repeticiones en ' + listaTxt(reps.map(enFrase)) + '.';
+  if(aguante.length) return 'Hoy has aguantado más en la plancha: ' + aguante[0].seg + ' segundos.';
+  const cintaAntes = antes.map(f => todos[f]).find(x => x.cinta);
+  if(e.cinta && cintaAntes){
+    if(e.inc > cintaAntes.inc && !(e.vel < cintaAntes.vel)) return 'Hoy has andado con más cuesta: al ' + coma(e.inc) + ' %.';
+    if(e.vel > cintaAntes.vel && !(e.inc < cintaAntes.inc)) return 'Hoy has andado más rápido: a ' + coma(e.vel) + ' km/h.';
+    if(e.cinta > cintaAntes.cinta) return 'Hoy has hecho más cinta que la última vez: ' + e.cinta + ' minutos.';
+  }
+  if(lista.length && !antes.some(f => Array.isArray(todos[f].ej) && todos[f].ej.length)) return 'Primera sesión apuntada: ya tienes de dónde partir.';
+  if(conPeso > 1 && iguales === conPeso) return 'Hoy has mantenido todos tus pesos: así se conserva el músculo.';
+  if(lista.length){
+    const n = Object.keys(vistos).length;
+    return 'Hoy has hecho ' + (n === 1 ? 'un ejercicio' : n + ' ejercicios') + (e.cinta ? ' y ' + e.cinta + ' minutos de cinta.' : n === 1 ? ', y cuenta.' : '. Suma igual que cualquier otra sesión.');
+  }
+  return e.cinta ? 'Hoy has andado ' + e.cinta + (e.cinta === 1 ? ' minuto' : ' minutos') + ' en cuesta.' : '';
+}
+function fraseFinHTML(tipo){
+  const f = fraseEntreno(fotoEntreno(tipo), diaSesion());
+  return f ? '<p class="ses-frase">' + esc(f) + '</p>' : '';
 }
 function resumenFinHTML(){
   const series = seriesSesion();
@@ -6914,7 +6980,8 @@ function subidasDeHoy(){
 }
 function subidasHoyHTML(){
   const s = subidasDeHoy();
-  if(!s.length) return '';
+  /* Una sola subida ya la cuenta, con sus kilos, la frase de arriba. */
+  if(!s.length || (s.length === 1 && /^Hoy has subido en /.test(fraseEntreno(getEntrenos()[hoyKey()], hoyKey())))) return '';
   return '<div class="hoy-subidas"><b>Hoy has subido peso</b>' + s.map(x => '<span>' + esc(x.nombre) + ': ' + x.antes + ' → <b>' + x.ahora + ' kg</b></span>').join('') + '</div>';
 }
 function terminarSesion(){
