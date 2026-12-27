@@ -1144,6 +1144,10 @@
     :root{ --t-2xl:2.3rem; }
     .weeks{gap:6px;}
   }
+  /* ===== Lo que casi no se usa =====
+     Escondido, no borrado: los datos siguen ahí y con Ajustes › Qué se ve ›
+     «Todo» vuelve a su sitio. Se marca con la clase poco-uso. */
+  html:not(.ver-todo) .poco-uso{display:none !important;}
 </style>
 <link rel="stylesheet" href="diseno.css">
 </head>
@@ -1267,6 +1271,15 @@
     </div>
 
     <div class="settings-row">
+      <div class="lbl">Qué se ve</div>
+      <div class="style-options" id="verOpts">
+        <button class="style-opt" data-ver="esencial" onclick="setVerTodo(false)">Lo esencial</button>
+        <button class="style-opt" data-ver="todo" onclick="setVerTodo(true)">Todo</button>
+      </div>
+      <div class="settings-hint">Con «Lo esencial» se esconde lo que casi no se usa. No se borra nada: con «Todo» vuelve a su sitio.</div>
+    </div>
+
+    <div class="settings-row">
       <div class="lbl">Dónde entreno</div>
       <div class="style-options" id="lugarOpts">
         <button class="style-opt" data-lugar="gym" onclick="setLugar('gym')"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg>Gimnasio</button>
@@ -1286,7 +1299,7 @@
       <div class="settings-hint"><b>Auto:</b> 90 segundos en prensa, jalón, pecho y remo, que son los que mueven más peso, y 60 en el resto. Descansar más en los grandes ayuda a sacar más repeticiones; en los pequeños no hace falta, y la sesión se acorta.</div>
     </div>
 
-    <div class="settings-row">
+    <div class="settings-row poco-uso">
       <div class="lbl">Color</div>
       <div class="swatches" id="colorSwatches">
         <div class="swatch" data-color=""         style="background:#1d3fd6" onclick="setColor('')"></div>
@@ -1334,7 +1347,7 @@
       <div class="settings-hint">Para leer los pasos de un vistazo en medio de la sesión.</div>
     </div>
 
-    <div class="settings-row">
+    <div class="settings-row poco-uso">
       <div class="lbl">Contraste</div>
       <div class="style-options" id="contrasteOpts">
         <button class="style-opt" data-contraste="no" onclick="setContraste('no')">Normal</button>
@@ -1342,7 +1355,7 @@
       </div>
     </div>
 
-    <div class="settings-row">
+    <div class="settings-row poco-uso">
       <div class="lbl">Cómo te habla la app</div>
       <div class="style-options" id="tonoOpts">
         <button class="style-opt" data-tono="normal" onclick="setTono('normal')">Normal</button>
@@ -1361,7 +1374,7 @@
       <div class="settings-hint">Por hora: claro de 7:00 a 20:00, oscuro el resto. Útil si entrenas de noche.</div>
     </div>
 
-    <div class="settings-row">
+    <div class="settings-row poco-uso">
       <div class="lbl">Al abrir la app</div>
       <div class="style-options" id="inicioOpts">
         <button class="style-opt" data-inicio="ultima" onclick="setInicio('ultima')">Donde lo dejé</button>
@@ -1375,7 +1388,7 @@
       <div class="sync-estado" id="syncEstado"></div>
     </div>
 
-    <div class="settings-row">
+    <div class="settings-row poco-uso">
       <div class="lbl">Traer tu historial de Hevy</div>
       <div class="settings-hint">En Hevy, en Ajustes, busca «Exportar datos» y exporta los entrenos: te da un archivo <b>.csv</b>. Elígelo aquí. Se traen las fechas, los pesos y las repeticiones de las máquinas que están en tu rutina, y lo que ya tengas apuntado en esta app no se toca.</div>
       <button class="settings-danger" onclick="document.getElementById('inpHevy').click()">Elegir el archivo de Hevy</button>
@@ -1385,7 +1398,7 @@
 
     <button class="settings-close" onclick="closeSettings()">Listo</button>
     <button class="settings-danger" onclick="exportarDatos()"><svg class="ic-v" aria-hidden="true"><use href="#i-descarga"/></svg> Descargar una copia de mis datos</button>
-    <button class="settings-danger" onclick="exportarCSV()"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg> Mis entrenos en Excel (CSV)</button>
+    <button class="settings-danger poco-uso" onclick="exportarCSV()"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg> Mis entrenos en Excel (CSV)</button>
     <button class="settings-danger" onclick="document.getElementById('inpImport').click()">Restaurar desde una copia</button>
     <input type="file" id="inpImport" accept="application/json,.json" style="display:none" onchange="importarDatos(this)">
     <div class="settings-hint" id="copiaEstado" style="text-align:center;"></div>
@@ -1413,7 +1426,7 @@
       <button class="btn-second" onclick="empezarSesion('minima')"><svg class="ic-v" aria-hidden="true"><use href="#i-pesa"/></svg>Voy, pero solo los 3 primeros (unos <span data-minplan="minima">25</span> min)</button>
       <button class="btn-second" onclick="empezarSesion('express')"><svg class="ic-v" aria-hidden="true"><use href="#i-rayo"/></svg>Lo mínimo de lo mínimo (unos <span data-minplan="express">5</span> min)</button>
       <button class="btn-second" onclick="registrarCaminata(10)"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg>Me da para caminar 10 minutos</button>
-      <button class="btn-second" onclick="marcar('activo')"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg>Me he movido, pero no fue entreno</button>
+      <button class="btn-second poco-uso" onclick="marcar('activo')"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg>Me he movido, pero no fue entreno</button>
       <button class="btn-second" onclick="marcar('descanso')"><svg class="ic-v" aria-hidden="true"><use href="#i-sofa"/></svg>Hoy descanso. Punto.</button>
       <button class="btn-second" onclick="abrirRespira()"><svg class="ic-v" aria-hidden="true"><use href="#i-respirar"/></svg>Antes de nada, un minuto de respiración</button>
     </div>
@@ -1430,7 +1443,7 @@
     <div id="hoyAvisos"></div>
     <div id="hoyManana"></div>
     <div id="hoyPesos"></div>
-    <div class="horario" id="horarioBox"></div>
+    <div class="horario poco-uso" id="horarioBox"></div>
   </details>
 </div>
 <!-- ==================== RUTINA ==================== -->
@@ -1480,7 +1493,7 @@
 
   <div id="vistaGym">
   <div id="misMaquinasBox"></div>
-    <details class="ayuda-sec rutina-mas"><summary>Cómo funciona tu rutina</summary><div class="ayuda-cuerpo">
+    <details class="ayuda-sec rutina-mas poco-uso"><summary>Cómo funciona tu rutina</summary><div class="ayuda-cuerpo">
     <div id="fasesBox"></div>
     <div class="quiet">
       Las cuatro máquinas son de <b>placas con pin</b>, las del circuito de máquinas. Si no tienes claro cuáles son, están explicadas en la pestaña <b>Ayuda</b>.
@@ -1668,7 +1681,7 @@
     <b>El primer día puede ser solo ir a mirar.</b><br>
     En serio. Entras, das una vuelta, localizas las 6 máquinas, te sientas en cada una y haces el movimiento con el peso más bajo. Diez minutos y a casa. En esta app <b>eso cuenta como sesión</b>, y no es un premio de consolación: es la forma más rápida de que la segunda vez ya no te dé nada de corte. También es una buena manera de volver tras una pausa.
   </div></div></details>
-  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Qué máquinas son las tuyas</summary><div class="ayuda-cuerpo">
+  <details class="ayuda-sec poco-uso"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-maquina"/></svg></span>Qué máquinas son las tuyas</summary><div class="ayuda-cuerpo">
   <p class="lead">En un gimnasio puede haber dos tipos de máquina que se parecen y no son lo mismo. Saber distinguirlas te ahorra el mal rato de sentarte en la que no toca.</p>
 
   <div class="ex-check" style="margin-bottom:14px;">
@@ -1688,13 +1701,13 @@
   <div class="tip">
     <b>Truco para el primer día:</b> las máquinas de placas tienen todas el mismo mecanismo. Cuando entiendas cómo se saca y se mete el pin en una, ya sabes usarlas todas. Es literalmente el único gesto técnico que necesitas aprender para hacer la rutina entera.
   </div></div></details>
-  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg></span>Andar cuenta como entrenar</summary><div class="ayuda-cuerpo">
+  <details class="ayuda-sec poco-uso"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-andar"/></svg></span>Andar cuenta como entrenar</summary><div class="ayuda-cuerpo">
   <p class="lead">Andar no es el plan B: es fácil de mantener durante años y de lo más útil que hay para el corazón.</p>
   <div id="andarBox"></div>
   <div class="quiet">
     Andar no sustituye a la fuerza — la fuerza hace cosas que caminar no hace — pero un mes andando cuatro días a la semana vale infinitamente más que un mes de gimnasio perfecto que no existe.
   </div></div></details>
-  <details class="ayuda-sec"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-info"/></svg></span>Cosas que igual no sabías</summary><div class="ayuda-cuerpo">
+  <details class="ayuda-sec poco-uso"><summary><span class="h2-badge"><svg class="ic-v" aria-hidden="true"><use href="#i-info"/></svg></span>Cosas que igual no sabías</summary><div class="ayuda-cuerpo">
   <p class="lead">Ni hace falta leerlo de una vez, ni hay que saberlo para entrenar. Está aquí para los ratos muertos: casi todo son cosas que la gente tiene al revés.</p>
   <details><summary>Cómo funciona el músculo</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">El músculo no crece mientras entrenas: crece los dos o tres días siguientes, mientras descansas y duermes. Entrenar es dar la orden; el trabajo lo hace el cuerpo después.</li><li style="margin-bottom:9px;">Las primeras semanas subes peso casi sin ganar músculo. Lo que mejora es el sistema nervioso, que aprende a usar las fibras que ya tienes. Por eso al principio se sube tan rápido.</li><li style="margin-bottom:9px;">La grasa no se convierte en músculo, ni el músculo en grasa. Son dos tejidos distintos: uno se gana y la otra se pierde, a la vez o por separado.</li><li style="margin-bottom:9px;">No se puede adelgazar de una zona concreta. Hacer abdominales no quita barriga: la barriga se va con el conjunto, y el abdominal lo que hace es estar debajo.</li><li style="margin-bottom:9px;">Un kilo de músculo ocupa menos sitio que un kilo de grasa. Por eso puedes verte mejor con el mismo número en la báscula.</li><li style="margin-bottom:9px;">Para que un músculo crezca, la serie tiene que acabar costando. Las dos o tres últimas repeticiones son las que cuentan: si podrías hacer diez más, el peso se queda corto.</li><li style="margin-bottom:9px;">Dos días de fuerza a la semana ya dan la mayor parte del beneficio. El tercero suma, pero bastante menos de lo que parece.</li><li style="margin-bottom:9px;">Después de dos semanas sin ir no has perdido músculo: pierdes sensación y algo de chispa, y vuelve en una o dos sesiones.</li><li style="margin-bottom:9px;">Si dejas más tiempo, lo que tuviste vuelve más rápido que la primera vez. Se llama memoria muscular y está bastante estudiada.</li><li style="margin-bottom:9px;">La fuerza no solo hace músculo: también hace hueso y tendón más fuertes. Es de lo poco que frena la pérdida de hueso con los años.</li><li style="margin-bottom:9px;">El músculo es donde el cuerpo guarda el azúcar que comes. Más músculo entrenado es mejor analítica, aunque la báscula no se mueva.</li></ul></div></details>
   <details><summary>Cardio, andar y corazón</summary><div class="content"><ul style="font-size:var(--t-base); margin:0; padding-left:20px;"><li style="margin-bottom:9px;">Andar rápido en cuesta sube las pulsaciones casi como correr, pero sin el impacto en rodillas y tobillos. Para ti es la mejor relación entre lo que cuesta y lo que da.</li><li style="margin-bottom:9px;">Lo que decide si un cardio sirve no es la máquina: es que puedas decir una frase entera pero no cantar. Ese es el ritmo.</li><li style="margin-bottom:9px;">La "zona quemagrasa" existe pero engaña: a ritmo suave usas mayor proporción de grasa, y a ritmo fuerte gastas más de todo. Lo que cuenta es el total del día.</li><li style="margin-bottom:9px;">Las calorías que marca la máquina son un cálculo aproximado y suelen quedarse largas. Sirven para comparar contigo mismo, no como cifra real.</li><li style="margin-bottom:9px;">El cardio en ayunas no hace perder más grasa al final del día. Hazlo cuando mejor te siente.</li><li style="margin-bottom:9px;">Dos paseos de 15 minutos valen lo mismo que uno de 30. El cuerpo suma, no le importa el formato.</li><li style="margin-bottom:9px;">Subir escaleras diez minutos sube más las pulsaciones que media hora en llano. Y lo que carga la rodilla es bajar deprisa, no subir.</li><li style="margin-bottom:9px;">Lo que mejora el corazón y el colesterol aparece con lo que ya haces: caminar. No hace falta correr para tenerlo.</li><li style="margin-bottom:9px;">El ejercicio aeróbico regular es de las cosas con más respaldo científico para la ansiedad. No es una frase motivacional: se mide.</li></ul></div></details>
@@ -1744,8 +1757,8 @@
     <p class="lead" style="margin-bottom:10px;">Sesiones por semana. Un punto es una semana tranquila, nada más.</p>
     <div class="weeks" id="weeksGrid"></div>
     <p style="font-size:var(--t-xs); color:var(--muted); margin-top:12px;">Aquí no hay rachas que romper. Los números de arriba solo suben, nunca bajan, pase lo que pase.</p>
-    <button class="btn-second" style="margin-top:10px;" onclick="compartirProgreso()"><svg class="ic-v" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir mis números como imagen</button>
-    <p style="font-size:var(--t-xs); color:var(--muted); margin-top:8px;">Genera una imagen con los tres números de arriba y nada más. No sale ninguna fecha, ninguna semana en cero ni nada que no quieras enseñar.</p>
+    <button class="btn-second poco-uso" style="margin-top:10px;" onclick="compartirProgreso()"><svg class="ic-v" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir mis números como imagen</button>
+    <p class="poco-uso" style="font-size:var(--t-xs); color:var(--muted); margin-top:8px;">Genera una imagen con los tres números de arriba y nada más. No sale ninguna fecha, ninguna semana en cero ni nada que no quieras enseñar.</p>
     <button class="btn-second" style="margin-top:10px;" onclick="abrirResumenMes()"><svg class="ic-v" aria-hidden="true"><use href="#i-grafico"/></svg>Tu mes o tu año, en una imagen</button>
   </div>
 
@@ -3257,10 +3270,10 @@ function renderSos(){
     '<button class="sos-btn" onclick="abrirNoVoy()">' +
       '<span class="sos-ico" style="background:' + degradado('novoy') + '">' + ic('i-casa') + '</span>' +
       '<span><b>Hoy no voy</b><span>Casa, andar, escaleras</span></span></button>' +
-    '<button class="sos-btn" onclick="abrirChispa(\'antes\')">' +
+    '<button class="sos-btn poco-uso" onclick="abrirChispa(\'antes\')">' +
       '<span class="sos-ico" style="background:' + degradado('chispa') + '">' + ic('i-fuego') + '</span>' +
       '<span><b>No me apetece</b><span>Dame una razón</span></span></button>' +
-    '<button class="sos-btn ancho" onclick="rescateAlAzar()">' +
+    '<button class="sos-btn ancho poco-uso" onclick="rescateAlAzar()">' +
       '<span class="sos-ico" style="background:' + degradado('azar') + '">' + ic('i-dado') + '</span>' +
       '<span><b>Elige tú por mí</b><span>Una sola cosa, sin pensar. Para cuando decidir ya es demasiado.</span></span></button>';
 }
@@ -5091,9 +5104,10 @@ function posponerAvisoCopia(){
    Se ha añadido mucho en poco tiempo y casi nada se ve si no se busca. Una
    tarjeta, una sola vez por tanda de novedades, que dice qué es y dónde está.
    Quien abre la app por primera vez no la ve: para él todo es nuevo. */
-function novedadesId(){ return '2026-12-26'; }
+function novedadesId(){ return '2026-12-26b'; }
 function novedadesFechadas(){
   return [
+    { id:'2026-12-26b', t:'<b>Más despejada:</b> se esconde lo que casi no se usa. No se ha borrado nada: vuelve con Ajustes › Qué se ve › Todo.' },
     { id:'2026-12-26', t:'<b>Una frase al acabar:</b> lo mejor de la sesión en una línea, tipo «Hoy has subido en prensa». Sale sola.' },
     { id:'2026-12-24', t:'<b>Muñecos nuevos</b> en cada ejercicio: se ve en color el músculo que trabaja, las placas suben y bajan, y el texto marca cuándo empujar y cuándo volver.' },
     { id:'2026-12-23b', t:'<b>Semanas con fiesta:</b> si un día de fuerza cae en Navidad, Año Nuevo o Reyes, te propone otro hueco. Solo si quieres.' },
@@ -6229,7 +6243,7 @@ function renderEntrenos(){
           (lista.length ? '<button class="btn-undo" onclick="corregirEntreno(\'' + f + '\')">Corregir pesos o repeticiones</button>' : '')) +
         '</div></details>';
     }).join('') +
-    '<button class="btn-second" style="margin-top:12px;" onclick="exportarCSV()">' + ic('i-grafico') + 'Todos tus entrenos en Excel</button>';
+    '<button class="btn-second poco-uso" style="margin-top:12px;" onclick="exportarCSV()">' + ic('i-grafico') + 'Todos tus entrenos en Excel</button>';
 }
 
 /* ---------- Tus entrenos en una hoja de cálculo ----------
@@ -8189,7 +8203,13 @@ function toggleThemeManual(){
   setTema(temaOscuro() ? 'light' : 'dark');
 }
 
+/* Lo esencial o todo. Cada dispositivo tiene lo suyo: no se sincroniza. */
+function verTodo(){ try{ return localStorage.getItem('planEjercicioVerTodo') === 'si'; }catch(e){ return false; } }
+function aplicarVerTodo(){ document.documentElement.classList.toggle('ver-todo', verTodo()); }
+function setVerTodo(v){ setRaw('planEjercicioVerTodo', v ? 'si' : 'no'); aplicarVerTodo(); renderAjustes(); }
+aplicarVerTodo();
 function renderAjustes(){
+  marcarOpts('#verOpts .style-opt', 'ver', verTodo() ? 'todo' : 'esencial');
   marcarOpts('#sonidoOpts .style-opt',    'sonido',    getSonido());
   marcarOpts('#vozOpts .style-opt',       'voz',       getVoz());
   marcarOpts('#tamOpts .style-opt',       'tam',       getTam());
