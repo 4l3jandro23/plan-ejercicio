@@ -14,6 +14,7 @@ async function marcarHoy(page){
   await page.locator('#tab-hoy [onclick="marcar(\'reconocimiento\')"]').first().click();
 }
 async function apuntarCintura(page, cm){
+  await page.evaluate(() => setVerTodo(true));   // las medidas solo salen con «Todo»
   await page.locator('#tabnav button').nth(2).click();
   await page.locator('#med-cintura').evaluate(el => { for(let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
   await page.locator('#med-cintura').fill(String(cm));
@@ -97,6 +98,43 @@ test('al acabar, una frase con lo que ha ido a más', async ({ page, servidor })
   expect(await frase(base, { ej: [ej('prensa', 30, [8, 8, 8])] })).toBe('Hoy has hecho un ejercicio, y cuenta.');
   expect(await frase({ cinta: 30, inc: 6, vel: 5 }, { ej: [], cinta: 30, inc: 9, vel: 5.5 })).toBe('Hoy has andado con más cuesta: al 9 %.');
   expect(await frase(null, { ej: [], cinta: 20 })).toBe('Hoy has andado 20 minutos en cuesta.');
+});
+
+test('tras un parón, la vuelta va de una, dos y tres sesiones', async ({ context, page, servidor }) => {
+  await page.goto(servidor.url);
+  const dia = async (fecha, log) => {
+    await context.clock.setFixedTime(fecha + 'T18:00:00+01:00');
+    await page.evaluate(l => localStorage.setItem('planEjercicioLog', JSON.stringify(l)), log);
+    await page.reload();
+    return page.evaluate(() => { const p = planVuelta(); return p && [p.semana, p.meta, p.hechas]; });
+  };
+  const antes = { '2026-11-02':'fuerza' }, una = { ...antes, '2026-11-19':'minima' };
+  const dos = { ...una, '2026-11-23':'minima', '2026-11-27':'fuerza' };
+  expect(await dia('2026-11-18', antes)).toEqual([1, 1, 0]);
+  await expect(page.locator('#hoyMedir')).toContainText('vuelta suave');
+  expect(await dia('2026-11-19', antes)).toEqual([1, 1, 0]);      // jueves libre: también vale
+  await expect(page.locator('#hoyMedir [onclick="empezarSuave()"]')).toBeVisible();
+  expect(await dia('2026-11-20', una)).toEqual([1, 1, 1]);
+  await expect(page.locator('#hoyHero')).toContainText('Esta semana ya está');
+  expect(await dia('2026-11-23', una)).toEqual([2, 2, 0]);
+  expect(await dia('2026-11-28', dos)).toEqual([2, 2, 2]);
+  expect(await dia('2026-11-30', dos)).toBeNull();
+  expect(await dia('2026-11-06', antes)).toBeNull();              // sin parón no hay nada que retomar
+});
+
+test('el lunes, el check-in habla de la semana que ha terminado', async ({ context, page, servidor }) => {
+  await context.clock.setFixedTime('2027-01-11T18:45:00+01:00');
+  await page.goto(servidor.url);
+  await page.evaluate(() => localStorage.setItem('planEjercicioLog', JSON.stringify({ '2027-01-08':'fuerza' })));
+  await page.reload();
+  const texto = await page.evaluate(() => { setCheck('energia', 'normal'); return textoSemana(); });
+  expect(texto).toContain('4 de enero al 10 de enero');
+  expect(texto).toContain('viernes 8');
+  expect(texto).toContain('Energía: normal');
+  expect(Object.keys(await leer(page, 'planEjercicioCheckins'))).toEqual(['2027-W01']);
+  await context.clock.setFixedTime(MIERCOLES);
+  await page.reload();
+  expect(await page.evaluate(() => textoSemana())).toContain('11 de enero al 17 de enero');
 });
 
 test('esconde lo que casi no se usa y con «Todo» vuelve', async ({ page, servidor }) => {
