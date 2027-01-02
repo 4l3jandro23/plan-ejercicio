@@ -122,6 +122,34 @@ test('tras un parón, la vuelta va de una, dos y tres sesiones', async ({ contex
   expect(await dia('2026-11-06', antes)).toBeNull();              // sin parón no hay nada que retomar
 });
 
+test('la primera vuelta puede ser solo cinta, 25 minutos seguidos', async ({ context, page, servidor }) => {
+  await context.clock.setFixedTime('2026-11-18T18:00:00+01:00');
+  await page.goto(servidor.url);
+  await page.evaluate(() => localStorage.setItem('planEjercicioLog', JSON.stringify({ '2026-11-02':'fuerza' })));
+  await page.reload();
+  await page.locator('#hoyMedir [onclick="empezarCintaSuave()"]').click();
+  await expect(page.locator('#sesCuenta')).toContainText('25 minutos');
+  await expect(page.locator('#ringTxt')).toHaveText('25:00');
+  await expect(page.locator('#cintaFase')).toContainText('hasta el minuto 5');
+
+  /* A medias, se cierra la app y sigue por donde iba. */
+  await page.close();
+  await context.clock.setFixedTime('2026-11-18T18:10:00+01:00');
+  const otra = await context.newPage();
+  await otra.goto(servidor.url);
+  await expect(otra.locator('#ringTxt')).toHaveText('15:00');
+  await context.clock.setFixedTime('2026-11-18T18:25:01+01:00');
+  await otra.locator('#sesBody [onclick="terminarCinta()"]').click();
+  expect(await registro(otra)).toEqual({ '2026-11-02':'fuerza', '2026-11-18':'cinta' });
+  expect((await leer(otra, 'planEjercicioEntrenos'))['2026-11-18'].cinta).toBe(25);
+  expect(await otra.evaluate(() => { const p = planVuelta(); return [p.semana, p.meta, p.hechas]; })).toEqual([1, 1, 1]);
+
+  /* La cinta de siempre sigue siendo en dos tandas de 15. */
+  await otra.evaluate(() => empezarCinta());
+  await expect(otra.locator('#sesCuenta')).toContainText('Tanda 1 de 2');
+  await expect(otra.locator('#ringTxt')).toHaveText('15:00');
+});
+
 test('el lunes, el check-in habla de la semana que ha terminado', async ({ context, page, servidor }) => {
   await context.clock.setFixedTime('2027-01-11T18:45:00+01:00');
   await page.goto(servidor.url);

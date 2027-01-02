@@ -2146,7 +2146,7 @@ const ESTIRAMIENTOS = [
    Deliberado: si para un mes y vuelve, la app no le exige el nivel de donde lo
    dejó. El nivel sube con el trabajo hecho, no con el tiempo que pasa. */
 const CINTA_NIVELES = [
-  { n:1, hasta:3,        vel:'5,0',     inc:'6',     nota:'Estas tres son para coger el gesto y ver cómo va la máquina. No es el entreno de verdad todavía.' },
+  { n:1, hasta:3,        vel:'5,0',     inc:'6',     nota:'Las primeras son para coger el gesto y ver cómo va la máquina. Cuentan igual.' },
   { n:2, hasta:8,        vel:'5,5',     inc:'9',     nota:'Aquí ya empieza a apretar. Si te sobra al acabar, sube la inclinación un punto la próxima.' },
   { n:3, hasta:14,       vel:'6,0',     inc:'12',    nota:'Esto ya es un entreno serio. A este ritmo mucha gente del gimnasio pasaría a correr.' },
   { n:4, hasta:22,       vel:'6,2',     inc:'14',    nota:'Nivel alto de verdad. Caminar a esta velocidad con esta cuesta es duro y lo estás haciendo.' },
@@ -3362,7 +3362,8 @@ function renderHoy(){
       : 'No hace falta que hoy sea un entrenamiento. Puede ser solo ir a ver dónde está cada máquina.';
   } else if(reentrada && tipo !== 'libre'){
     titulo = 'Qué bien verte';
-    sub = tipo === 'cinta' ? 'Hoy cinta, tranquila. Con diez minutos ya vale.' : 'Hoy, versión corta: 3 ejercicios, unos ' + minutosPlan('minima') + ' minutos. Sin más.';
+    sub = tipo === 'cinta' ? 'Hoy cinta, tranquila. Con diez minutos ya vale.'
+      : tocaVueltaSuave(tipo, marcado) ? 'Hoy, lo justo: un rato de cinta o tres máquinas. Lo que te apetezca más.' : 'Hoy, versión corta: 3 ejercicios, unos ' + minutosPlan('minima') + ' minutos. Sin más.';
   }
 
   if(vuelve && !primeraVez && tipo !== 'libre'){
@@ -3436,7 +3437,7 @@ function renderHoy(){
   } else if(tipo === 'cinta' && !semanaHecha){
     acciones.innerHTML =
       '<div class="actions">' +
-        '<button class="btn-main" onclick="empezarCinta()">' + ic('i-play') + 'Empezar la cinta</button>' +
+        (vuelve && !vuelve.seguidas ? botonCintaSuave('btn-main') : '<button class="btn-main" onclick="empezarCinta()">' + ic('i-play') + 'Empezar la cinta</button>') +
         bCaminar +
       '</div>' + bSeTuerce + bYaEstaL('cinta');
   } else if(tipo === 'libre'){
@@ -3450,7 +3451,12 @@ function renderHoy(){
   } else if(semanaHecha){
     acciones.innerHTML = '<div class="actions">' + bMinimaV + bCaminar + '</div>' + bYaEstaL('fuerza');
   } else if(tocaVueltaSuave(tipo, marcado)){
-    acciones.innerHTML = '<div class="actions">' + bCompleta + '</div>' + bSeTuerce + bYaEstaL('fuerza');
+    acciones.innerHTML = bSeTuerce +
+      '<details class="hoy-libre"><summary>Ya he ido, o quiero otra cosa</summary><div class="actions">' +
+        '<button class="btn-second" onclick="marcar(\'cinta\')">' + ic('i-cinta') + 'Ya he hecho cinta, márcalo</button>' +
+        '<button class="btn-second" onclick="marcar(\'minima\')">' + ic('i-pesa') + 'Ya he hecho máquinas, márcalo</button>' +
+        bCompleta +
+      '</div></details>';
   } else {
     acciones.innerHTML =
       '<div class="actions">' +
@@ -4204,6 +4210,9 @@ const S = {
   inicio:0, reg:{}, repsSel:{}, calentando:false, finCalentar:0, subeAguante:{}, segHecho:null, marcasHoy:{}, nota:'', suave:false
 };
 const TANDA_MIN = 15;
+/* La cinta de la vuelta: una sola tanda, con más rato suave al principio y al final. */
+const CINTA_VUELTA_MIN = 25;
+function tandaMin(){ return S.tandaMin || TANDA_MIN; }
 const DESCANSO_TANDAS = 120;   // 2 min entre las dos tandas de cinta
 
 /* modo: 'fuerza' (todo) · 'minima' (3 primeros) · 'express' (3 primeros, 1 serie,
@@ -4234,16 +4243,22 @@ function serieUnica(){ return S.modo === 'express' || S.modo === 'viaje'; }
 
 function empezarCinta(){
   S.tipo = 'cinta'; S.modo = 'cinta'; S.activa = true; S.hechos = 0;
-  S.tanda = 0; S.tandaObjetivo = 2; S.cintaExtra = false;
+  S.tanda = 0; S.tandaObjetivo = 2; S.tandaMin = 0; S.cintaExtra = false;
   S.descansando = false; S.pausada = false; S.calentando = false;
   S.terminada = false; S.aguantando = false; S.preparando = false; S.viendoLista = false;
   S.reg = {}; S.repsSel = {}; S.subeAguante = {}; S.nota = '';
   S.lista = []; S.hechasPor = []; S.historial = []; S.valorados = {}; S.dureza = {}; S.notasEj = {}; S.marcasHoy = {};
   S.incReal = 0; S.velReal = 0; S.fin = ''; S.avisosSes = {}; S.suave = false; S.segCinta = 0; S.minReal = 0;
-  S.finTanda = Date.now() + TANDA_MIN * 60000;
+  S.finTanda = Date.now() + tandaMin() * 60000;
   S.inicio = Date.now();
   abrirSesion();
   arrancarTick();
+}
+function empezarCintaSuave(){
+  empezarCinta();
+  S.tandaObjetivo = 1; S.tandaMin = CINTA_VUELTA_MIN; S.suave = true;
+  S.finTanda = Date.now() + tandaMin() * 60000;
+  pintarSesion();
 }
 
 /* Seguir con cinta justo al acabar la fuerza, en la misma visita al gimnasio.
@@ -4252,9 +4267,9 @@ function empezarCinta(){
    progresión de series se basa en sesiones de fuerza, no se pierde nada). */
 function seguirConCinta(){
   S.tipo = 'cinta'; S.cintaExtra = true;
-  S.tanda = 0; S.tandaObjetivo = 1; S.segCinta = 0; S.minReal = 0;
+  S.tanda = 0; S.tandaObjetivo = 1; S.tandaMin = 0; S.segCinta = 0; S.minReal = 0;
   S.descansando = false; S.pausada = false;
-  S.finTanda = Date.now() + TANDA_MIN * 60000;
+  S.finTanda = Date.now() + tandaMin() * 60000;
   pito('tanda');
   pintarSesion();
   arrancarTick();
@@ -4594,7 +4609,7 @@ function pintarCintaDentro(){
     return;
   }
 
-  document.getElementById('sesCuenta').textContent = 'Tanda ' + (S.tanda+1) + ' de ' + objetivo + ' · nivel ' + niv.n;
+  document.getElementById('sesCuenta').textContent = (objetivo > 1 ? 'Tanda ' + (S.tanda+1) + ' de ' + objetivo : tandaMin() + ' minutos') + ' · nivel ' + niv.n;
   const hechoAntes = Math.round(S.tanda / objetivo * 100);
   document.getElementById('sesBarra').style.width = hechoAntes + '%';
 
@@ -4615,17 +4630,18 @@ function pintarCintaDentro(){
     '<div class="cinta-nums">' +
       '<div class="cinta-num"><b>' + niv.vel + '</b><span>km/h</span></div>' +
       '<div class="cinta-num"><b>' + niv.inc + '%</b><span>de cuesta</span></div>' +
-    '</div>' + incRealHTML(niv) +
+    '</div>' +
     '<div class="cinta-fase" id="cintaFase"></div>' +
-    '<div class="ses-recuerda"><b>La regla que no se salta:</b> si te tienes que agarrar a las barras, baja la cuesta o la velocidad. Tienes que poder andar sin tocarlas.</div>' +
-    '<details class="ses-alt"><summary>¿Todas las cintas ocupadas?</summary><div class="content">Cualquiera de estas vale lo mismo, con el mismo tiempo:<br>1. <b>Remo de cardio</b> (el del asiento que se desliza y pantalla): nivel 4-6, a un ritmo en el que puedas hablar a trozos. Empuja con las piernas primero y tira con los brazos al final.<br>2. <b>Bici estática</b>, con resistencia media.<br>3. <b>Elíptica</b>.<br>Cuenta igual para tu progresión de cinta.</div></details>' +
-    '<div class="ses-descanso" style="padding-top:6px;">' + anilloHTML('15:00') +
+    '<div class="ses-descanso" style="padding-top:6px;">' + anilloHTML(tandaMin() + ':00') +
       '<p>' + esc(niv.nota) + '</p>' +
       '<div style="display:flex; gap:8px;">' +
         '<button class="btn-timer" onclick="pausarCinta()" id="btnPausa">' + (S.pausada ? ic('i-play') + 'Seguir' : ic('i-pausa') + 'Pausa') + '</button>' +
-        '<button class="btn-timer" onclick="finTanda()">Acabar tanda</button>' +
+        '<button class="btn-timer" onclick="finTanda()">' + (objetivo > 1 ? 'Acabar tanda' : 'Acabar ya') + '</button>' +
       '</div>' +
     '</div>' +
+    incRealHTML(niv) +
+    '<div class="ses-recuerda"><b>La regla que no se salta:</b> si te tienes que agarrar a las barras, baja la cuesta o la velocidad. Tienes que poder andar sin tocarlas.</div>' +
+    '<details class="ses-alt"><summary>¿Todas las cintas ocupadas?</summary><div class="content">Cualquiera de estas vale lo mismo, con el mismo tiempo:<br>1. <b>Remo de cardio</b> (el del asiento que se desliza y pantalla): nivel 4-6, a un ritmo en el que puedas hablar a trozos. Empuja con las piernas primero y tira con los brazos al final.<br>2. <b>Bici estática</b>, con resistencia media.<br>3. <b>Elíptica</b>.<br>Cuenta igual para tu progresión de cinta.</div></details>' +
     '<div class="ses-foot"><button class="btn-second" onclick="salirSesion()">Dejarlo aquí</button></div>';
   actualizarRing(true);
 }
@@ -5788,7 +5804,7 @@ function minutosSesion(){ return S.inicio ? Math.max(1, Math.round((ahoraSesion(
 function segTandaActual(){
   if(S.tipo !== 'cinta' || S.descansando || S.tanda >= (S.tandaObjetivo || 2) || !S.finTanda) return 0;
   const quedan = S.pausada ? S.restante : S.finTanda - ahoraSesion();
-  return Math.max(0, Math.min(TANDA_MIN * 60, TANDA_MIN * 60 - quedan / 1000));
+  return Math.max(0, Math.min(tandaMin() * 60, tandaMin() * 60 - quedan / 1000));
 }
 function minCinta(){
   if(S.tipo !== 'cinta') return 0;
@@ -6506,7 +6522,7 @@ function finDescanso(){
   pararTick();
   S.descansando = false;
   if(S.tipo === 'cinta'){
-    S.finTanda = Date.now() + TANDA_MIN * 60000;
+    S.finTanda = Date.now() + tandaMin() * 60000;
     arrancarTick();
     pintarCinta();
     return;
@@ -6570,16 +6586,17 @@ function pararTick(){ if(S.tick){ clearInterval(S.tick); S.tick = null; } cancel
 function numCinta(s){ return parseFloat(String(s).replace(',', '.')) || 0; }
 function faseCintaHTML(quedan){
   const niv = nivelCinta();
-  const total = TANDA_MIN * 60;
+  const total = tandaMin() * 60;
   const pasado = total - quedan;
   const ultima = (S.tanda + 1) >= (S.tandaObjetivo || 2);
   const vel = numCinta(niv.vel), inc = numCinta(niv.inc);
   const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
-  if(S.tanda === 0 && pasado < 120){
-    return '<b>Arranca suave:</b> ' + fmt(Math.max(4, vel - 0.5)) + ' km/h y ' + fmt(Math.max(0, inc - 4)) + '% hasta el minuto 2. Luego sube a lo de arriba.';
+  const suave = S.tandaMin ? 5 : 2, soltar = S.tandaMin ? 3 : 1;
+  if(S.tanda === 0 && pasado < suave * 60){
+    return '<b>Arranca suave:</b> ' + fmt(Math.max(4, vel - 0.5)) + ' km/h y ' + fmt(Math.max(0, inc - 4)) + '% hasta el minuto ' + suave + '. Luego sube a lo de arriba.';
   }
-  if(ultima && quedan <= 60){
-    return '<b>Último minuto:</b> baja la cuesta a la mitad (' + fmt(Math.round(inc / 2)) + '%) para ir soltando.';
+  if(ultima && quedan <= soltar * 60){
+    return '<b>' + (soltar > 1 ? 'Últimos ' + soltar + ' minutos' : 'Último minuto') + ':</b> baja la cuesta a la mitad (' + fmt(Math.round(inc / 2)) + '%) para ir soltando.';
   }
   return '<b>Así hasta el final.</b> No hace falta cambiar nada.';
 }
@@ -6591,7 +6608,7 @@ function actualizarRing(forzar){
   const objetivo = S.aguantando ? (S.preparando ? S.finAguante - S.segAguante * 1000 : S.finAguante) : S.calentando ? S.finCalentar : enTanda ? S.finTanda : S.finDescanso;
   const total = S.aguantando ? (S.preparando ? prepAguanteSeg() : S.segAguante)
               : S.calentando ? (sesionEnCasa() ? CALENTAR_CASA[Math.min(S.calPaso || 0, CALENTAR_CASA.length - 1)].seg : CALENTAR_SEG)
-              : enTanda ? TANDA_MIN * 60
+              : enTanda ? tandaMin() * 60
               : (S.tipo === 'cinta' ? DESCANSO_TANDAS : descansoActual());
   const quedan = S.pausada
     ? Math.ceil(S.restante / 1000)
@@ -6922,6 +6939,9 @@ function diasSinEntrenar(){
   if(!ks.length) return 0;
   return Math.round((desdeKey(hoy) - desdeKey(ks[ks.length - 1])) / 86400000);
 }
+function botonCintaSuave(clase){
+  return '<button class="' + clase + '" onclick="empezarCintaSuave()">' + ic('i-cinta') + 'Solo cinta · ' + CINTA_VUELTA_MIN + ' min</button>';
+}
 function empezarSuave(){
   empezarSesion('minima');
   S.suave = true;
@@ -6949,14 +6969,16 @@ function hoyExtraRender(tipo, marcado){
   if(!marcado && (tipo === 'fijo' || tipo === 'flex') && !vuelta && !(plan && plan.hechas >= plan.meta)) h += previewSesionHTML();
   if(vuelta){
     h += '<div class="card hoy-aviso"><b>Hoy, vuelta suave.</b>' +
-      '<p>Las pausas son parte del plan y no hay nada que recuperar. Los tres primeros ejercicios, los pesos de siempre sin subir nada y sin cinta. Si notas que cuesta, baja un 10-20 %. Cuenta igual.</p>' +
-      '<button class="btn-main" onclick="empezarSuave()">Empezar la vuelta suave</button></div>';
+      '<p>Las pausas son parte del plan y no hay nada que recuperar. La cinta es lo más fácil: llegas, andas y a casa. Si prefieres máquinas, tres ejercicios con los pesos de siempre, o un 10-20 % menos.</p>' +
+      '<div class="actions">' + botonCintaSuave('btn-main') +
+      '<button class="btn-second" onclick="empezarSuave()">' + ic('i-pesa') + 'Tres máquinas · unos ' + minutosPlan('minima') + ' min</button></div></div>';
   }
   /* La primera sesión de la vuelta no tiene día: vale cualquiera, también uno libre. */
   if(!marcado && tipo === 'libre' && plan && plan.semana === 1 && !plan.hechas && getLugar() === 'gym' && !(fest && fest.grande)){
     h += '<div class="card hoy-aviso"><b>Si hoy te viene bien, también vale.</b>' +
-      '<p>Para volver, con una sesión esta semana basta, el día que sea: tres ejercicios, unos ' + minutosPlan('minima') + ' minutos y a casa. Si hoy no, no pasa nada.</p>' +
-      '<button class="btn-second" onclick="empezarSuave()">Empezar la vuelta suave</button></div>';
+      '<p>Para volver, con una sesión esta semana basta, el día que sea. Si hoy no, no pasa nada.</p>' +
+      '<div class="actions">' + botonCintaSuave('btn-second') +
+      '<button class="btn-second" onclick="empezarSuave()">' + ic('i-pesa') + 'Tres máquinas · unos ' + minutosPlan('minima') + ' min</button></div></div>';
   }
   el.innerHTML = h;
 }
@@ -8684,7 +8706,7 @@ function toggleTheme(){ toggleThemeManual(); }
    Y fuera de la sesión, si iOS la cerró hace poco, vuelves a la misma pestaña
    y a la misma altura en vez de aparecer en Hoy. */
 const CAMPOS_SESION = ['activa','tipo','modo','iEj','serie','descansando','finDescanso','hechos',
-  'tanda','tandaObjetivo','cintaExtra','finTanda','pausada','restante',
+  'tanda','tandaObjetivo','tandaMin','cintaExtra','finTanda','pausada','restante',
   'aguantando','preparando','finAguante','segAguante','hechasPor','historial','terminada','valorados','dureza','notasEj','incReal','velReal','segCinta','minReal','fin','avisosSes','ultimoCompletado','inicio',
   'reg','repsSel','calentando','finCalentar','calPaso','subeAguante','marcasHoy','nota','suave'];
 

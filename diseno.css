@@ -411,7 +411,7 @@ html.contraste .card, html.contraste details{ border:2px solid var(--ink); }
 .ses-aire{ margin:-8px 0 18px; font-size:var(--t-sm); color:var(--muted); }
 .cinta-real{ display:flex; gap:10px; margin:0 0 12px; }
 .cinta-real .ses-ajuste{ flex:1; flex-direction:column; align-items:flex-start; gap:4px; margin:0; padding:0; }
-.cinta-real .ses-ajuste input{ width:100%; }
+.cinta-real .ses-ajuste input{ width:100%; padding-inline:12px; }
 
 /* Tu sesión de hoy y Tus máquinas */
 .pv-fila{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-top:1px solid var(--border); }
